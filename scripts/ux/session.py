@@ -8,6 +8,7 @@ Never run it while a Robot UI suite runs (both use port 4444 of tauri-driver).
 """
 import os
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -16,6 +17,9 @@ from selenium import webdriver
 from selenium.webdriver.common.options import ArgOptions
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "e2e/resources/scripts"))
+from first_check_made import first_check_made  # noqa: E402
+
 APP = os.environ.get("TALIB_APP", str(ROOT / "target/release/talib-app"))
 OUT = Path(os.environ.get("TALIB_UX_OUT", "/tmp/talib-ux"))
 
@@ -32,6 +36,7 @@ def start(width: int = 1280, height: int = 800):
         XDG_CACHE_HOME=work + "/cache",
         XDG_CONFIG_HOME=work + "/config",
     )
+    first_check_made(env["XDG_DATA_HOME"])  # no first start: it asks GitHub for a newer version
     proc = subprocess.Popen(
         [os.path.expanduser("~/.cargo/bin/tauri-driver")], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
     )

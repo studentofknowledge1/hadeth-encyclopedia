@@ -60,7 +60,7 @@ e2e/run-ui.sh search/ui                                                   # thos
 - `.github/workflows/check.yml` runs the three parts of `scripts/check.sh` at every push and pull request, without the data.
 - `.github/workflows/release.yml` makes a release. It is started by hand (Actions, release, Run workflow) or by a tag
   `v<version>`, builds the six packages by the steps above and puts them, with their sums, on a **draft** release with the text
-  of `.github/release-notes.md`. Nobody sees the draft until it is published on its page.
+  of `.github/release-notes.md` and the version's changes, from `CHANGELOG.md`, in it (`scripts/release-notes.sh`). Nobody sees the draft until it is published on its page.
   - The package for macOS is also tried there, on a Mac: the run's artifact `tried-macos` has the app's logs and pictures of
     the screen.
   - When one system fails there is no draft; the packages of the others stay with the run for three days, and «Re-run failed
@@ -72,9 +72,11 @@ To make a release:
 
 1. Raise `version` in `Cargo.toml`, `app/src-tauri/tauri.conf.json` and `app/ui/package.json`, `_ver` in
    `packaging/aur/PKGBUILD`, and the names of the files in the README's download links.
-2. Push, and start the workflow.
-3. Look at the draft, try its packages, and publish it.
-4. Update the AUR package.
+2. Write the version's section in `CHANGELOG.md`, `## <version>`, in Arabic and for the program's users: the program shows it to
+   them when they look for updates. The workflow stops at once without it.
+3. Push, and start the workflow.
+4. Look at the draft, try its packages, and publish it.
+5. Update the AUR package.
 
 The data is on a release of its own, `data-1`, which the workflow fetches. If the data changes: put the new sums in
 `data/SOURCE.md`, make the archive with `scripts/data-archive.sh <folder>`, and attach it to a new release (`data-2`, the name

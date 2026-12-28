@@ -43,9 +43,10 @@ fn is_window(origin: &[u8], dev: bool) -> bool {
 }
 
 /// The addresses outside the program that its window names (app/ui/src/outside.ts), opened in the system's browser or mail
-/// program: where a problem is reported, and the developer's mail.
-const OUTSIDE: [&str; 2] = [
+/// program: where a problem is reported, the latest version to download, and the developer's mail.
+const OUTSIDE: [&str; 3] = [
     "https://github.com/studentofknowledge1/hadeth-encyclopedia/issues",
+    "https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/latest",
     "mailto:iresearch@tutanota.com",
 ];
 
@@ -643,10 +644,11 @@ mod tests {
     }
 
     // the window's Content-Security-Policy (tauri.conf.json) lets its fetch reach the API's scheme (talib:, and
-    // http://talib.localhost on Windows) and nothing remote; the window is granted no core permission (the app has
-    // no command: everything goes through the scheme); the app builds with that config
+    // http://talib.localhost on Windows) and nothing remote but GitHub's list of the releases (update.ts); the window
+    // is granted no core permission (the app has no command: everything goes through the scheme); the app builds with
+    // that config
     #[test]
-    fn the_window_reaches_the_scheme_and_nothing_remote() {
+    fn the_window_reaches_the_scheme_and_nothing_remote_but_the_releases() {
         let context: tauri::Context<tauri::test::MockRuntime> =
             tauri::generate_context!(test = true);
         let csp = context
@@ -663,6 +665,9 @@ mod tests {
         }
         for (directive, sources) in &directives {
             for s in sources {
+                if (*directive, *s) == ("connect-src", "https://api.github.com") {
+                    continue;
+                }
                 assert!(
                     !s.starts_with("https:") && !s.contains('*'),
                     "{directive} {s}: remote"

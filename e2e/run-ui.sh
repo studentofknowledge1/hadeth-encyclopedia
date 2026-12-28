@@ -7,8 +7,8 @@
 # tauri-driver on PATH (or in ~/.cargo/bin), TALIB_CONTENT_DB and TALIB_INDEX_DIR (or the defaults below).
 # With TALIB_PACKED set (the output of talib-cli pack), the app gets only the packed data and an empty folder to build
 # it in, as at an installed copy's first start: TALIB_PACKED=<dir> e2e/run-ui.sh
-# first-start/ui/first-start-ui.robot, and damaged-data-ui.robot and room-ui.robot each in a run of its own (they leave
-# built data behind)
+# first-start/ui/first-start-ui.robot, and damaged-data-ui.robot, room-ui.robot and first-check-ui.robot each in a run of
+# its own (they leave built data behind)
 # Several runs at once: each with a display and a port of its own, TALIB_UI_PORT=4454 e2e/run-ui.sh search/ui (it takes
 # that port and the next); a suite that fails so is run again alone before it is believed
 set -euo pipefail
@@ -26,6 +26,8 @@ fi
 export TALIB_USER_DB="$work/user.db"
 # the web view keeps its preferences (digits, theme) in the user's profile: tests get their own
 export XDG_DATA_HOME="$work/data" XDG_CACHE_HOME="$work/cache" XDG_CONFIG_HOME="$work/config"
+# a first start asks GitHub once for a newer version: in this profile it has (first-start/ui/first-check-ui.robot forgets it)
+python3 resources/scripts/first_check_made.py "$XDG_DATA_HOME"
 # the system's browser: a link the app opens in it is written down instead ($TALIB_OPENED, an address a line)
 mkdir "$work/bin"
 export TALIB_OPENED="$work/opened"

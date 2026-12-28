@@ -3,6 +3,8 @@
 
 /** Where a report of a problem is sent. */
 export const ISSUES = "https://github.com/studentofknowledge1/hadeth-encyclopedia/issues";
+/** The latest version published, to download. */
+export const RELEASE = "https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/latest";
 /** The developer's mail. */
 export const DEVELOPER = "iresearch@tutanota.com";
 

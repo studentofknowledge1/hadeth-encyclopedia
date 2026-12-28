@@ -92,7 +92,7 @@ Open The App For Pictures
     ...    before.
     Open The App
     Execute Javascript
-    ...    localStorage.clear();
+    ...    localStorage.clear(); localStorage.setItem("talib.updateAsked", "1");
     ...    localStorage.setItem("talib.prefs", JSON.stringify({ theme: "light", textSize: 28, nav: "rail" }));
     ...    location.reload();
     Wait Until Keyword Succeeds    20s    200 ms    Execute Javascript

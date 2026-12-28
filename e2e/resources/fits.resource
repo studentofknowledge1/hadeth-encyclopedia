@@ -18,7 +18,7 @@ Open The App With Long Names
     ...    reader sees them. Nothing an earlier suite of the run read, searched or chose is left: its past searches
     ...    stood under the open list of the narrators, where no pointer reaches them.
     Open The App
-    Execute Javascript    localStorage.clear()
+    Execute Javascript    localStorage.clear(); localStorage.setItem("talib.updateAsked", "1")
     Use Latin Digits
     Show    /books
     Use Arabic Digits

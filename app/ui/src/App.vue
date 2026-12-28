@@ -21,6 +21,7 @@ const SetupScreen = defineAsyncComponent(() => import("./screens/SetupScreen.vue
 const StatisticsScreen = defineAsyncComponent(() => import("./screens/StatisticsScreen.vue"));
 const SubjectsScreen = defineAsyncComponent(() => import("./screens/SubjectsScreen.vue"));
 const TakhreejScreen = defineAsyncComponent(() => import("./screens/TakhreejScreen.vue"));
+const UpdateCheck = defineAsyncComponent(() => import("./screens/UpdateCheck.vue"));
 import { app, clearError, start } from "./store";
 import { closeCard, watchNames } from "./narratorCard";
 import ContextMenu from "./screens/ContextMenu.vue";
@@ -31,6 +32,7 @@ import ModalDialog from "./screens/ModalDialog.vue";
 import ReportProblem from "./screens/ReportProblem.vue";
 import { prefs, scaleUi, THEMES } from "./prefs";
 import { navFolded, navFoldsAtWork, toggleNav, watchWidth } from "./nav";
+import { checkAtFirstStart, checkForUpdates } from "./update";
 import { dropRoom, watchPointer } from "./still";
 import { watchWork, worked } from "./work";
 
@@ -58,6 +60,27 @@ function nextTheme(): void {
 
 /** «بلّغ عن مشكلة», over the page the person is on. */
 const reporting = ref(false);
+
+/** «التحقق من التحديثات». The first start checks by itself, once the window is of use (no first-start screen, whose greeting
+ *  it would cover), and says only that there is a newer version. */
+const updating = ref(false);
+const found = ref(false);
+const usable = computed(() => app.loaded && app.setup === null && app.status.content);
+watch(usable, async (is) => {
+  if (is && (await checkAtFirstStart())) found.value = true;
+});
+watch(
+  () => usable.value && found.value,
+  (now) => {
+    if (!now) return;
+    found.value = false;
+    updating.value = true;
+  },
+);
+function checkNow(): void {
+  updating.value = true;
+  void checkForUpdates();
+}
 
 const screen = computed(() => {
   switch (route.value.name) {
@@ -318,13 +341,25 @@ onMounted(() => {
           </button>
           <button
             type="button"
+            class="btn btn-small btn-secondary btn-text update"
+            title="التحقق من التحديثات"
+            aria-label="التحقق من التحديثات"
+            data-robotframework-id="top-update"
+            @click="checkNow"
+          >
+            <i class="pi pi-sync" />
+            <span>التحقق من التحديثات</span>
+          </button>
+          <button
+            type="button"
             class="btn btn-small btn-secondary btn-text report"
             title="بلّغ عن مشكلة في هذه الصفحة"
+            aria-label="بلّغ عن مشكلة"
             data-robotframework-id="top-report"
             @click="reporting = true"
           >
             <i class="pi pi-flag" />
-            بلّغ عن مشكلة
+            <span>بلّغ عن مشكلة</span>
           </button>
         </header>
         <ModalDialog
@@ -337,6 +372,14 @@ onMounted(() => {
             ids="report"
             mail
           />
+        </ModalDialog>
+        <ModalDialog
+          v-model:visible="updating"
+          header="التحقق من التحديثات"
+          width="34rem"
+          data-robotframework-id="update-dialog"
+        >
+          <UpdateCheck />
         </ModalDialog>
         <div
           v-if="app.appError"
@@ -542,6 +585,7 @@ nav .pi {
 /* it and the tabs' bar end on a whole pixel at every size of the interface: with a part of one a line of the text
    scrolled under what stays at the page's top was drawn above it */
 .top {
+  container: top / inline-size;
   min-height: round(up, 3.5rem + 1px, 1px);
   display: flex;
   align-items: center;
@@ -556,10 +600,24 @@ nav .pi {
   max-width: 34rem;
   margin-inline: 0.5rem;
 }
-/* at the bar's end, on every page */
+/* the two at the bar's end, on every page */
+.update,
 .report {
   flex: none;
+}
+.update {
   margin-inline-start: auto;
+}
+/* too narrow for their words beside the search: their icons alone, the second's only in a small window with a large interface */
+@container top (max-width: 52rem) {
+  .update span {
+    display: none;
+  }
+}
+@container top (max-width: 28rem) {
+  .report span {
+    display: none;
+  }
 }
 .quick .pi {
   position: absolute;

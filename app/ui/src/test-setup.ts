@@ -39,3 +39,5 @@ enableAutoUnmount(afterEach);
 afterEach(() => {
   for (const t of tabs.list) t.view = t.stack.map(() => ({}));
 });
+// nor is GitHub asked for a newer version, as a first start does (update.ts)
+localStorage.setItem('talib.updateAsked', '1');

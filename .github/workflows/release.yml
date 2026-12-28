@@ -55,6 +55,9 @@ jobs:
           else
             echo "build=yes" >> "$GITHUB_OUTPUT"
           fi
+      - name: The version's changes are written
+        if: steps.read.outputs.build == 'yes' && inputs.systems != 'macos'
+        run: scripts/release-notes.sh "${{ steps.read.outputs.version }}"
 
   shared:
     needs: version
@@ -228,6 +231,7 @@ jobs:
           cat "talib_${VERSION}_SHA256SUMS"
       - name: The draft release
         run: |
+          scripts/release-notes.sh "$VERSION" > "$RUNNER_TEMP/notes.md"
           tag="v$VERSION"
           draft="$(gh release view "$tag" --json isDraft --jq .isDraft 2> /dev/null || true)"
           case "$draft" in
@@ -236,4 +240,4 @@ jobs:
             true) gh release delete "$tag" --yes ;;
           esac
           gh release create "$tag" --draft --target "$GITHUB_SHA" --title "موسوعة طالب الحديث $VERSION" \
-            --notes-file .github/release-notes.md "$RUNNER_TEMP"/packages/*
+            --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/packages/*

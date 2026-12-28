@@ -1,5 +1,5 @@
 import { flushPromises, mount } from "@vue/test-utils";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Schemas } from "./api";
 
 /** What GET /v1/status answers; every other GET an empty list. */
@@ -281,6 +281,83 @@ describe("App", () => {
       await w.get('dialog [aria-label="إغلاق"]').trigger("click");
     }
     w.unmount();
+  });
+
+  describe("«التحقق من التحديثات»", () => {
+    const fetched = vi.fn();
+    const newer = () => new Response(JSON.stringify([{ tag_name: "v1.0.1", published_at: "2026-12-28T12:00:00Z", body: "" }]));
+    const open = { ...closed, version: "1.0.0", content: true };
+    const dialog = (w: Awaited<ReturnType<typeof mountApp>>) => w.find('[data-robotframework-id="update"]');
+    beforeEach(() => {
+      vi.stubGlobal("fetch", fetched.mockReset().mockImplementation(() => Promise.resolve(newer())));
+      localStorage.removeItem("talib.updateAsked");
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      localStorage.setItem("talib.updateAsked", "1");
+    });
+
+    it("is asked by its button alone once the first start has asked", async () => {
+      localStorage.setItem("talib.updateAsked", "1");
+      status.mockResolvedValue(open);
+      const w = await mountApp();
+      expect(fetched).not.toHaveBeenCalled();
+      expect(dialog(w).exists()).toBe(false);
+      await w.get('header [data-robotframework-id="top-update"]').trigger("click");
+      await vi.waitFor(() => expect(w.find('[data-robotframework-id="update-newer"]').exists()).toBe(true));
+      expect(fetched).toHaveBeenCalledOnce();
+      w.unmount();
+    });
+
+    it("is asked by the first start after its preparation, and shown when there is a newer version, once", async () => {
+      let ready = false;
+      status.mockImplementation(() => Promise.resolve(ready ? { ...open, setup: { ...notNeeded, state: "done" } } : { ...closed, setup: { ...notNeeded, needed: true, state: "building" } }));
+      let w = await mountApp();
+      await vi.waitFor(() => expect(w.find('[data-robotframework-id="setup-screen"]').exists()).toBe(true));
+      expect(fetched).not.toHaveBeenCalled();
+      ready = true;
+      await vi.waitFor(() => expect(dialog(w).exists()).toBe(true));
+      expect(w.find('[data-robotframework-id="setup-screen"]').exists()).toBe(false);
+      await w.get('[data-robotframework-id="update-dialog"] [aria-label="إغلاق"]').trigger("click");
+      expect(dialog(w).exists()).toBe(false);
+      w.unmount();
+      w = await mountApp();
+      await new Promise((next) => setTimeout(next, 20));
+      expect(dialog(w).exists()).toBe(false);
+      expect(fetched).toHaveBeenCalledOnce();
+      w.unmount();
+    });
+
+    it("waits for the data being prepared again when that began meanwhile", async () => {
+      let answer: (r: Response) => void = () => undefined;
+      fetched.mockImplementation(() => new Promise((done) => (answer = done)));
+      status.mockResolvedValue(open);
+      const w = await mountApp();
+      const { app } = await import("./store");
+      app.setup = { ...notNeeded, state: "building" };
+      await flushPromises();
+      answer(newer());
+      await new Promise((next) => setTimeout(next, 20));
+      expect(dialog(w).exists()).toBe(false);
+      app.setup = null;
+      await vi.waitFor(() => expect(dialog(w).exists()).toBe(true));
+      w.unmount();
+    });
+
+    it("says nothing by itself when this is the latest version or the check fails", async () => {
+      status.mockResolvedValue(open);
+      for (const answer of [() => Promise.resolve(new Response('[{"tag_name":"v1.0.0"}]')), () => Promise.reject(new TypeError("Load failed"))]) {
+        localStorage.removeItem("talib.updateAsked");
+        fetched.mockImplementation(answer);
+        const w = await mountApp();
+        await vi.waitFor(() => expect(localStorage.getItem("talib.updateAsked")).toBe("1"));
+        await new Promise((next) => setTimeout(next, 20));
+        expect(dialog(w).exists()).toBe(false);
+        expect(w.find('[role="alert"]').exists()).toBe(false);
+        w.unmount();
+      }
+      expect(fetched).toHaveBeenCalledTimes(2);
+    });
   });
 
   it("sizes the interface by Ctrl+=, Ctrl+- and Ctrl+0", async () => {
