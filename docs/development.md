@@ -66,7 +66,8 @@ e2e/run-ui.sh search/ui                                                   # thos
   - When one system fails there is no draft; the packages of the others stay with the run for three days, and «Re-run failed
     jobs» builds the one that failed and makes the draft.
   - Started with `systems` = `macos` (`gh workflow run release.yml -f systems=macos`), it builds and tries that package alone and
-    makes no draft.
+    makes no draft. `-f mac=macos-15-intel` takes an Intel Mac in place of an Apple
+    Silicon one, when GitHub has none of the other free, or to try that half of the package.
 
 To make a release:
 
