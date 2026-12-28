@@ -6,7 +6,7 @@
 
 موسوعة طالب الحديث برنامج لدراسة الحديث وعلومه.
 
-يعمل على جهازك بلا اتصال بالشبكة، ولا يحتاج إلى حساب، ولا يرسل شيئًا.
+يعمل على جهازك بلا اتصال بالشبكة، ولا يحتاج إلى حساب، ولا يرسل شيئًا من بياناتك. ولا يستعمل الشبكة إلا ليرى هل صدر إصدار أحدث: مرة واحدة عند أول تشغيل، وكلما ضغطت «التحقق من التحديثات» في أعلى النافذة.
 
 ## تنزيل البرنامج | Download
 
@@ -99,7 +99,8 @@
 # Talib al-Hadith
 
 A desktop program for studying hadith and its sciences. Its interface and its texts are in Arabic. It works offline, needs
-no account and sends nothing.
+no account and sends nothing of yours. It uses the network only to see whether a newer version is out: once, at the first
+start, and whenever you press «التحقق من التحديثات» at the top of the window.
 
 ## Download
 
