@@ -3,27 +3,15 @@
 # The data comes from the release `data-1` (data/SOURCE.md), which has to be there first.
 #
 # `shared` makes once what every package has in it; linux and windows make their packages side by side, each in the container of
-# packaging/<system>, and macos its own on a Mac, where it is also tried (scripts/test-macos.sh); arch repacks the .deb
-# (packaging/aur/PKGBUILD), in Arch's container and not as root. All by the same scripts as scripts/build.sh on one's own machine.
+# packaging/<system>; arch repacks the .deb (packaging/aur/PKGBUILD), in Arch's container and not as root. All by the same
+# scripts as scripts/build.sh on one's own machine.
 #
-# The draft is made when all six packages are there. When one system fails, the packages of the others stay with the run (its
+# The draft is made when all five packages are there. When one system fails, the packages of the others stay with the run (its
 # artifacts, three days): «Re-run failed jobs» builds that system alone, and then the draft is made.
-# Started by hand with systems = macos, only that package is built and tried, and no draft is made.
 name: release
 
 on:
   workflow_dispatch:
-    inputs:
-      systems:
-        description: What to build (macos alone makes no draft)
-        type: choice
-        options: [all, macos]
-        default: all
-      mac:
-        description: The Mac to build and try on (macos-15 is Apple Silicon; the package is for both either way)
-        type: choice
-        options: [macos-15, macos-15-intel]
-        default: macos-15
   push:
     tags: ["v*"]
 
@@ -61,12 +49,12 @@ jobs:
             echo "build=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: The version's changes are written
-        if: steps.read.outputs.build == 'yes' && inputs.systems != 'macos'
+        if: steps.read.outputs.build == 'yes'
         run: scripts/release-notes.sh "${{ steps.read.outputs.version }}"
 
   shared:
     needs: version
-    if: needs.version.outputs.build == 'yes' || inputs.systems == 'macos'
+    if: needs.version.outputs.build == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -93,7 +81,6 @@ jobs:
 
   packages:
     needs: shared
-    if: inputs.systems != 'macos'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
@@ -135,54 +122,6 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
-  macos:
-    needs: shared
-    # the package is for both kinds of Mac wherever it is built; the half of the one chosen is tried. GitHub may have none free
-    runs-on: ${{ inputs.mac || 'macos-15' }}
-    timeout-minutes: 150
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v7
-        with:
-          name: shared
-          path: ${{ runner.temp }}
-      # not its npm packages: they hold programs for Linux (scripts/build-macos.sh installs a Mac's)
-      - run: |
-          tar -xf "$RUNNER_TEMP/shared.tar" app/ui/dist target/packed
-          rm "$RUNNER_TEMP/shared.tar"
-      - name: Build the package
-        run: scripts/build.sh --only macos "$RUNNER_TEMP/packages"
-      - name: The room left on the disk
-        if: always()
-        run: df -h /
-      # before it is tried, to have it also when that fails
-      - uses: actions/upload-artifact@v6
-        with:
-          name: packages-macos
-          path: ${{ runner.temp }}/packages/
-          retention-days: 3
-          compression-level: 0
-          if-no-files-found: error
-          overwrite: true
-      - name: Try it
-        timeout-minutes: 40
-        run: scripts/test-macos.sh "$RUNNER_TEMP"/packages/*.dmg "$RUNNER_TEMP/tried"
-      - name: The app's logs
-        if: always()
-        run: tail -n 60 "$RUNNER_TEMP"/tried/*.log || true
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: tried-macos
-          path: ${{ runner.temp }}/tried/
-          retention-days: 3
-          overwrite: true
-
   arch:
     needs: packages
     runs-on: ubuntu-24.04
@@ -211,7 +150,7 @@ jobs:
           if-no-files-found: error
 
   draft:
-    needs: [version, packages, arch, macos]
+    needs: [version, packages, arch]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -230,7 +169,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/packages"
           ls -l
-          [ "$(ls | wc -l)" = 6 ]
+          [ "$(ls | wc -l)" = 5 ]
           sha256sum -- * > "$RUNNER_TEMP/sums"
           mv "$RUNNER_TEMP/sums" "talib_${VERSION}_SHA256SUMS"
           cat "talib_${VERSION}_SHA256SUMS"

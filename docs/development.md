@@ -23,8 +23,8 @@ The first build also installs the npm packages and packs `data/`, in a few minut
 
 ## The packages
 
-`scripts/build.sh <folder>` makes the five for Linux and Windows and their SHA-256 sums. It needs `docker`, in which they are
-built, and `bsdtar`, to look through the result. Arch's package is the .deb repacked, by `packaging/aur/PKGBUILD`.
+`scripts/build.sh <folder>` makes all five and their SHA-256 sums. It needs `docker`, in which they are built, and
+`bsdtar`, to look through the result. Arch's package is the .deb repacked, by `packaging/aur/PKGBUILD`.
 
 A step at a time, for one system only:
 
@@ -32,12 +32,7 @@ A step at a time, for one system only:
 scripts/build.sh --only shared <folder>     # what the packages share: the npm packages, the window and the packed data
 scripts/build.sh --only linux <folder>      # .deb, .rpm and AppImage; or: windows
 scripts/build.sh --only arch <folder>       # Arch's, of the .deb in that folder
-scripts/build.sh --only macos <folder>      # on a Mac only: the .dmg, for Apple Silicon and Intel
-scripts/test-macos.sh <file.dmg> <folder>   # on a Mac only: what is in it, and two starts of the app
 ```
-
-The .dmg is signed «ad hoc» (`signingIdentity` `-` in `app/src-tauri/tauri.macos.conf.json`), without a developer account:
-Apple Silicon runs no program that has no signature at all. It is not notarized, so macOS asks its user to allow it once.
 
 ## Tests
 
@@ -59,15 +54,11 @@ e2e/run-ui.sh search/ui                                                   # thos
 
 - `.github/workflows/check.yml` runs the three parts of `scripts/check.sh` at every push and pull request, without the data.
 - `.github/workflows/release.yml` makes a release. It is started by hand (Actions, release, Run workflow) or by a tag
-  `v<version>`, builds the six packages by the steps above and puts them, with their sums, on a **draft** release with the text
-  of `.github/release-notes.md` and the version's changes, from `CHANGELOG.md`, in it (`scripts/release-notes.sh`). Nobody sees the draft until it is published on its page.
-  - The package for macOS is also tried there, on a Mac: the run's artifact `tried-macos` has the app's logs and pictures of
-    the screen.
+  `v<version>`, builds the five packages by the steps above and puts them, with their sums, on a **draft** release with the text
+  of `.github/release-notes.md` and the version's changes, from `CHANGELOG.md`, in it
+  (`scripts/release-notes.sh`). Nobody sees the draft until it is published on its page.
   - When one system fails there is no draft; the packages of the others stay with the run for three days, and «Re-run failed
     jobs» builds the one that failed and makes the draft.
-  - Started with `systems` = `macos` (`gh workflow run release.yml -f systems=macos`), it builds and tries that package alone and
-    makes no draft. `-f mac=macos-15-intel` takes an Intel Mac in place of an Apple
-    Silicon one, when GitHub has none of the other free, or to try that half of the package.
 
 To make a release:
 

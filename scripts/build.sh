@@ -7,10 +7,9 @@
 #   talib_<version>_amd64.AppImage                               any other Linux, without installing
 #   talib_<version>_x64-setup.exe                                Windows
 #   talib_<version>_SHA256SUMS
-# The one for macOS, talib_<version>_universal.dmg, needs a Mac: --only macos, there or on GitHub.
 #   scripts/build.sh [--keep] [out-dir]   # into ~/Projects, or the folder given. When all are made and checked, what the
 #                                # builds left is deleted (scripts/clean.sh); --keep leaves it
-#   scripts/build.sh --only <shared|linux|windows|arch|macos> <out-dir>   # one step, for .github/workflows/release.yml, where
+#   scripts/build.sh --only <shared|linux|windows|arch> <out-dir>   # one step of it, for .github/workflows/release.yml, where
 #                                # each runs on a machine of its own: what the packages share, or one system's packages
 #   scripts/build.sh --app       # the app alone, on this machine and without docker: to work on it, for the tests and
 #                                # for scripts/run.sh (target/release/talib-app)
@@ -21,8 +20,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [ "${1:-}" = --only ]; then
-  [ $# = 3 ] || { echo "usage: scripts/build.sh --only <shared|linux|windows|arch|macos> <out-dir>" >&2; exit 2; }
-  [ "$2" != macos ] || exec scripts/build-macos.sh "$3"
+  [ $# = 3 ] || { echo "usage: scripts/build.sh --only <shared|linux|windows|arch> <out-dir>" >&2; exit 2; }
   exec scripts/build-all.sh "$3" --only "$2"
 fi
 # --shared: what every package shares, made once: the npm packages, the window (app/ui/dist) and the packed data
