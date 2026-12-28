@@ -1,0 +1,442 @@
+[
+ {
+  "say_id": 54125,
+  "narrator_id": 4424,
+  "critic_id": 124368,
+  "critic_name": "عيسى بن يونس بن أبي إسحاق",
+  "scholar_id": 5027,
+  "text": "قال أبو حاتم : سمعت نعيم بن حماد يقول : دلني عيسى بن يونس على عقبة بن خالد وروى عنه عيسى",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 450702,
+    "book_id": 48,
+    "book_title": "تهذيب الكمال",
+    "part": 20,
+    "page": 195,
+    "hadith_number": null,
+    "link_ids": [
+     480480814
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54126,
+  "narrator_id": 4424,
+  "critic_id": 110587,
+  "critic_name": "أحمد بن حنبل",
+  "scholar_id": 484,
+  "text": "وقال عبد الله بن أحمد بن حنبل : سألت أبي عن عقبة بن خالد . قلت : هو ثقة ؟ قال : أرجو إن شاء الله",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 450702,
+    "book_id": 48,
+    "book_title": "تهذيب الكمال",
+    "part": 20,
+    "page": 195,
+    "hadith_number": null,
+    "link_ids": [
+     480480812
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54127,
+  "narrator_id": 4424,
+  "critic_id": 110607,
+  "critic_name": "أبو حاتم الرازي",
+  "scholar_id": 5484,
+  "text": "وقال عبد الرحمن بن أبي حاتم : سألت أبي عنه ، فقال : من الثقات ، صالح الحديث ، لا بأس به",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 450702,
+    "book_id": 48,
+    "book_title": "تهذيب الكمال",
+    "part": 20,
+    "page": 195,
+    "hadith_number": null,
+    "link_ids": [
+     480480810
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54128,
+  "narrator_id": 4424,
+  "critic_id": 117641,
+  "critic_name": "النسائي",
+  "scholar_id": 9712,
+  "text": "وقال النسائي : ليس به بأس",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 450702,
+    "book_id": 48,
+    "book_title": "تهذيب الكمال",
+    "part": 20,
+    "page": 195,
+    "hadith_number": null,
+    "link_ids": [
+     48048088
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54129,
+  "narrator_id": 4424,
+  "critic_id": 152422,
+  "critic_name": "محمد بن النضر الجارودي",
+  "scholar_id": 10923,
+  "text": "وقال أبو بكر الجارودي : شيخ كوفي صاحب حديث",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 450702,
+    "book_id": 48,
+    "book_title": "تهذيب الكمال",
+    "part": 20,
+    "page": 195,
+    "hadith_number": null,
+    "link_ids": [
+     48048086
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54130,
+  "narrator_id": 4424,
+  "critic_id": 140544,
+  "critic_name": "ابن حبان",
+  "scholar_id": 12426,
+  "text": "وذكره ابن حبان في كتاب \" الثقات \"",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 450702,
+    "book_id": 48,
+    "book_title": "تهذيب الكمال",
+    "part": 20,
+    "page": 195,
+    "hadith_number": null,
+    "link_ids": [
+     48048084
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54131,
+  "narrator_id": 4424,
+  "critic_id": 150448,
+  "critic_name": "عبد الله بن سعيد الأشج",
+  "scholar_id": 3689,
+  "text": "وقال أبو سعيد الأشج : حدثنا عقبة بن خالد ، وما تعلمت ألفاظ الحديث إلا منه",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 450702,
+    "book_id": 48,
+    "book_title": "تهذيب الكمال",
+    "part": 20,
+    "page": 195,
+    "hadith_number": null,
+    "link_ids": [
+     48048082
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54132,
+  "narrator_id": 4424,
+  "critic_id": 110587,
+  "critic_name": "أحمد بن حنبل",
+  "scholar_id": 484,
+  "text": "قال عبد الله بن أحمد : سألت أبي عنه قلت : هو ثقة ؟ قال : أرجو إن شاء الله",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     490543314
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54133,
+  "narrator_id": 4424,
+  "critic_id": 113664,
+  "critic_name": "أبو حاتم الرازي",
+  "scholar_id": 5484,
+  "text": "وقال أبو حاتم : من الثقات صالح الحديث ، لا بأس به",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     490543312
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54134,
+  "narrator_id": 4424,
+  "critic_id": 117641,
+  "critic_name": "النسائي",
+  "scholar_id": 9712,
+  "text": "وقال النسائي : ليس به بأس",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     490543310
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54135,
+  "narrator_id": 4424,
+  "critic_id": 152422,
+  "critic_name": "محمد بن النضر الجارودي",
+  "scholar_id": 10923,
+  "text": "وقال الجارودي : شيخ كوفي صاحب حديث",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     49054338
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54136,
+  "narrator_id": 4424,
+  "critic_id": 140544,
+  "critic_name": "ابن حبان",
+  "scholar_id": 12426,
+  "text": "وذكره ابن حبان في \" الثقات \"",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     49054336
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54137,
+  "narrator_id": 4424,
+  "critic_id": 150448,
+  "critic_name": "عبد الله بن سعيد الأشج",
+  "scholar_id": 3689,
+  "text": "وقال أبو سعيد الأشج حدثنا عقبة بن خالد ، وما تعلمت ألفاظ الحديث إلا منه",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     49054334
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54138,
+  "narrator_id": 4424,
+  "critic_id": 111767,
+  "critic_name": "عثمان ابن أبي شيبة",
+  "scholar_id": 4316,
+  "text": "وقال ابن شاهين في \" الثقات \" : قال عثمان بن أبي شيبة : هو عندي ثقة",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     49054332
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54138,
+  "narrator_id": 4424,
+  "critic_id": 143271,
+  "critic_name": "ابن شاهين",
+  "scholar_id": 13945,
+  "text": "وقال ابن شاهين في \" الثقات \" : قال عثمان بن أبي شيبة : هو عندي ثقة",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 475266,
+    "book_id": 49,
+    "book_title": "تهذيب التهذيب",
+    "part": 3,
+    "page": 122,
+    "hadith_number": null,
+    "link_ids": [
+     49054332
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54139,
+  "narrator_id": 4424,
+  "critic_id": 110587,
+  "critic_name": "أحمد بن حنبل",
+  "scholar_id": 484,
+  "text": "نا عبد الرحمن ، نا عبد الله بن أحمد بن محمد بن حنبل فيما كتب إلي قال : سألت أبي عن عقبة بن خالد قلت : هو ثقة ؟ قال : أرجو إن شاء الله",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 706672,
+    "book_id": 61,
+    "book_title": "الجرح والتعديل لابن أبي حاتم",
+    "part": 6,
+    "page": 310,
+    "hadith_number": null,
+    "link_ids": [
+     61113174
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 54140,
+  "narrator_id": 4424,
+  "critic_id": 110607,
+  "critic_name": "أبو حاتم الرازي",
+  "scholar_id": 5484,
+  "text": "نا عبد الرحمن قال : سألت أبي عن عقبة بن خالد السكوني فقال : من الثقات صالح الحديث لا بأس به",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 706672,
+    "book_id": 61,
+    "book_title": "الجرح والتعديل لابن أبي حاتم",
+    "part": 6,
+    "page": 310,
+    "hadith_number": null,
+    "link_ids": [
+     61113172
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 121134,
+  "narrator_id": 4424,
+  "critic_id": 221280,
+  "critic_name": "ابن حجر",
+  "scholar_id": 15074,
+  "text": "هـ",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 569926,
+    "book_id": 53,
+    "book_title": "لسان الميزان",
+    "part": 9,
+    "page": 372,
+    "hadith_number": null,
+    "link_ids": [
+     53135712
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 158450,
+  "narrator_id": 4424,
+  "critic_id": 143422,
+  "critic_name": "الذهبى",
+  "scholar_id": 15075,
+  "text": "الحافظ",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 497818,
+    "book_id": 50,
+    "book_title": "الكاشف في معرفة من له رواية في الكتب الستة",
+    "part": 3,
+    "page": 424,
+    "hadith_number": null,
+    "link_ids": [
+     50040162
+    ]
+   }
+  ]
+ },
+ {
+  "say_id": 158451,
+  "narrator_id": 4424,
+  "critic_id": 221280,
+  "critic_name": "ابن حجر",
+  "scholar_id": 15074,
+  "text": "صدوق صاحب حديث",
+  "sort": 1,
+  "refs": [
+   {
+    "node_id": 517314,
+    "book_id": 51,
+    "book_title": "تقريب التهذيب",
+    "part": 1,
+    "page": 683,
+    "hadith_number": null,
+    "link_ids": [
+     51052742
+    ]
+   }
+  ]
+ }
+]

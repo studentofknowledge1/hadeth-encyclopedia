@@ -1,0 +1,24 @@
+[package]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+name = "talib-mapped"
+description = "A file the program never rewrites in place, mapped read-only: the workspace's one unsafe call"
+
+[dependencies]
+memmap2 = "0.9"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# Not the workspace's lints: there `unsafe_code` is "forbid", which no `allow` can lift. Here it is "deny", lifted on
+# the one function that maps; every unsafe block must say why it is sound, and hold one unsafe operation.
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"

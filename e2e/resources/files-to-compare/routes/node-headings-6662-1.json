@@ -1,0 +1,567 @@
+[
+ {
+  "id": 6663,
+  "is_leaf": false,
+  "tarf": "سورة الفاتحة"
+ },
+ {
+  "id": 6668,
+  "is_leaf": false,
+  "tarf": "سورة البقرة"
+ },
+ {
+  "id": 6792,
+  "is_leaf": false,
+  "tarf": "سورة آل عمران"
+ },
+ {
+  "id": 6839,
+  "is_leaf": false,
+  "tarf": "سورة النساء"
+ },
+ {
+  "id": 6902,
+  "is_leaf": false,
+  "tarf": "سورة المائدة"
+ },
+ {
+  "id": 6940,
+  "is_leaf": false,
+  "tarf": "سورة الأنعام"
+ },
+ {
+  "id": 6961,
+  "is_leaf": false,
+  "tarf": "سورة الأعراف"
+ },
+ {
+  "id": 6975,
+  "is_leaf": false,
+  "tarf": "سورة الأنفال"
+ },
+ {
+  "id": 6993,
+  "is_leaf": false,
+  "tarf": "سورة براءة"
+ },
+ {
+  "id": 7040,
+  "is_leaf": false,
+  "tarf": "سورة يونس"
+ },
+ {
+  "id": 7045,
+  "is_leaf": false,
+  "tarf": "سورة هود"
+ },
+ {
+  "id": 7060,
+  "is_leaf": false,
+  "tarf": "سورة يوسف"
+ },
+ {
+  "id": 7076,
+  "is_leaf": false,
+  "tarf": "سورة الرعد"
+ },
+ {
+  "id": 7079,
+  "is_leaf": false,
+  "tarf": "سورة إبراهيم"
+ },
+ {
+  "id": 7086,
+  "is_leaf": false,
+  "tarf": "سورة الحجر"
+ },
+ {
+  "id": 7098,
+  "is_leaf": false,
+  "tarf": "سورة النحل"
+ },
+ {
+  "id": 7101,
+  "is_leaf": false,
+  "tarf": "سورة بني إسرائيل"
+ },
+ {
+  "id": 7133,
+  "is_leaf": false,
+  "tarf": "سورة الكهف"
+ },
+ {
+  "id": 7146,
+  "is_leaf": false,
+  "tarf": "سورة كهيعص"
+ },
+ {
+  "id": 7159,
+  "is_leaf": false,
+  "tarf": "سورة طه"
+ },
+ {
+  "id": 7166,
+  "is_leaf": false,
+  "tarf": "سورة الأنبياء"
+ },
+ {
+  "id": 7171,
+  "is_leaf": false,
+  "tarf": "سورة الحج"
+ },
+ {
+  "id": 7179,
+  "is_leaf": false,
+  "tarf": "سورة المؤمنون"
+ },
+ {
+  "id": 7182,
+  "is_leaf": false,
+  "tarf": "سورة النور"
+ },
+ {
+  "id": 7211,
+  "is_leaf": false,
+  "tarf": "سورة الفرقان"
+ },
+ {
+  "id": 7225,
+  "is_leaf": false,
+  "tarf": "سورة الشعراء"
+ },
+ {
+  "id": 7231,
+  "is_leaf": false,
+  "tarf": "سورة النمل"
+ },
+ {
+  "id": 7234,
+  "is_leaf": false,
+  "tarf": "سورة القصص"
+ },
+ {
+  "id": 7239,
+  "is_leaf": false,
+  "tarf": "سورة العنكبوت"
+ },
+ {
+  "id": 7241,
+  "is_leaf": false,
+  "tarf": "سورة الروم"
+ },
+ {
+  "id": 7246,
+  "is_leaf": false,
+  "tarf": "سورة لقمان"
+ },
+ {
+  "id": 7252,
+  "is_leaf": false,
+  "tarf": "سورة السجدة"
+ },
+ {
+  "id": 7256,
+  "is_leaf": false,
+  "tarf": "سورة الأحزاب"
+ },
+ {
+  "id": 7287,
+  "is_leaf": false,
+  "tarf": "سورة سبإ"
+ },
+ {
+  "id": 7292,
+  "is_leaf": false,
+  "tarf": "سورة الملائكة"
+ },
+ {
+  "id": 7294,
+  "is_leaf": false,
+  "tarf": "سورة يس"
+ },
+ {
+  "id": 7298,
+  "is_leaf": false,
+  "tarf": "سورة الصافات"
+ },
+ {
+  "id": 7302,
+  "is_leaf": false,
+  "tarf": "سورة ص"
+ },
+ {
+  "id": 7310,
+  "is_leaf": false,
+  "tarf": "سورة الزمر"
+ },
+ {
+  "id": 7320,
+  "is_leaf": false,
+  "tarf": "سورة المؤمن"
+ },
+ {
+  "id": 7322,
+  "is_leaf": false,
+  "tarf": "سورة حم السجدة"
+ },
+ {
+  "id": 7328,
+  "is_leaf": false,
+  "tarf": "سورة حم عسق"
+ },
+ {
+  "id": 7331,
+  "is_leaf": false,
+  "tarf": "سورة حم الزخرف"
+ },
+ {
+  "id": 7336,
+  "is_leaf": false,
+  "tarf": "سورة حم الدخان"
+ },
+ {
+  "id": 7349,
+  "is_leaf": false,
+  "tarf": "سورة حم الجاثية"
+ },
+ {
+  "id": 7352,
+  "is_leaf": false,
+  "tarf": "سورة حم الأحقاف"
+ },
+ {
+  "id": 7357,
+  "is_leaf": false,
+  "tarf": "سورة الذين كفروا"
+ },
+ {
+  "id": 7363,
+  "is_leaf": false,
+  "tarf": "سورة الفتح"
+ },
+ {
+  "id": 7381,
+  "is_leaf": false,
+  "tarf": "سورة الحجرات"
+ },
+ {
+  "id": 7388,
+  "is_leaf": false,
+  "tarf": "سورة ق"
+ },
+ {
+  "id": 7396,
+  "is_leaf": false,
+  "tarf": "سورة والذاريات"
+ },
+ {
+  "id": 7398,
+  "is_leaf": false,
+  "tarf": "سورة والطور"
+ },
+ {
+  "id": 7401,
+  "is_leaf": false,
+  "tarf": "سورة والنجم"
+ },
+ {
+  "id": 7418,
+  "is_leaf": false,
+  "tarf": "سورة اقتربت الساعة"
+ },
+ {
+  "id": 7441,
+  "is_leaf": false,
+  "tarf": "سورة الرحمن"
+ },
+ {
+  "id": 7446,
+  "is_leaf": false,
+  "tarf": "سورة الواقعة"
+ },
+ {
+  "id": 7449,
+  "is_leaf": false,
+  "tarf": "سورة الحديد"
+ },
+ {
+  "id": 7451,
+  "is_leaf": false,
+  "tarf": "سورة المجادلة"
+ },
+ {
+  "id": 7453,
+  "is_leaf": false,
+  "tarf": "سورة الحشر"
+ },
+ {
+  "id": 7468,
+  "is_leaf": false,
+  "tarf": "سورة الممتحنة"
+ },
+ {
+  "id": 7478,
+  "is_leaf": false,
+  "tarf": "سورة الصف"
+ },
+ {
+  "id": 7481,
+  "is_leaf": false,
+  "tarf": "سورة الجمعة"
+ },
+ {
+  "id": 7487,
+  "is_leaf": false,
+  "tarf": "سورة المنافقين"
+ },
+ {
+  "id": 7504,
+  "is_leaf": false,
+  "tarf": "سورة التغابن"
+ },
+ {
+  "id": 7506,
+  "is_leaf": false,
+  "tarf": "سورة الطلاق"
+ },
+ {
+  "id": 7512,
+  "is_leaf": false,
+  "tarf": "سورة المتحرم"
+ },
+ {
+  "id": 7524,
+  "is_leaf": false,
+  "tarf": "سورة الملك"
+ },
+ {
+  "id": 7526,
+  "is_leaf": false,
+  "tarf": "سورة ن والقلم"
+ },
+ {
+  "id": 7532,
+  "is_leaf": false,
+  "tarf": "سورة الحاقة"
+ },
+ {
+  "id": 7534,
+  "is_leaf": false,
+  "tarf": "سورة سأل سائل"
+ },
+ {
+  "id": 7536,
+  "is_leaf": false,
+  "tarf": "سورة نوح"
+ },
+ {
+  "id": 7539,
+  "is_leaf": false,
+  "tarf": "سورة قل أوحي إلي"
+ },
+ {
+  "id": 7543,
+  "is_leaf": false,
+  "tarf": "سورة المزمل"
+ },
+ {
+  "id": 7545,
+  "is_leaf": false,
+  "tarf": "سورة المدثر"
+ },
+ {
+  "id": 7557,
+  "is_leaf": false,
+  "tarf": "سورة القيامة"
+ },
+ {
+  "id": 7564,
+  "is_leaf": false,
+  "tarf": "سورة هل أتى على الإنسان"
+ },
+ {
+  "id": 7566,
+  "is_leaf": false,
+  "tarf": "سورة والمرسلات"
+ },
+ {
+  "id": 7577,
+  "is_leaf": false,
+  "tarf": "سورة عم يتساءلون"
+ },
+ {
+  "id": 7580,
+  "is_leaf": false,
+  "tarf": "سورة والنازعات"
+ },
+ {
+  "id": 7583,
+  "is_leaf": false,
+  "tarf": "سورة عبس"
+ },
+ {
+  "id": 7585,
+  "is_leaf": false,
+  "tarf": "سورة إذا الشمس كورت"
+ },
+ {
+  "id": 7587,
+  "is_leaf": false,
+  "tarf": "سورة إذا السماء انفطرت"
+ },
+ {
+  "id": 7589,
+  "is_leaf": false,
+  "tarf": "سورة ويل للمطففين"
+ },
+ {
+  "id": 7591,
+  "is_leaf": false,
+  "tarf": "سورة إذا السماء انشقت"
+ },
+ {
+  "id": 7596,
+  "is_leaf": false,
+  "tarf": "سورة البروج"
+ },
+ {
+  "id": 7598,
+  "is_leaf": false,
+  "tarf": "سورة الطارق"
+ },
+ {
+  "id": 7600,
+  "is_leaf": false,
+  "tarf": "سورة سبح اسم ربك الأعلى"
+ },
+ {
+  "id": 7602,
+  "is_leaf": false,
+  "tarf": "سورة هل أتاك حديث الغاشية"
+ },
+ {
+  "id": 7604,
+  "is_leaf": false,
+  "tarf": "سورة والفجر"
+ },
+ {
+  "id": 7606,
+  "is_leaf": false,
+  "tarf": "سورة لا أقسم"
+ },
+ {
+  "id": 7608,
+  "is_leaf": false,
+  "tarf": "سورة والشمس وضحاها"
+ },
+ {
+  "id": 7610,
+  "is_leaf": false,
+  "tarf": "سورة والليل إذا يغشى"
+ },
+ {
+  "id": 7625,
+  "is_leaf": false,
+  "tarf": "سورة والضحى"
+ },
+ {
+  "id": 7629,
+  "is_leaf": false,
+  "tarf": "سورة ألم نشرح لك"
+ },
+ {
+  "id": 7631,
+  "is_leaf": false,
+  "tarf": "سورة والتين"
+ },
+ {
+  "id": 7633,
+  "is_leaf": false,
+  "tarf": "سورة اقرأ باسم ربك الذي خلق"
+ },
+ {
+  "id": 7645,
+  "is_leaf": false,
+  "tarf": "سورة القدر"
+ },
+ {
+  "id": 7647,
+  "is_leaf": false,
+  "tarf": "سورة لم يكن"
+ },
+ {
+  "id": 7652,
+  "is_leaf": false,
+  "tarf": "سورة إذا زلزلت الأرض زلزالها"
+ },
+ {
+  "id": 7657,
+  "is_leaf": false,
+  "tarf": "سورة والعاديات"
+ },
+ {
+  "id": 7659,
+  "is_leaf": false,
+  "tarf": "سورة القارعة"
+ },
+ {
+  "id": 7661,
+  "is_leaf": false,
+  "tarf": "سورة ألهاكم"
+ },
+ {
+  "id": 7663,
+  "is_leaf": false,
+  "tarf": "سورة والعصر"
+ },
+ {
+  "id": 7665,
+  "is_leaf": false,
+  "tarf": "سورة ويل لكل همزة"
+ },
+ {
+  "id": 7667,
+  "is_leaf": false,
+  "tarf": "سورة ألم تر"
+ },
+ {
+  "id": 7669,
+  "is_leaf": false,
+  "tarf": "سورة لإيلاف قريش"
+ },
+ {
+  "id": 7671,
+  "is_leaf": false,
+  "tarf": "سورة أرأيت"
+ },
+ {
+  "id": 7673,
+  "is_leaf": false,
+  "tarf": "سورة إنا أعطيناك الكوثر"
+ },
+ {
+  "id": 7678,
+  "is_leaf": false,
+  "tarf": "سورة قل يا أيها الكافرون"
+ },
+ {
+  "id": 7680,
+  "is_leaf": false,
+  "tarf": "سورة إذا جاء نصر الله"
+ },
+ {
+  "id": 7698,
+  "is_leaf": false,
+  "tarf": "سورة قل هو الله أحد"
+ },
+ {
+  "id": 7703,
+  "is_leaf": false,
+  "tarf": "سورة قل أعوذ برب الفلق"
+ },
+ {
+  "id": 7705,
+  "is_leaf": false,
+  "tarf": "سورة قل أعوذ برب الناس"
+ }
+]

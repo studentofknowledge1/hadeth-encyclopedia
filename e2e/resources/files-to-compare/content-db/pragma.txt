@@ -1,0 +1,5 @@
+integrity_check ok
+foreign_key_check 0
+page_size 4096
+encoding UTF-8
+schema_version_row 6

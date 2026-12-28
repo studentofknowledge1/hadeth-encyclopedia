@@ -1,0 +1,105 @@
+# Development
+
+How to build موسوعة طالب الحديث (Talib al-Hadith) from its source, test it and make a release. To install the program, see the
+[README](../README.md).
+
+## Build from source
+
+You need, on Linux:
+
+- [Rust](https://rustup.rs) (the version in `rust-toolchain.toml` installs itself) and Node.js 22 with npm;
+- a C compiler, WebKitGTK 4.1 and GTK 3 (Arch: `base-devel webkit2gtk-4.1`; Debian and Ubuntu: `build-essential
+  libwebkit2gtk-4.1-dev librsvg2-dev libssl-dev`);
+- the data: `content.db` and the folder `index/`, in `data/`. They are not in git: `scripts/get-data.sh` fetches
+  them from the release `data-1` and checks them; [data/SOURCE.md](../data/SOURCE.md) says how to do it by hand.
+
+```sh
+scripts/build.sh --app    # the app alone
+scripts/run.sh            # starts it
+```
+
+The first build also installs the npm packages and packs `data/`, in a few minutes; the first start prepares the data in
+`~/.local/share/org.talib.hadith`.
+
+## The packages
+
+`scripts/build.sh <folder>` makes all five and their SHA-256 sums. It needs `docker`, in which they are built, and `bsdtar`, to
+look through the result. Arch's package is the .deb repacked, by `packaging/aur/PKGBUILD`.
+
+A step at a time, for one system only:
+
+```sh
+scripts/build.sh --only shared <folder>     # what the packages share: the npm packages, the window and the packed data
+scripts/build.sh --only linux <folder>      # .deb, .rpm and AppImage; or: windows
+scripts/build.sh --only arch <folder>       # Arch's, of the .deb in that folder
+```
+
+## Tests
+
+```sh
+scripts/check.sh     # the linters and the fast tests: Rust, the window, the e2e suites' style
+```
+
+The e2e suites are Robot Framework's. They read `data/`; those of the window (`e2e/*/ui`) also need `tauri-driver` and
+`WebKitWebDriver`:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r e2e/requirements.txt    # once
+scripts/build.sh --app
+.venv/bin/python -m robot --exclude ui --outputdir e2e/results/x e2e      # those on talib-cli
+e2e/run-ui.sh search/ui                                                   # those of the window: a folder, or all
+```
+
+## On GitHub
+
+- `.github/workflows/check.yml` runs the three parts of `scripts/check.sh` at every push and pull request, without the data.
+- `.github/workflows/release.yml` makes a release. It is started by hand (Actions, release, Run workflow) or by a tag
+  `v<version>`, builds the five packages by the steps above and puts them, with their sums, on a **draft** release with the text
+  of `.github/release-notes.md`. Nobody sees the draft until it is published on its page.
+
+To make a release:
+
+1. Raise `version` in `Cargo.toml`, `app/src-tauri/tauri.conf.json` and `app/ui/package.json`, `_ver` in
+   `packaging/aur/PKGBUILD`, and the names of the files in the README's download links.
+2. Push, and start the workflow.
+3. Look at the draft, try its packages, and publish it.
+4. Update the AUR package.
+
+The data is on a release of its own, `data-1`, which the workflow fetches. If the data changes: put the new sums in
+`data/SOURCE.md`, make the archive with `scripts/data-archive.sh <folder>`, and attach it to a new release (`data-2`, the name
+being in `data/SOURCE.md` and the two scripts).
+
+## The AUR
+
+`talib-hadith-bin` on the AUR is `packaging/aur/PKGBUILD` with the sha256 of the release's .deb. It is updated by hand: pushing
+from GitHub would mean keeping the AUR's SSH key there.
+
+The first time, with your SSH key in your AUR account, clone its repository beside this one and set the author of its commits
+in it:
+
+```sh
+git clone ssh://aur@aur.archlinux.org/talib-hadith-bin.git ../talib-hadith-bin
+git -C ../talib-hadith-bin config user.name <name>
+git -C ../talib-hadith-bin config user.email <address>
+```
+
+At every release, once it is published (the sum is read from it):
+
+```sh
+scripts/aur.sh ../talib-hadith-bin          # writes PKGBUILD and .SRCINFO there, and commits
+git -C ../talib-hadith-bin push
+```
+
+## Layout
+
+| Folder | What is in it |
+|---|---|
+| `crates/talib-core` | the reads, the search, the user's data; `schema/schema.json` describes every table of `content.db` |
+| `crates/talib-api` | the `/v1` API, the only way to the content |
+| `crates/talib-cli` | the command line and the data's tools |
+| `crates/talib-mapped` | the read-only file mapping |
+| `app/ui` | the window (Vue, TypeScript) |
+| `app/src-tauri` | its shell (Tauri) |
+| `e2e` | the tests on the real app and the real data |
+| `packaging`, `scripts` | the packages, the builds, the data's archive, the icon and the fonts |
+| `.github` | the checks and the release on GitHub |

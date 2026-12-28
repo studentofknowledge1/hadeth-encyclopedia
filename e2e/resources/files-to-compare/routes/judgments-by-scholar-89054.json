@@ -1,0 +1,27 @@
+[
+ {
+  "scholar_id": 12982,
+  "scholar_name": "الدارقطني",
+  "judgments": [
+   {
+    "judgment_ids": [
+     480389
+    ],
+    "text": "والصحيح حديث المغيرة",
+    "refs": [
+     {
+      "node_id": 755060,
+      "book_id": 75,
+      "book_title": "العلل الواردة في الأحاديث النبوية",
+      "part": 7,
+      "page": 111,
+      "hadith_number": null,
+      "link_ids": [
+       75012442
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

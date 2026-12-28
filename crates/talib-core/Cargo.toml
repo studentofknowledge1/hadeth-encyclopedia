@@ -1,0 +1,32 @@
+[package]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+name = "talib-core"
+
+[dependencies]
+zstd = { workspace = true, features = ["zstdmt"] }
+thiserror.workspace = true
+talib-mapped.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+tantivy.workspace = true
+# the free space of a disk (tantivy has it already)
+fs4 = { version = "0.13", default-features = false, features = ["sync"] }
+bincode.workspace = true
+sha2 = "0.10"
+# xxHash3-128 of the built data, checked at every start (damage, not tampering: fast, streaming)
+twox-hash = { version = "2", default-features = false, features = ["std", "xxhash3_128"] }
+roxmltree.workspace = true
+# the answer types' OpenAPI schemas (derive only; the routes are in talib-api)
+utoipa.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

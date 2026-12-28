@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "talib",
+  "version": "1.0.0",
+  "identifier": "org.talib.hadith",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../ui/dist"
+  },
+  "app": {
+    "windows": [{ "create": false, "title": "موسوعة طالب الحديث", "width": 1280, "height": 820, "minWidth": 820, "minHeight": 560, "center": true, "preventOverflow": true }],
+    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost talib: http://talib.localhost ws://localhost:1420" }
+  },
+  "bundle": { "active": true, "targets": "all", "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico", "icons/icon.png"],
+    "resources": {
+      "../../LICENSE": "licenses/GPL-3.0.txt",
+      "../ui/src/fonts/NotoNaskh-OFL.txt": "licenses/NotoNaskh-OFL.txt",
+      "../ui/src/fonts/Amiri-OFL.txt": "licenses/Amiri-OFL.txt",
+      "../ui/src/fonts/Kitab-OFL.txt": "licenses/Kitab-OFL.txt",
+      "../ui/src/fonts/Nazli-GPL.txt": "licenses/Nazli-GPL.txt",
+      "../ui/src/fonts/PrimeIcons-MIT.txt": "licenses/PrimeIcons-MIT.txt"
+    }
+  }
+}

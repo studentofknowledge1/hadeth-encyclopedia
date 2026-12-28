@@ -1,0 +1,82 @@
+[
+ {
+  "student_id": 484,
+  "teacher_id": 4424,
+  "hadiths_count": 5
+ },
+ {
+  "student_id": 549,
+  "teacher_id": 4424,
+  "hadiths_count": 4
+ },
+ {
+  "student_id": 2102,
+  "teacher_id": 4424,
+  "hadiths_count": 2
+ },
+ {
+  "student_id": 2594,
+  "teacher_id": 4424,
+  "hadiths_count": 1
+ },
+ {
+  "student_id": 2679,
+  "teacher_id": 4424,
+  "hadiths_count": 13
+ },
+ {
+  "student_id": 3689,
+  "teacher_id": 4424,
+  "hadiths_count": 63
+ },
+ {
+  "student_id": 3889,
+  "teacher_id": 4424,
+  "hadiths_count": 20
+ },
+ {
+  "student_id": 4316,
+  "teacher_id": 4424,
+  "hadiths_count": 1
+ },
+ {
+  "student_id": 5027,
+  "teacher_id": 4424,
+  "hadiths_count": 1
+ },
+ {
+  "student_id": 5634,
+  "teacher_id": 4424,
+  "hadiths_count": 3
+ },
+ {
+  "student_id": 5774,
+  "teacher_id": 4424,
+  "hadiths_count": 2
+ },
+ {
+  "student_id": 6257,
+  "teacher_id": 4424,
+  "hadiths_count": 1
+ },
+ {
+  "student_id": 6581,
+  "teacher_id": 4424,
+  "hadiths_count": 1
+ },
+ {
+  "student_id": 7006,
+  "teacher_id": 4424,
+  "hadiths_count": 2
+ },
+ {
+  "student_id": 10025,
+  "teacher_id": 4424,
+  "hadiths_count": 3
+ },
+ {
+  "student_id": 105100,
+  "teacher_id": 4424,
+  "hadiths_count": 1
+ }
+]

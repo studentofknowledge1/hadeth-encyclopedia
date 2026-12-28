@@ -1,0 +1,38 @@
+[package]
+name = "talib-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# the build the E2E suites start: the window loads the built UI instead of the dev server
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+axum.workspace = true
+http.workspace = true
+open = "5.4.5"
+serde.workspace = true
+talib-api.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[dev-dependencies]
+rusqlite.workspace = true
+serde_json.workspace = true
+talib-core.workspace = true
+tauri = { version = "2", features = ["test"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

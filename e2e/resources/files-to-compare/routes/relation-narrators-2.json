@@ -1,0 +1,614 @@
+[
+ {
+  "narrator_id": 12,
+  "relations": 29
+ },
+ {
+  "narrator_id": 19,
+  "relations": 4
+ },
+ {
+  "narrator_id": 78,
+  "relations": 1
+ },
+ {
+  "narrator_id": 234,
+  "relations": 2
+ },
+ {
+  "narrator_id": 417,
+  "relations": 1
+ },
+ {
+  "narrator_id": 452,
+  "relations": 7
+ },
+ {
+  "narrator_id": 549,
+  "relations": 5
+ },
+ {
+  "narrator_id": 684,
+  "relations": 18
+ },
+ {
+  "narrator_id": 693,
+  "relations": 7
+ },
+ {
+  "narrator_id": 723,
+  "relations": 2
+ },
+ {
+  "narrator_id": 736,
+  "relations": 8
+ },
+ {
+  "narrator_id": 886,
+  "relations": 13
+ },
+ {
+  "narrator_id": 968,
+  "relations": 2
+ },
+ {
+  "narrator_id": 995,
+  "relations": 5
+ },
+ {
+  "narrator_id": 1041,
+  "relations": 2
+ },
+ {
+  "narrator_id": 1098,
+  "relations": 2
+ },
+ {
+  "narrator_id": 1130,
+  "relations": 14
+ },
+ {
+  "narrator_id": 1132,
+  "relations": 5
+ },
+ {
+  "narrator_id": 1236,
+  "relations": 1
+ },
+ {
+  "narrator_id": 1272,
+  "relations": 10
+ },
+ {
+  "narrator_id": 1321,
+  "relations": 2
+ },
+ {
+  "narrator_id": 1513,
+  "relations": 16
+ },
+ {
+  "narrator_id": 1556,
+  "relations": 4
+ },
+ {
+  "narrator_id": 1610,
+  "relations": 2
+ },
+ {
+  "narrator_id": 1620,
+  "relations": 3
+ },
+ {
+  "narrator_id": 1647,
+  "relations": 2
+ },
+ {
+  "narrator_id": 1678,
+  "relations": 11
+ },
+ {
+  "narrator_id": 1738,
+  "relations": 5
+ },
+ {
+  "narrator_id": 1760,
+  "relations": 2
+ },
+ {
+  "narrator_id": 1792,
+  "relations": 1
+ },
+ {
+  "narrator_id": 1797,
+  "relations": 5
+ },
+ {
+  "narrator_id": 1811,
+  "relations": 12
+ },
+ {
+  "narrator_id": 1968,
+  "relations": 2
+ },
+ {
+  "narrator_id": 2001,
+  "relations": 2
+ },
+ {
+  "narrator_id": 2026,
+  "relations": 11
+ },
+ {
+  "narrator_id": 2182,
+  "relations": 4
+ },
+ {
+  "narrator_id": 2299,
+  "relations": 1
+ },
+ {
+  "narrator_id": 2330,
+  "relations": 4
+ },
+ {
+  "narrator_id": 2332,
+  "relations": 61
+ },
+ {
+  "narrator_id": 2335,
+  "relations": 1
+ },
+ {
+  "narrator_id": 2339,
+  "relations": 45
+ },
+ {
+  "narrator_id": 2349,
+  "relations": 1
+ },
+ {
+  "narrator_id": 2400,
+  "relations": 11
+ },
+ {
+  "narrator_id": 2425,
+  "relations": 3
+ },
+ {
+  "narrator_id": 2478,
+  "relations": 6
+ },
+ {
+  "narrator_id": 2544,
+  "relations": 5
+ },
+ {
+  "narrator_id": 2630,
+  "relations": 1
+ },
+ {
+  "narrator_id": 2640,
+  "relations": 2
+ },
+ {
+  "narrator_id": 2644,
+  "relations": 10
+ },
+ {
+  "narrator_id": 2661,
+  "relations": 1
+ },
+ {
+  "narrator_id": 2690,
+  "relations": 10
+ },
+ {
+  "narrator_id": 2704,
+  "relations": 3
+ },
+ {
+  "narrator_id": 2757,
+  "relations": 3
+ },
+ {
+  "narrator_id": 2777,
+  "relations": 13
+ },
+ {
+  "narrator_id": 2798,
+  "relations": 2
+ },
+ {
+  "narrator_id": 2830,
+  "relations": 7
+ },
+ {
+  "narrator_id": 2869,
+  "relations": 73
+ },
+ {
+  "narrator_id": 3032,
+  "relations": 1
+ },
+ {
+  "narrator_id": 3113,
+  "relations": 1
+ },
+ {
+  "narrator_id": 3257,
+  "relations": 1
+ },
+ {
+  "narrator_id": 3340,
+  "relations": 49
+ },
+ {
+  "narrator_id": 3447,
+  "relations": 2
+ },
+ {
+  "narrator_id": 3491,
+  "relations": 1
+ },
+ {
+  "narrator_id": 3601,
+  "relations": 12
+ },
+ {
+  "narrator_id": 3602,
+  "relations": 1
+ },
+ {
+  "narrator_id": 3754,
+  "relations": 11
+ },
+ {
+  "narrator_id": 3868,
+  "relations": 8
+ },
+ {
+  "narrator_id": 3895,
+  "relations": 1
+ },
+ {
+  "narrator_id": 3921,
+  "relations": 3
+ },
+ {
+  "narrator_id": 4042,
+  "relations": 5
+ },
+ {
+  "narrator_id": 4049,
+  "relations": 21
+ },
+ {
+  "narrator_id": 4085,
+  "relations": 11
+ },
+ {
+  "narrator_id": 4137,
+  "relations": 3
+ },
+ {
+  "narrator_id": 4227,
+  "relations": 5
+ },
+ {
+  "narrator_id": 4311,
+  "relations": 1
+ },
+ {
+  "narrator_id": 4328,
+  "relations": 2
+ },
+ {
+  "narrator_id": 4385,
+  "relations": 1
+ },
+ {
+  "narrator_id": 4389,
+  "relations": 170
+ },
+ {
+  "narrator_id": 4463,
+  "relations": 4
+ },
+ {
+  "narrator_id": 4541,
+  "relations": 9
+ },
+ {
+  "narrator_id": 4851,
+  "relations": 5
+ },
+ {
+  "narrator_id": 4877,
+  "relations": 7
+ },
+ {
+  "narrator_id": 4983,
+  "relations": 3
+ },
+ {
+  "narrator_id": 5211,
+  "relations": 19
+ },
+ {
+  "narrator_id": 5235,
+  "relations": 5
+ },
+ {
+  "narrator_id": 5244,
+  "relations": 3
+ },
+ {
+  "narrator_id": 5347,
+  "relations": 8
+ },
+ {
+  "narrator_id": 5401,
+  "relations": 7
+ },
+ {
+  "narrator_id": 5407,
+  "relations": 15
+ },
+ {
+  "narrator_id": 5526,
+  "relations": 4
+ },
+ {
+  "narrator_id": 5601,
+  "relations": 3
+ },
+ {
+  "narrator_id": 5771,
+  "relations": 2
+ },
+ {
+  "narrator_id": 5808,
+  "relations": 1
+ },
+ {
+  "narrator_id": 5877,
+  "relations": 31
+ },
+ {
+  "narrator_id": 5890,
+  "relations": 4
+ },
+ {
+  "narrator_id": 5949,
+  "relations": 1
+ },
+ {
+  "narrator_id": 6133,
+  "relations": 7
+ },
+ {
+  "narrator_id": 6521,
+  "relations": 3
+ },
+ {
+  "narrator_id": 6655,
+  "relations": 4
+ },
+ {
+  "narrator_id": 6703,
+  "relations": 5
+ },
+ {
+  "narrator_id": 6709,
+  "relations": 1
+ },
+ {
+  "narrator_id": 6722,
+  "relations": 12
+ },
+ {
+  "narrator_id": 6739,
+  "relations": 1
+ },
+ {
+  "narrator_id": 6858,
+  "relations": 3
+ },
+ {
+  "narrator_id": 6890,
+  "relations": 2
+ },
+ {
+  "narrator_id": 7003,
+  "relations": 2
+ },
+ {
+  "narrator_id": 7029,
+  "relations": 5
+ },
+ {
+  "narrator_id": 7037,
+  "relations": 2
+ },
+ {
+  "narrator_id": 7069,
+  "relations": 1
+ },
+ {
+  "narrator_id": 7091,
+  "relations": 1
+ },
+ {
+  "narrator_id": 7295,
+  "relations": 2
+ },
+ {
+  "narrator_id": 7385,
+  "relations": 1
+ },
+ {
+  "narrator_id": 7447,
+  "relations": 4
+ },
+ {
+  "narrator_id": 7548,
+  "relations": 2
+ },
+ {
+  "narrator_id": 7556,
+  "relations": 2
+ },
+ {
+  "narrator_id": 8259,
+  "relations": 7
+ },
+ {
+  "narrator_id": 8646,
+  "relations": 4
+ },
+ {
+  "narrator_id": 9071,
+  "relations": 2
+ },
+ {
+  "narrator_id": 9191,
+  "relations": 4
+ },
+ {
+  "narrator_id": 10445,
+  "relations": 1
+ },
+ {
+  "narrator_id": 10705,
+  "relations": 1
+ },
+ {
+  "narrator_id": 10812,
+  "relations": 1
+ },
+ {
+  "narrator_id": 11032,
+  "relations": 6
+ },
+ {
+  "narrator_id": 11572,
+  "relations": 3
+ },
+ {
+  "narrator_id": 11610,
+  "relations": 1
+ },
+ {
+  "narrator_id": 11890,
+  "relations": 3
+ },
+ {
+  "narrator_id": 11995,
+  "relations": 1
+ },
+ {
+  "narrator_id": 12265,
+  "relations": 1
+ },
+ {
+  "narrator_id": 12589,
+  "relations": 3
+ },
+ {
+  "narrator_id": 12740,
+  "relations": 2
+ },
+ {
+  "narrator_id": 12772,
+  "relations": 1
+ },
+ {
+  "narrator_id": 12792,
+  "relations": 10
+ },
+ {
+  "narrator_id": 12900,
+  "relations": 3
+ },
+ {
+  "narrator_id": 13246,
+  "relations": 1
+ },
+ {
+  "narrator_id": 13311,
+  "relations": 1
+ },
+ {
+  "narrator_id": 13317,
+  "relations": 1
+ },
+ {
+  "narrator_id": 13638,
+  "relations": 1
+ },
+ {
+  "narrator_id": 13987,
+  "relations": 3
+ },
+ {
+  "narrator_id": 14286,
+  "relations": 1
+ },
+ {
+  "narrator_id": 14724,
+  "relations": 1
+ },
+ {
+  "narrator_id": 14890,
+  "relations": 5
+ },
+ {
+  "narrator_id": 16285,
+  "relations": 3
+ },
+ {
+  "narrator_id": 17042,
+  "relations": 1
+ },
+ {
+  "narrator_id": 18101,
+  "relations": 1
+ },
+ {
+  "narrator_id": 18119,
+  "relations": 1
+ },
+ {
+  "narrator_id": 18204,
+  "relations": 1
+ },
+ {
+  "narrator_id": 18700,
+  "relations": 1
+ },
+ {
+  "narrator_id": 19450,
+  "relations": 1
+ },
+ {
+  "narrator_id": 19505,
+  "relations": 4
+ },
+ {
+  "narrator_id": 20145,
+  "relations": 1
+ },
+ {
+  "narrator_id": 20496,
+  "relations": 1
+ },
+ {
+  "narrator_id": 22369,
+  "relations": 2
+ },
+ {
+  "narrator_id": 22451,
+  "relations": 5
+ }
+]

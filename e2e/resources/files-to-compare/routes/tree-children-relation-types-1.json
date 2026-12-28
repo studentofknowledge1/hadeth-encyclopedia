@@ -1,0 +1,223 @@
+[
+ {
+  "id": 2,
+  "label": "الاختلاط",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 2,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 3,
+  "label": "الإرسال",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 3,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 4,
+  "label": "الإدراك",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 4,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 5,
+  "label": "التدليس",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 5,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 7,
+  "label": "إثبات سماع الراوي",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 7,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 8,
+  "label": "الاختلاف في سماع الراوي",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 8,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 14,
+  "label": "التضعيف الضمني",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 14,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 15,
+  "label": "التوثيق الضمني",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 15,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 16,
+  "label": "التوثيق الاستثنائي",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 16,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 17,
+  "label": "التضعيف الاستثنائي",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 17,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 18,
+  "label": "المفاضلة بين الرواة",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 18,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 19,
+  "label": "المفاضلة بين الرواة في راو",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 19,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 20,
+  "label": "المفاضلة بين الرواة في بلد",
+  "parent_id": 1,
+  "is_leaf": true,
+  "node_id": 20,
+  "is_colored": null,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ }
+]

@@ -1,0 +1,223 @@
+[
+ {
+  "id": 2,
+  "label": "كتاب العلم",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 18466,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 68,
+  "label": "العقيدة",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 28629,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 1320,
+  "label": "التفسير وعلوم القرآن",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 28856,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 7984,
+  "label": "الحديث وعلومه",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 29086,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 8333,
+  "label": "الفقه",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 43016,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 31639,
+  "label": "الآداب الشرعية",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 17938,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 34650,
+  "label": "أصول الفقه",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 20471,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 36927,
+  "label": "السيرة",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 29233,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 38812,
+  "label": "التاريخ والأمم السابقة",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 33694,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 39447,
+  "label": "الدعوة الإسلامية",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 32020,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 39468,
+  "label": "التربية والأسرة",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 34102,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 39783,
+  "label": "الأدب واللغة",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 34119,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ },
+ {
+  "id": 40020,
+  "label": "الاقتصاد الإسلامي",
+  "parent_id": 1,
+  "is_leaf": false,
+  "node_id": 34118,
+  "is_colored": true,
+  "rawy_id": null,
+  "flags": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "link_id": null,
+  "results_count": null
+ }
+]

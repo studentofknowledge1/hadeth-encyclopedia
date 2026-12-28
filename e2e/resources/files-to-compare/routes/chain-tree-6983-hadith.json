@@ -1,0 +1,181 @@
+{
+ "hadiths": 1,
+ "chains": 1,
+ "nodes": [
+  {
+   "narrator": 822,
+   "parent": null,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 3186,
+   "parent": 0,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 2779,
+   "parent": 1,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 6217,
+   "parent": 2,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 4206,
+   "parent": 3,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 504,
+   "parent": 4,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 5495,
+   "parent": 5,
+   "chains": 1,
+   "ends": [
+    6983
+   ],
+   "own": true,
+   "cut": null
+  }
+ ],
+ "narrators": [
+  {
+   "id": 504,
+   "name": "أحمد بن النضر بن عبد الوهاب",
+   "short_name": "أحمد بن النضر النيسابوري",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "كان يحفظ",
+   "tabaqa": "الحادية عشرة",
+   "death_year": "291 هـ : 300 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 822,
+   "name": "أنس بن مالك بن النضر بن ضمضم بن زيد بن حرام بن جندب بن عامر بن غنم بن عدي بن النجار",
+   "short_name": "أنس بن مالك",
+   "rank_ibn_hajar": "صحابي مشهور",
+   "rank_dhahabi": "الصحابي",
+   "tabaqa": "صحابي مشهور",
+   "death_year": "90 هـ ، أو 91 هـ ، أو 92 هـ ، أو 93 هـ",
+   "grade": {
+    "grade": "companion",
+    "rank": 1,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 2779,
+   "name": "شعبة بن الحجاج بن الورد",
+   "short_name": "شعبة بن الحجاج",
+   "rank_ibn_hajar": "ثقة حافظ , متقن",
+   "rank_dhahabi": "أمير المؤمنين في الحديث , ثبت حجة ويخطئ في الأسماء قليلا",
+   "tabaqa": "السابعة",
+   "death_year": "160 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 3186,
+   "name": "عبد الحميد بن دينار ، هو ابن كرديد ، وقيل : ابن واصل",
+   "short_name": "عبد الحميد بن دينار صاحب الزيادي",
+   "rank_ibn_hajar": "ثقة",
+   "rank_dhahabi": "صدوق",
+   "tabaqa": "الرابعة",
+   "death_year": "",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 4206,
+   "name": "عبيد الله بن معاذ بن معاذ بن نصر بن حسان بن الحر بن مالك بن الخشخاش",
+   "short_name": "عبيد الله بن معاذ بن معاذ",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "قال أبو داود : كان يحفظ نحو عشرة آلاف حديث ، وكان فصيحا",
+   "tabaqa": "العاشرة",
+   "death_year": "237هـ أو 238هـ  ويقال : 233هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 5495,
+   "name": "محمد بن إسماعيل بن إبراهيم بن المغيرة ابن بذدزبة ، وقيل : بردزبة ، وقيل : ابن الأحنف",
+   "short_name": "البخاري",
+   "rank_ibn_hajar": "جبل الحفظ وإمام الدنيا في فقه الحديث",
+   "rank_dhahabi": "كان إماما حافظا حجة رأسا في الفقه والحديث مجتهدا ، من أفراد العالم مع الدين والورع والتأله",
+   "tabaqa": "الحادية عشرة",
+   "death_year": "256 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6217,
+   "name": "معاذ بن معاذ بن نصر بن حسان بن الحر بن مالك بن الخشخاش",
+   "short_name": "معاذ بن معاذ بن نصر",
+   "rank_ibn_hajar": "ثقة متقن",
+   "rank_dhahabi": "قال أحمد : إليه المنتهى في التثبت بالبصرة",
+   "tabaqa": "كبار التاسعة",
+   "death_year": "195 هـ  ، أو 196 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  }
+ ],
+ "ends": [
+  {
+   "hadith": 6983,
+   "book": 1,
+   "title": "صحيح البخاري",
+   "number": "4648",
+   "part": 6,
+   "page": 62
+  }
+ ]
+}

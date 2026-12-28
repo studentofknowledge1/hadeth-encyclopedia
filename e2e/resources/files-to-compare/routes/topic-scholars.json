@@ -1,0 +1,426 @@
+[
+ {
+  "scholar_id": 130,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 443,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 484,
+  "sayings": 14
+ },
+ {
+  "scholar_id": 549,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 676,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 822,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 1389,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 1619,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 2081,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 2472,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 2779,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 3133,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 3375,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 3414,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 3447,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 3562,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 3714,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 3834,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 3875,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 4361,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 4500,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 4514,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 4563,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 4677,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 5361,
+  "sayings": 6
+ },
+ {
+  "scholar_id": 5430,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 5483,
+  "sayings": 8
+ },
+ {
+  "scholar_id": 5495,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 5532,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 5657,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 5917,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 6116,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 6571,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 6700,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 6792,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 6882,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 7006,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 7021,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 7225,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 9712,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 9725,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 10859,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 11776,
+  "sayings": 8
+ },
+ {
+  "scholar_id": 12301,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 12391,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 12426,
+  "sayings": 5
+ },
+ {
+  "scholar_id": 12746,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 12982,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 13376,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 13397,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 13536,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 13975,
+  "sayings": 25
+ },
+ {
+  "scholar_id": 13987,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 14220,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 14316,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 15071,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 15073,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 15074,
+  "sayings": 11
+ },
+ {
+  "scholar_id": 15075,
+  "sayings": 6
+ },
+ {
+  "scholar_id": 15081,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 15082,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 15083,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 15089,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 15096,
+  "sayings": 10
+ },
+ {
+  "scholar_id": 15101,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 15105,
+  "sayings": 4
+ },
+ {
+  "scholar_id": 15106,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 15113,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 15115,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 15117,
+  "sayings": 24
+ },
+ {
+  "scholar_id": 15131,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 16154,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 16194,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 16195,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 16210,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 16226,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 16249,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 19444,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 20845,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21025,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21600,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 21603,
+  "sayings": 7
+ },
+ {
+  "scholar_id": 21611,
+  "sayings": 6
+ },
+ {
+  "scholar_id": 21614,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 21639,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21640,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21665,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21671,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21678,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21679,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21685,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21725,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 21731,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 21796,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 22045,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 22104,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 22267,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 22288,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 22325,
+  "sayings": 3
+ },
+ {
+  "scholar_id": 22375,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 22393,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 22396,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 22397,
+  "sayings": 2
+ },
+ {
+  "scholar_id": 22398,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 22399,
+  "sayings": 1
+ },
+ {
+  "scholar_id": 22401,
+  "sayings": 1
+ }
+]

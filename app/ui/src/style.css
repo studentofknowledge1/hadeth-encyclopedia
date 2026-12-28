@@ -1,0 +1,604 @@
+/* The look of the app: one set of tokens, four themes (light, sepia "paper", calm: a warm dark for
+   long reading, dark). src/themes.spec.ts holds every text to its contrast on every ground. */
+:root {
+  /* the interface and the books' text in the chosen bundled naskh font (src/fonts.ts):
+     Noto Sans Arabic, from @fontsource's files split by script, WebKitGTK drew each word a pixel up or down
+     from the next (بن below the names round it). Then what the chosen font lacks from Amiri, and no system font: a mark
+     or joiner the chosen font lacks, WebKit draws with the word's last letter in the first font that has both, cut from
+     the word (src/fonts.spec.ts checks every character of the data against these files) */
+  --ui-font: var(--text-font);
+  --arabic: "Noto Naskh";
+  --text-font: var(--arabic), "Amiri";
+  --reader-size: 28px;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 16px rgb(0 0 0 / 6%);
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --text: #1d2a26;
+  --muted: #66726d;
+  --border: #ddd8cc;
+  --accent: #0f766e;
+  --accent-soft: #d9efe9;
+  --accent-text: #ffffff;
+  --reader-bg: #fffdf8;
+  --text-2: #3f4d48;
+  --matn-bg: #eef6f3;
+  --formula: #9a5b0a;
+  --mark: #fde68a;
+  /* a passage opened from its reference, in the reference's card and the book: a calm, low blue (the red was not
+     restful), apart from the yellow of a search hit (--mark) and the teal of a matn (--matn-bg) */
+  --passage-bg: #e2ebf7;
+  --passage-line: #4a78b5;
+  /* the item opened last from a list (listState.ts), the theme's accent: 5.5:1 on the light surface, 8.7:1 on the
+     dark, 5.3:1 on the paper */
+  --opened: var(--accent);
+  --good: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  /* the words on a button of the colour --bad */
+  --on-bad: #ffffff;
+  /* the edge of what is written in or switched, and a switch's knob */
+  --edge: var(--border);
+  --knob: #ffffff;
+  --selection: var(--accent-soft);
+  /* the chain tree: its branches, what the pointer lights, and the grades of Ibn Hajar's Taqrib */
+  --tree-ray: #7f8f88;
+  --tree-glow: #b7791f;
+  --g-companion: #ffffff;
+  --g-thiqa: #16a34a;
+  /* yellow and orange far apart: a pure yellow (hue 54°) and a deep, redder orange (hue 21°), still clearly not the
+     red of ضعيف (0°) */
+  --g-saduq: #ffe500;
+  --g-lesser: #ea580c;
+  --g-majhul: #a8a29e;
+  --g-weak: #e00000;
+  --g-rejected: #111111;
+  --g-none: #e7e5e4;
+  /* the ring round a dot: dark on a light page, light on a dark one, so white and black dots both show */
+  --g-ring: rgb(0 0 0 / 55%);
+  color-scheme: light;
+}
+/* the two dark themes are the screen's: on paper their light letters were pale, so a page is printed in the light
+   theme's colours from both */
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #14181a;
+    --surface: #1c2224;
+    --surface-2: #252d30;
+    --text: #e7ece9;
+    --muted: #94a19b;
+    --border: #323c3f;
+    --accent: #2dd4bf;
+    --accent-soft: #173a36;
+    --accent-text: #052e2a;
+    --reader-bg: #181d1f;
+    --text-2: #b4c0ba;
+    --matn-bg: #1d2b29;
+    --formula: #e0a84a;
+    --mark: #5b4a12;
+    --passage-bg: #233246;
+    --passage-line: #86aee0;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --tree-ray: #6b7d77;
+    --tree-glow: #fbbf24;
+    --g-companion: #ffffff;
+    --g-thiqa: #22c55e;
+    --g-saduq: #ffe81a;
+    --g-lesser: #f0600c;
+    --g-majhul: #9ca3af;
+    --g-weak: #ff1f1f;
+    --g-rejected: #000000;
+    --g-none: #44403c;
+    --g-ring: rgb(255 255 255 / 70%);
+    color-scheme: dark;
+  }
+  /* داكن هادئ: a warm brown-grey ground, a cream text and quiet colours, set as a whole and not from the dark theme's:
+     the text 11:1 on its page, and not the dark theme's 14:1; no colour of the text
+     stronger than it need be to be told from the next. The grades' dots keep their hues, a little gentler, and are as far
+     from each other as in the dark theme */
+  :root[data-theme="calm"] {
+    --bg: #251f1b;
+    --surface: #2e2823;
+    --surface-2: #37322d;
+    --text: #e0d8c9;
+    --muted: #b2aa9c;
+    --border: #4a443f;
+    --accent: #8fceaf;
+    --accent-soft: #2a3f34;
+    --accent-text: #11241b;
+    --reader-bg: #29241f;
+    --text-2: #c5bdab;
+    --matn-bg: #28352e;
+    --formula: #ebaf84;
+    --mark: #4f3d14;
+    --passage-bg: #2d3a4b;
+    --passage-line: #88abd3;
+    --good: #b5d26a;
+    --warn: #f0bf61;
+    --bad: #ed9b94;
+    --on-bad: #2c1a18;
+    --edge: #8c8177;
+    --knob: #251f1b;
+    /* 99%: an opaque one WebKit makes a thinner colour of, as it would look on white: on this ground, near black */
+    --selection: #0c4731fd;
+    --tree-ray: #baafa4;
+    --tree-glow: #f0bf61;
+    --g-companion: #fcf9f2;
+    --g-thiqa: #39c567;
+    --g-saduq: #fce42f;
+    --g-lesser: #e76b1b;
+    --g-majhul: #a0a9b9;
+    --g-weak: #e83830;
+    --g-rejected: #000000;
+    --g-none: #524c47;
+    --g-ring: rgb(255 246 230 / 62%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="sepia"] {
+  --bg: #efe6d2;
+  --surface: #f8f1e0;
+  --surface-2: #e8dec6;
+  --text: #3b2f1e;
+  --muted: #7a6a50;
+  --border: #d5c7a8;
+  --accent: #8a5a12;
+  --accent-soft: #eadcb8;
+  --reader-bg: #f6edd7;
+  --text-2: #5b4b32;
+  --matn-bg: #efe2c2;
+  --formula: #9a4b0a;
+  --mark: #f0d98a;
+  --passage-bg: #dfe3e2;
+  --passage-line: #5a7a92;
+}
+/* the interface's size (prefs.ts uiScale, Ctrl+= and Ctrl+-): every size is in rem, so the root's size is the one
+   knob; the hadith's text has its own size in px (--reader-size), apart from it */
+html {
+  font-size: calc(16px * var(--ui-scale, 1));
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ui-font);
+  line-height: 1.6;
+}
+body {
+  font-size: 1rem;
+}
+#app {
+  height: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+::selection {
+  background: var(--selection);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* a page: a title row and the content */
+.page {
+  padding: 1.25rem 1.75rem 2rem;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.page-head h2 {
+  font-size: 1.5rem;
+}
+.page-head .spacer {
+  flex: 1;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+/* the item opened last from a list, marked by its border when the person comes back to the list (listState.ts): a
+   line inside its edge, so a list that scrolls does not cut it, over the border of a card */
+.opened {
+  outline: 2px solid var(--opened);
+  outline-offset: -2px;
+}
+/* a list, and beside it what is chosen in it: the list never takes more than two fifths (a large interface in a small
+   window left the other 48 px) */
+.split {
+  display: grid;
+  grid-template-columns: min(var(--list, 22rem), 40%) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.muted {
+  color: var(--muted);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  /* round at one line; a long name (a book, a scope, a topic) goes on to a second, never out of its row */
+  max-width: 100%;
+  padding: 0.1rem 0.65rem;
+  border-radius: 1rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.chip.num {
+  flex: none;
+  white-space: nowrap;
+}
+/* a condition of a search, with its cross */
+.cond {
+  padding-inline: 0.8rem;
+}
+.cond:has(> .x) {
+  padding-inline-end: 0.25rem;
+}
+/* the cross of one condition: a small round button in the chip, seen as one */
+.cond .x {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-start: 0.3rem;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+}
+.cond .x .pi {
+  margin: 0;
+  font-size: 0.7rem;
+}
+.cond .x:hover,
+.cond .x:focus-visible {
+  background: var(--bad);
+  color: var(--surface);
+}
+.cond .x:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+.empty .pi {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.6rem;
+  opacity: 0.6;
+}
+/* a text on one line, cut with «…» at its end where it does not fit. Cut sideways only: the marks over a letter and the
+   tails of ح ع م reach past a line's box, and `overflow: hidden` cut them too. Its whole is told by the pointer
+   (cutText.ts), here as in every text cut with «…» */
+.cut-end {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the same on two lines: they are high enough for the marks and the tails, as the line after them must stay hidden */
+.cut-two {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.8;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* buttons and text fields: plain elements, one look (the PrimeVue Button and InputText cost about fifty times as much
+   to mount) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    filter 0.15s;
+}
+.btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn-secondary {
+  border-color: var(--surface-2);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.btn-danger {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--on-bad);
+}
+.btn-outlined {
+  background: transparent;
+  color: var(--accent);
+}
+.btn-text {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+.btn-text.btn-secondary {
+  color: var(--muted);
+}
+.btn-text.btn-danger {
+  color: var(--bad);
+}
+.btn-outlined:hover:not(:disabled),
+.btn-text:hover:not(:disabled) {
+  filter: none;
+  background: var(--accent-soft);
+}
+.btn-text.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.btn-small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+}
+.btn-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+}
+.btn-icon.btn-small {
+  width: 2rem;
+  height: 2rem;
+}
+.field {
+  padding: 0 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  /* a list and a field clip what is written in them at their line: the line is higher than the letters and the marks of
+     the tallest font (Amiri, 1.76 without the marks), so the tail of a ح or a م is whole; the height is the buttons'.
+     No padding over and under it: WebView2 clips there, and in Amiri the lower stroke of the tanwin of «أَلِيمٍ» was
+     cut */
+  line-height: calc(2em + 0.25rem);
+  transition: border-color 0.15s;
+}
+textarea.field {
+  line-height: 1.75;
+  padding-block: 0.5rem;
+}
+.field:hover {
+  border-color: var(--muted);
+}
+.field:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.field::placeholder {
+  color: var(--muted);
+}
+/* an on/off switch: a checkbox drawn as a track and a knob (the knob on the right when off, the row being right to left) */
+.toggle {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--edge);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.toggle::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  inset-inline-start: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--knob);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  transition: inset-inline-start 0.15s;
+}
+.toggle:checked {
+  background: var(--accent);
+}
+.toggle:checked::before {
+  inset-inline-start: 1.25rem;
+}
+
+.print-only {
+  display: none;
+}
+/* print: only the text on the page, without the buttons, the contents and the services */
+/* the sheet of a category (screens/CategorySheet.vue): the printer's alone, in the place of the whole app */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  body:has(> .print-sheet) > :not(.print-sheet) {
+    display: none;
+  }
+  .print-sheet {
+    display: block;
+    color: #000;
+    background: #fff;
+    font-family: var(--text-font);
+    line-height: 1.9;
+  }
+  body .print-sheet,
+  body .print-sheet * {
+    visibility: visible;
+  }
+  .print-sheet h1 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+  }
+  .print-sheet ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .print-sheet li {
+    margin-bottom: 1.4rem;
+  }
+  .print-sheet p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .print-sheet .text {
+    font-size: 1.2rem;
+    white-space: pre-line;
+  }
+  /* a reference is not alone at the head of a page */
+  .print-sheet .text + p {
+    break-before: avoid;
+  }
+  .print-sheet .comment {
+    white-space: pre-line;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .page.card,
+  .page.card * {
+    visibility: visible;
+  }
+  .page.card {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+  .page.card .btn,
+  .page.card .results,
+  .page.card .marked {
+    display: none;
+  }
+  .page.card mark {
+    background: none;
+  }
+  .page.card .print-only {
+    display: inline;
+  }
+  .text .matn {
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* A narrator's grade (screens/GradeDot.vue): a dot big enough to tell its colour, in a thin ring that keeps white and
+   black dots apart from the page. Printed with its colour: without it every dot is a white one, a Companion's */
+.gdot {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--g-none);
+  box-shadow: 0 0 0 1.5px var(--g-ring);
+  color: var(--text);
+  font: 700 0.65rem/1 var(--ui-font);
+  vertical-align: middle;
+}
+.gdot.none::after {
+  content: "?";
+}
+.gdot.companion,
+.gdot.companion_disputed {
+  background: var(--g-companion);
+}
+/* a doubtful companionship: the white half faded, in a dashed ring */
+.gdot.companion_disputed {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--g-companion) 45%, transparent);
+  border: 2px dashed var(--g-ring);
+}
+.gdot.thiqa {
+  background: var(--g-thiqa);
+}
+.gdot.saduq {
+  background: var(--g-saduq);
+}
+.gdot.lesser {
+  background: var(--g-lesser);
+}
+.gdot.majhul {
+  background: var(--g-majhul);
+}
+.gdot.weak {
+  background: var(--g-weak);
+}
+.gdot.rejected {
+  background: var(--g-rejected);
+}
+/* the dot before a name in a line (PieceText.vue, NarratorName.vue) */
+.gdot.who-dot {
+  /* rem, not em: the dot's own font is the small one of its «?» */
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-inline-end: 0.3rem;
+}

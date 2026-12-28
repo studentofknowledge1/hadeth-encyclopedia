@@ -1,0 +1,5 @@
+[tool.robocop.lint]
+select = ["ALL"]
+# the UI suites are long lists of short checks: a test case needs no documentation of its own, a value read from the
+# screen or from talib-cli is not annotated, and waits for the app are sleeps
+per-file-ignores = { "**/ui/*.robot" = ["DOC02", "ANN01", "ANN03", "KW01", "LEN05", "LEN06", "LEN08", "LEN03", "LEN07", "ARG07"] }

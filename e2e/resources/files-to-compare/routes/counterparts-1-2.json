@@ -1,0 +1,151 @@
+[
+ {
+  "id": 5,
+  "book_id": 1,
+  "number": "1 ",
+  "part": 1,
+  "page": 6,
+  "counterparts": [
+   {
+    "id": 17443,
+    "book_id": 2,
+    "number": "1907 ",
+    "part": 6,
+    "page": 48,
+    "note": "بنحوه."
+   },
+   {
+    "id": 17444,
+    "book_id": 2,
+    "number": "1907 ",
+    "part": 6,
+    "page": 48,
+    "note": null
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "book_id": 1,
+  "number": "2 ",
+  "part": 1,
+  "page": 6,
+  "counterparts": [
+   {
+    "id": 18801,
+    "book_id": 2,
+    "number": "2333 ",
+    "part": 7,
+    "page": 82,
+    "note": "بمثله مختصرا."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "book_id": 1,
+  "number": "3 ",
+  "part": 1,
+  "page": 7,
+  "counterparts": [
+   {
+    "id": 12019,
+    "book_id": 2,
+    "number": "160 ",
+    "part": 1,
+    "page": 97,
+    "note": "بمثله."
+   },
+   {
+    "id": 12020,
+    "book_id": 2,
+    "number": "160 ",
+    "part": 1,
+    "page": 98,
+    "note": null
+   },
+   {
+    "id": 12021,
+    "book_id": 2,
+    "number": "160 ",
+    "part": 1,
+    "page": 98,
+    "note": null
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "book_id": 1,
+  "number": "4 ",
+  "part": 1,
+  "page": 7,
+  "counterparts": [
+   {
+    "id": 12022,
+    "book_id": 2,
+    "number": "161 ",
+    "part": 1,
+    "page": 98,
+    "note": "بنحوه مطولا."
+   },
+   {
+    "id": 12025,
+    "book_id": 2,
+    "number": "161 ",
+    "part": 1,
+    "page": 99,
+    "note": "بمعناه مطولا."
+   },
+   {
+    "id": 12026,
+    "book_id": 2,
+    "number": "161 ",
+    "part": 1,
+    "page": 99,
+    "note": null
+   },
+   {
+    "id": 12023,
+    "book_id": 2,
+    "number": "161 ",
+    "part": 1,
+    "page": 98,
+    "note": null
+   },
+   {
+    "id": 12024,
+    "book_id": 2,
+    "number": "161 ",
+    "part": 1,
+    "page": 99,
+    "note": null
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "book_id": 1,
+  "number": "6 ",
+  "part": 1,
+  "page": 8,
+  "counterparts": [
+   {
+    "id": 18737,
+    "book_id": 2,
+    "number": "2308 ",
+    "part": 7,
+    "page": 73,
+    "note": "بنحوه."
+   },
+   {
+    "id": 18738,
+    "book_id": 2,
+    "number": "2308 ",
+    "part": 7,
+    "page": 73,
+    "note": null
+   }
+  ]
+ }
+]

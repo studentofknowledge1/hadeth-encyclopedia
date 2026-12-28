@@ -1,0 +1,3080 @@
+{
+ "version": 6,
+ "tables": [
+  {
+   "name": "author",
+   "meaning": "A book's author or compiler.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Author id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Full name"
+    },
+    {
+     "name": "short_name",
+     "type": "TEXT",
+     "meaning": "Short name shown in lists"
+    },
+    {
+     "name": "death_year",
+     "type": "INTEGER",
+     "meaning": "Death year (hijri)"
+    },
+    {
+     "name": "biography",
+     "type": "ZTEXT",
+     "meaning": "Biography, with inline markup"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "book",
+   "meaning": "A book: one of the hadith collections or a service book (commentary, biography source, lexicon...).",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Book id"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "meaning": "Title"
+    },
+    {
+     "name": "kind",
+     "type": "INTEGER",
+     "meaning": "0 = hadith book, 1 = service book"
+    },
+    {
+     "name": "summary",
+     "type": "ZTEXT",
+     "meaning": "Description of the book and its method, with inline markup"
+    },
+    {
+     "name": "author_id",
+     "type": "INTEGER",
+     "meaning": "Author (books 806 and 884 name authors 90 and 168, who are not in author: no foreign key)"
+    },
+    {
+     "name": "compiler_id",
+     "type": "INTEGER",
+     "meaning": "Second author field of the data"
+    },
+    {
+     "name": "strength",
+     "type": "INTEGER",
+     "meaning": "Strength of the book (what it measures is to confirm)"
+    },
+    {
+     "name": "fame",
+     "type": "INTEGER",
+     "meaning": "Fame of the book (what it measures is to confirm)"
+    },
+    {
+     "name": "sort_order",
+     "type": "INTEGER",
+     "meaning": "Display order of the books"
+    },
+    {
+     "name": "takhreej_book",
+     "type": "TEXT",
+     "meaning": "Name of the book as cited in takhreej"
+    },
+    {
+     "name": "takhreej_author",
+     "type": "TEXT",
+     "meaning": "Name of the author as cited in takhreej"
+    },
+    {
+     "name": "takhreej_author_death_year",
+     "type": "INTEGER",
+     "meaning": "Death year as cited in takhreej"
+    },
+    {
+     "name": "default_hadith_id",
+     "type": "INTEGER",
+     "meaning": "Node opened by default"
+    },
+    {
+     "name": "card_info",
+     "type": "ZTEXT",
+     "meaning": "Book card text"
+    },
+    {
+     "name": "print1_edition",
+     "type": "TEXT",
+     "meaning": "Description of the first printed edition"
+    },
+    {
+     "name": "print2_edition",
+     "type": "TEXT",
+     "meaning": "Description of the second printed edition"
+    },
+    {
+     "name": "part_page_edition",
+     "type": "TEXT",
+     "meaning": "Which edition the part and page numbers follow"
+    },
+    {
+     "name": "tree_base",
+     "type": "INTEGER",
+     "meaning": "Smallest nested-set value of the book (its left and right values are counted from it)"
+    },
+    {
+     "name": "narrators_count",
+     "type": "INTEGER",
+     "meaning": "Number of narrators, shown on the statistics screen; it equals the number of narrator_book rows for only 24 of the 33 books, so it is stored as given"
+    },
+    {
+     "name": "first_paragraph_prev_id",
+     "type": "INTEGER",
+     "meaning": "The paragraph before the book's first one (0, or a paragraph of another book); NULL for a book without paragraphs"
+    },
+    {
+     "name": "last_paragraph_next_id",
+     "type": "INTEGER",
+     "meaning": "The paragraph after the book's last one (0, or a paragraph of another book); NULL for a book without paragraphs"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "author_id"
+    ],
+    [
+     "kind",
+     "sort_order"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "missing_hadith",
+   "meaning": "Hadith ids that the data refers to without a text node, with their book (one row: 1910425 in book 19). It makes the book of every referenced hadith known.",
+   "columns": [
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Hadith id"
+    },
+    {
+     "name": "book_id",
+     "type": "INTEGER",
+     "meaning": "Its book"
+    }
+   ],
+   "pk": [
+    "hadith_id"
+   ],
+   "indexes": [],
+   "fks": [
+    [
+     "book_id",
+     "book(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "category",
+   "meaning": "Tree of book categories.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Category id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent category (0 = root)"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "book_category",
+   "meaning": "Which category a book is in.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Row id"
+    },
+    {
+     "name": "book_id",
+     "type": "INTEGER",
+     "meaning": "Book"
+    },
+    {
+     "name": "category_id",
+     "type": "INTEGER",
+     "meaning": "Category"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "book_id"
+    ],
+    [
+     "category_id"
+    ]
+   ],
+   "fks": [
+    [
+     "book_id",
+     "book(id)"
+    ],
+    [
+     "category_id",
+     "category(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "book_extra_narrator",
+   "meaning": "Narrators with a count, kept beside a book.",
+   "columns": [
+    {
+     "name": "book_id",
+     "type": "INTEGER",
+     "meaning": "Book"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    },
+    {
+     "name": "narrator_name",
+     "type": "TEXT",
+     "meaning": "Name as shown"
+    },
+    {
+     "name": "hadiths_count",
+     "type": "INTEGER",
+     "meaning": "Count"
+    }
+   ],
+   "pk": [
+    "book_id",
+    "narrator_id"
+   ],
+   "indexes": [
+    [
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "node",
+   "meaning": "One entry of a book's table of contents tree: a heading or a text paragraph (hadith or service text).",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Node id, unique over the hadith books and the service books"
+    },
+    {
+     "name": "book_id",
+     "type": "INTEGER",
+     "meaning": "Book"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent node (0 = root of the book)"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "is_leaf",
+     "type": "BOOL",
+     "meaning": "Stored: equals 'has no children' except 58 service rows"
+    },
+    {
+     "name": "is_paragraph",
+     "type": "BOOL",
+     "meaning": "A text paragraph (hadith or service text) rather than a heading"
+    },
+    {
+     "name": "content",
+     "type": "ZTEXT",
+     "meaning": "Text with inline markup (<مسألة>, <MMHit>, <Root> ...)"
+    },
+    {
+     "name": "tarf",
+     "type": "ZTEXT",
+     "meaning": "Opening words / heading title"
+    },
+    {
+     "name": "part_num",
+     "type": "INTEGER",
+     "meaning": "Part (juz')"
+    },
+    {
+     "name": "page_num",
+     "type": "INTEGER",
+     "meaning": "Page"
+    },
+    {
+     "name": "services_mask",
+     "type": "INTEGER",
+     "meaning": "Bit set of the services available for the node (a hadith, or a service text that has its own services); bit order = service_kind.bit; NULL when the data records no services for it"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "book_id",
+     "parent_id"
+    ],
+    [
+     "parent_id"
+    ],
+    [
+     "book_id",
+     "part_num",
+     "page_num"
+    ]
+   ],
+   "fks": [
+    [
+     "book_id",
+     "book(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "node_heading_override",
+   "meaning": "Where a paragraph's section or chapter text is not what the rule gives (the title of its depth-2 ancestor, and of its parent below that): the exact text. 5,814 rows.",
+   "columns": [
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Paragraph node"
+    },
+    {
+     "name": "section_text",
+     "type": "TEXT",
+     "meaning": "The section's text, NULL when the rule gives it"
+    },
+    {
+     "name": "chapter_text",
+     "type": "TEXT",
+     "meaning": "The chapter's text, NULL when the rule gives it"
+    }
+   ],
+   "pk": [
+    "node_id"
+   ],
+   "indexes": [],
+   "fks": [
+    [
+     "node_id",
+     "node(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "hadith",
+   "meaning": "Extra fields of the nodes that belong to hadith books.",
+   "columns": [
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Node"
+    },
+    {
+     "name": "numbering_original",
+     "type": "TEXT",
+     "meaning": "Hadith number in the publisher's numbering"
+    },
+    {
+     "name": "numbering_print1",
+     "type": "TEXT",
+     "meaning": "Number in the first printed edition"
+    },
+    {
+     "name": "numbering_print2",
+     "type": "TEXT",
+     "meaning": "Number in the second printed edition"
+    },
+    {
+     "name": "compiler_id",
+     "type": "INTEGER",
+     "meaning": "Compiler id"
+    }
+   ],
+   "pk": [
+    "node_id"
+   ],
+   "indexes": [
+    [
+     "numbering_original"
+    ]
+   ],
+   "fks": [
+    [
+     "node_id",
+     "node(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "hadith_takhreej_book",
+   "meaning": "Books that report a hadith, one row per book.",
+   "columns": [
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Hadith node"
+    },
+    {
+     "name": "pos",
+     "type": "INTEGER",
+     "meaning": "Position in the list (1-based)"
+    },
+    {
+     "name": "book_id",
+     "type": "INTEGER",
+     "meaning": "Book"
+    }
+   ],
+   "pk": [
+    "node_id",
+    "pos"
+   ],
+   "indexes": [
+    [
+     "book_id",
+     "node_id"
+    ]
+   ],
+   "fks": [
+    [
+     "node_id",
+     "node(id)"
+    ],
+    [
+     "book_id",
+     "book(id)"
+    ]
+   ],
+   "without_rowid": true
+  },
+  {
+   "name": "node_page",
+   "meaning": "The printed pages a node spans: one row per page of a node, numbered in the order of the book. No key: 3,615 (node, page_seq) pairs occur twice in the data.",
+   "columns": [
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Node"
+    },
+    {
+     "name": "page_seq",
+     "type": "INTEGER",
+     "meaning": "Running number of the page (not unique: it numbers the pages of the book, a node holds a run of them)"
+    },
+    {
+     "name": "part_num",
+     "type": "INTEGER",
+     "meaning": "Part"
+    },
+    {
+     "name": "page_num",
+     "type": "INTEGER",
+     "meaning": "Page"
+    },
+    {
+     "name": "next_page_seq",
+     "type": "INTEGER",
+     "meaning": "The next page's number (page_seq + 1 on 912,516 of 912,900 rows)"
+    },
+    {
+     "name": "prev_page_seq",
+     "type": "INTEGER",
+     "meaning": "The previous page's number (page_seq - 1 on all but one row)"
+    }
+   ],
+   "pk": [],
+   "indexes": [
+    [
+     "node_id",
+     "page_seq"
+    ]
+   ],
+   "fks": [
+    [
+     "node_id",
+     "node(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "service_kind",
+   "meaning": "The 22 kinds of service a hadith can have, with their bit in node.services_mask.",
+   "columns": [
+    {
+     "name": "bit",
+     "type": "INTEGER",
+     "meaning": "Bit position (0..21)"
+    },
+    {
+     "name": "code",
+     "type": "TEXT",
+     "meaning": "Stable English code (e.g. takhreej, isnad, sharh)"
+    },
+    {
+     "name": "original_column",
+     "type": "TEXT",
+     "meaning": "Name of the kind's flag"
+    }
+   ],
+   "pk": [
+    "bit"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "service_type",
+   "meaning": "Type of a link between a hadith and a service text.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Type id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "hadith_service",
+   "meaning": "A service text (a node of a service book) that discusses a hadith.",
+   "columns": [
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Hadith node"
+    },
+    {
+     "name": "seq",
+     "type": "INTEGER",
+     "meaning": "Position among the rows with the same hadith_id, in the order of the data (makes the key unique)"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Service text node"
+    },
+    {
+     "name": "type_id",
+     "type": "INTEGER",
+     "meaning": "Type of the link"
+    },
+    {
+     "name": "reserve",
+     "type": "INTEGER",
+     "meaning": "The ربط of the passage about the hadith in the service text; NULL or 0 for none"
+    }
+   ],
+   "pk": [
+    "hadith_id",
+    "seq"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "compound_matn",
+   "meaning": "A compound matn: the merged text of a group of hadith variants.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "matn",
+     "type": "ZTEXT",
+     "meaning": "Merged matn with inline markup"
+    },
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Representative hadith node"
+    },
+    {
+     "name": "isnad_summary",
+     "type": "ZTEXT",
+     "meaning": "Chains of the compound"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "hadith_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "matn_group_member",
+   "meaning": "A hadith's membership of a group of variants.",
+   "columns": [
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Hadith node (two rows point to nodes that do not exist)"
+    },
+    {
+     "name": "seq",
+     "type": "INTEGER",
+     "meaning": "Position among the rows with the same hadith_id, in the order of the data (makes the key unique)"
+    },
+    {
+     "name": "group_id",
+     "type": "INTEGER",
+     "meaning": "Group"
+    }
+   ],
+   "pk": [
+    "hadith_id",
+    "seq"
+   ],
+   "indexes": [
+    [
+     "group_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "takhreej",
+   "meaning": "Takhreej record of a hadith: the pivot narrator and chain facts.",
+   "columns": [
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Hadith node"
+    },
+    {
+     "name": "seq",
+     "type": "INTEGER",
+     "meaning": "Position among the rows with the same hadith_id, in the order of the data (makes the key unique)"
+    },
+    {
+     "name": "group_id",
+     "type": "INTEGER",
+     "meaning": "Group of variants"
+    },
+    {
+     "name": "compound_matn_id",
+     "type": "INTEGER",
+     "meaning": "Compound matn"
+    },
+    {
+     "name": "pivot_name",
+     "type": "TEXT",
+     "meaning": "Name of the pivot narrator"
+    },
+    {
+     "name": "pivot_id",
+     "type": "INTEGER",
+     "meaning": "Pivot narrator id"
+    },
+    {
+     "name": "chain_narrators",
+     "type": "TEXT",
+     "meaning": "Chain narrators text"
+    },
+    {
+     "name": "matn_length",
+     "type": "INTEGER",
+     "meaning": "Length of the matn"
+    },
+    {
+     "name": "is_story",
+     "type": "INTEGER",
+     "meaning": "Story flag (0/1)"
+    }
+   ],
+   "pk": [
+    "hadith_id",
+    "seq"
+   ],
+   "indexes": [
+    [
+     "pivot_id"
+    ],
+    [
+     "group_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "matn_comparison",
+   "meaning": "The comparisons of one master hadith with other hadiths: one row per master, its pairs packed in a list.",
+   "columns": [
+    {
+     "name": "master_id",
+     "type": "INTEGER",
+     "meaning": "Master hadith node"
+    },
+    {
+     "name": "pairs",
+     "type": "BLOB",
+     "meaning": "Every compared pair of the master, in match order, packed (talib-core::matn_comparison): per pair the slave node (delta-coded; the comparisons of book 15 hold junk values, so no foreign key), the note (a row of matn_comparison_note, about 60 distinct values over 8 million rows) and the sort key of the match; repeated pairs are kept"
+    }
+   ],
+   "pk": [
+    "master_id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "matn_comparison_note",
+   "meaning": "The distinct editor's notes of the matn comparisons, e.g. بنحوه.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id; 0 is reserved for NULL / empty is stored as its own row"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "The note"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "markup_link",
+   "meaning": "Which nodes carry an element <tag ربط=\"link\"> in their text (derived from node.content): one row per indexed tag, form and link, the nodes packed in a list. `talib-cli check` rebuilds it from the parsed markup.",
+   "columns": [
+    {
+     "name": "tag",
+     "type": "TEXT",
+     "meaning": "The element: راوي, علم_مكان, غريب, آية, قراءة, مصطلح, مصطلح_صيغ, مصطلح_متون, مصطلح_علل, شرح_مصطلح, and the tags of the indexes of names and poetry: علم_رجل, علم_نساء, علم_نبي, علم_شعراء, علم_أوائل, شعر; and, for the forms of a narrator's name, راوي اسم=F (a <راوي ربط=\"N\" اسم=\"F\"> of a hadith node, F as written, the link N)"
+    },
+    {
+     "name": "in_list",
+     "type": "INTEGER",
+     "meaning": "0: ربط holds the bare number (ربط=\"3919\"); 1: the number is an item of a space-padded list (ربط=\" 110 54 \")"
+    },
+    {
+     "name": "link",
+     "type": "INTEGER",
+     "meaning": "The linked id (a narrator, a lexicon item, a term ...)"
+    },
+    {
+     "name": "nodes",
+     "type": "BLOB",
+     "meaning": "The nodes, distinct and ascending, delta-coded as varints (talib-core::packed)"
+    }
+   ],
+   "pk": [
+    "tag",
+    "in_list",
+    "link"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "hadith_number",
+   "meaning": "Which hadith nodes carry a number containing a word, by the kind of the number (derived from node.content): the elements <رقم_حديث نوع=\"...\">, cut into words as the Content index cuts them. `talib-cli check` rebuilds it.",
+   "columns": [
+    {
+     "name": "kind",
+     "type": "INTEGER",
+     "meaning": "Which numbering: 1 the publisher's, 2 the printed edition's, 3 the second printing's"
+    },
+    {
+     "name": "token",
+     "type": "TEXT",
+     "meaning": "A word of the number's text (letters only)"
+    },
+    {
+     "name": "nodes",
+     "type": "BLOB",
+     "meaning": "The hadith nodes, distinct and ascending, delta-coded as varints (talib-core::packed)"
+    }
+   ],
+   "pk": [
+    "kind",
+    "token"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "isnad",
+   "meaning": "A distinct chain of narrators.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Chain id"
+    },
+    {
+     "name": "hadiths_count",
+     "type": "INTEGER",
+     "meaning": "Hadiths with this chain; equals count(hadith_isnad) on all 250,279 rows (stored for the chain lists)"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "isnad_narrator",
+   "meaning": "The narrators of a chain in order.",
+   "columns": [
+    {
+     "name": "isnad_id",
+     "type": "INTEGER",
+     "meaning": "Chain"
+    },
+    {
+     "name": "pos",
+     "type": "INTEGER",
+     "meaning": "Position (1-based)"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    }
+   ],
+   "pk": [
+    "isnad_id",
+    "pos"
+   ],
+   "indexes": [
+    [
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "isnad_type_item",
+   "meaning": "The type codes of a chain in order.",
+   "columns": [
+    {
+     "name": "isnad_id",
+     "type": "INTEGER",
+     "meaning": "Chain"
+    },
+    {
+     "name": "pos",
+     "type": "INTEGER",
+     "meaning": "Position (1-based)"
+    },
+    {
+     "name": "type_id",
+     "type": "INTEGER",
+     "meaning": "Type (isnad_type)"
+    }
+   ],
+   "pk": [
+    "isnad_id",
+    "pos"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "isnad_type",
+   "meaning": "Chain types.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "tahdith_chain",
+   "meaning": "A chain with the form of transmission of each link.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "tahdith_chain_item",
+   "meaning": "One link of a tahdith chain: the narrator and the form.",
+   "columns": [
+    {
+     "name": "chain_id",
+     "type": "INTEGER",
+     "meaning": "Chain"
+    },
+    {
+     "name": "pos",
+     "type": "INTEGER",
+     "meaning": "Position (1-based)"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    },
+    {
+     "name": "form_id",
+     "type": "INTEGER",
+     "meaning": "Form of transmission; NULL when the pair has no form"
+    }
+   ],
+   "pk": [
+    "chain_id",
+    "pos"
+   ],
+   "indexes": [
+    [
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "tahdith_form",
+   "meaning": "Forms of transmission such as حدثنا, عن.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Text"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "hadith_isnad",
+   "meaning": "The chains of a hadith.",
+   "columns": [
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Hadith node"
+    },
+    {
+     "name": "isnad_id",
+     "type": "INTEGER",
+     "meaning": "Chain"
+    },
+    {
+     "name": "isnad_kind",
+     "type": "INTEGER",
+     "meaning": "Kind of the chain"
+    },
+    {
+     "name": "tahdith_chain_id",
+     "type": "INTEGER",
+     "meaning": "Tahdith chain"
+    }
+   ],
+   "pk": [
+    "hadith_id",
+    "isnad_id",
+    "isnad_kind",
+    "tahdith_chain_id"
+   ],
+   "indexes": [
+    [
+     "isnad_id"
+    ],
+    [
+     "tahdith_chain_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "isnad_relation_type",
+   "meaning": "Types of relation between narrators of a chain.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Text"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "isnad_relation",
+   "meaning": "A relation inside a hadith's chain.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Hadith node"
+    },
+    {
+     "name": "isnad_id",
+     "type": "INTEGER",
+     "meaning": "Chain"
+    },
+    {
+     "name": "relation_type_id",
+     "type": "INTEGER",
+     "meaning": "Type"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "hadith_id"
+    ],
+    [
+     "isnad_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "isnad_relation_narrator",
+   "meaning": "The narrators of an isnad_relation in order (the list Rwah).",
+   "columns": [
+    {
+     "name": "relation_id",
+     "type": "INTEGER",
+     "meaning": "isnad_relation"
+    },
+    {
+     "name": "pos",
+     "type": "INTEGER",
+     "meaning": "Position (1-based)"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    }
+   ],
+   "pk": [
+    "relation_id",
+    "pos"
+   ],
+   "indexes": [
+    [
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "chain_tree",
+   "meaning": "Tree of chains grouped by common narrators, used by the chains screen.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Node id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Label of the node"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent (0 = root)"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator of the node"
+    },
+    {
+     "name": "is_marfu",
+     "type": "BOOL",
+     "meaning": "Raised to the Prophet"
+    },
+    {
+     "name": "is_mawquf",
+     "type": "BOOL",
+     "meaning": "Stopped at a companion"
+    },
+    {
+     "name": "is_maqtu",
+     "type": "BOOL",
+     "meaning": "Stopped at a follower"
+    },
+    {
+     "name": "is_marfu_hukm",
+     "type": "BOOL",
+     "meaning": "Raised in ruling"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ],
+    [
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "narrator",
+   "meaning": "A person named in the encyclopedia: narrator, scholar or other.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Narrator id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Full name"
+    },
+    {
+     "name": "short_name",
+     "type": "TEXT",
+     "meaning": "Abbreviated name"
+    },
+    {
+     "name": "fame_name",
+     "type": "TEXT",
+     "meaning": "Name he is known by"
+    },
+    {
+     "name": "kunya",
+     "type": "TEXT",
+     "meaning": "Kunya"
+    },
+    {
+     "name": "laqab",
+     "type": "TEXT",
+     "meaning": "Laqab (title)"
+    },
+    {
+     "name": "nasab",
+     "type": "TEXT",
+     "meaning": "Nisba / lineage"
+    },
+    {
+     "name": "tabaqa",
+     "type": "TEXT",
+     "meaning": "Generation class (text)"
+    },
+    {
+     "name": "tabaqa_num",
+     "type": "INTEGER",
+     "meaning": "Generation class (number)"
+    },
+    {
+     "name": "birth_year",
+     "type": "TEXT",
+     "meaning": "Birth year as written"
+    },
+    {
+     "name": "death_year",
+     "type": "TEXT",
+     "meaning": "Death year as written"
+    },
+    {
+     "name": "death_year_num",
+     "type": "INTEGER",
+     "meaning": "Death year (number)"
+    },
+    {
+     "name": "birth_city",
+     "type": "TEXT",
+     "meaning": "Birth city"
+    },
+    {
+     "name": "death_city",
+     "type": "TEXT",
+     "meaning": "Death city"
+    },
+    {
+     "name": "living_city",
+     "type": "TEXT",
+     "meaning": "City of residence"
+    },
+    {
+     "name": "kinship",
+     "type": "TEXT",
+     "meaning": "Kinship"
+    },
+    {
+     "name": "madhhab",
+     "type": "TEXT",
+     "meaning": "School"
+    },
+    {
+     "name": "journey_city",
+     "type": "TEXT",
+     "meaning": "Cities of travel"
+    },
+    {
+     "name": "journey_date",
+     "type": "TEXT",
+     "meaning": "Dates of travel"
+    },
+    {
+     "name": "rank_ibn_hajar",
+     "type": "TEXT",
+     "meaning": "Rank in Taqrib of Ibn Hajar"
+    },
+    {
+     "name": "rank_dhahabi",
+     "type": "TEXT",
+     "meaning": "Rank by al-Dhahabi"
+    },
+    {
+     "name": "hadiths_count",
+     "type": "INTEGER",
+     "meaning": "Number of narrations as given (formula not established)"
+    },
+    {
+     "name": "notes",
+     "type": "ZTEXT",
+     "meaning": "Editor's notes (223 rows)"
+    },
+    {
+     "name": "is_narrator",
+     "type": "BOOL",
+     "meaning": "Whether he is a narrator"
+    },
+    {
+     "name": "is_scholar",
+     "type": "BOOL",
+     "meaning": "Whether he is a scholar"
+    },
+    {
+     "name": "is_noun",
+     "type": "BOOL",
+     "meaning": "Name flag (as given)"
+    },
+    {
+     "name": "is_for_work",
+     "type": "BOOL",
+     "meaning": "Kept as given (its meaning is not known)"
+    },
+    {
+     "name": "is_ambiguous",
+     "type": "BOOL",
+     "meaning": "Whether he is unnamed (مبهم)"
+    },
+    {
+     "name": "has_narrations",
+     "type": "BOOL",
+     "meaning": "Whether he has narrations"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "is_narrator",
+     "has_narrations",
+     "name"
+    ],
+    [
+     "death_year_num"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "narrator_book",
+   "meaning": "Which books a narrator narrates in.",
+   "columns": [
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    },
+    {
+     "name": "book_id",
+     "type": "INTEGER",
+     "meaning": "Book"
+    }
+   ],
+   "pk": [
+    "narrator_id",
+    "book_id"
+   ],
+   "indexes": [
+    [
+     "book_id",
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "narrator_name_form",
+   "meaning": "Forms in which a narrator's name occurs in chains.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "Form"
+    },
+    {
+     "name": "text_shape",
+     "type": "TEXT",
+     "meaning": "Form without diacritics or normalised"
+    },
+    {
+     "name": "frequency",
+     "type": "INTEGER",
+     "meaning": "Occurrences"
+    },
+    {
+     "name": "form_text_id",
+     "type": "INTEGER",
+     "meaning": "The form's id, one per narrator and text"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "narrator_teacher",
+   "meaning": "Teacher - student pairs: one table with two keys, one for each direction.",
+   "columns": [
+    {
+     "name": "student_id",
+     "type": "INTEGER",
+     "meaning": "Narrator who narrates"
+    },
+    {
+     "name": "teacher_id",
+     "type": "INTEGER",
+     "meaning": "His teacher"
+    },
+    {
+     "name": "hadiths_count",
+     "type": "INTEGER",
+     "meaning": "Number of narrations"
+    }
+   ],
+   "pk": [
+    "student_id",
+    "teacher_id"
+   ],
+   "indexes": [
+    [
+     "teacher_id",
+     "student_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "critic",
+   "meaning": "A scholar as a critic of a narrator.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "scholar_id",
+     "type": "INTEGER",
+     "meaning": "The scholar (a narrator row)"
+    },
+    {
+     "name": "relater_id",
+     "type": "INTEGER",
+     "meaning": "The narrator who transmits his sayings"
+    },
+    {
+     "name": "scholar_name",
+     "type": "TEXT",
+     "meaning": "Name of the scholar as written (equal to the narrator's name on only 1,032 of 8,935 rows)"
+    },
+    {
+     "name": "relater_name",
+     "type": "TEXT",
+     "meaning": "Name of the relater as written (809 of 8,935 equal)"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "scholar_id"
+    ],
+    [
+     "relater_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "critic_say",
+   "meaning": "A saying about a narrator, stored once; its critics are in critic_say_critic (12,660 sayings have several, 30,815 rows in all).",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "The narrator spoken about"
+    },
+    {
+     "name": "text",
+     "type": "ZTEXT",
+     "meaning": "The saying"
+    },
+    {
+     "name": "sort",
+     "type": "INTEGER",
+     "meaning": "Order among the sayings of the narrator"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "narrator_id",
+     "sort"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "critic_say_critic",
+   "meaning": "The critics a saying is attributed to, one row per critic of a saying.",
+   "columns": [
+    {
+     "name": "say_id",
+     "type": "INTEGER",
+     "meaning": "Saying"
+    },
+    {
+     "name": "critic_id",
+     "type": "INTEGER",
+     "meaning": "Critic (300 rows name a critic missing from critic: no foreign key)"
+    },
+    {
+     "name": "seq",
+     "type": "INTEGER",
+     "meaning": "Position among all the rows, in the order of the data (a view that shows the first row of a group needs it)"
+    }
+   ],
+   "pk": [],
+   "indexes": [
+    [
+     "say_id"
+    ],
+    [
+     "critic_id"
+    ]
+   ],
+   "fks": [
+    [
+     "say_id",
+     "critic_say(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "critic_say_source",
+   "meaning": "Where a critic's saying is found.",
+   "columns": [
+    {
+     "name": "say_id",
+     "type": "INTEGER",
+     "meaning": "Saying"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Text node"
+    },
+    {
+     "name": "link_id",
+     "type": "INTEGER",
+     "meaning": "Link id"
+    },
+    {
+     "name": "is_hadith_node",
+     "type": "BOOL",
+     "meaning": "The node is in a hadith book"
+    }
+   ],
+   "pk": [
+    "say_id",
+    "service_node_id",
+    "link_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [
+    [
+     "say_id",
+     "critic_say(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "jarh_term",
+   "meaning": "Terms of criticism and approval.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "Term"
+    },
+    {
+     "name": "sort",
+     "type": "INTEGER",
+     "meaning": "Order"
+    },
+    {
+     "name": "is_taqrib",
+     "type": "BOOL",
+     "meaning": "Term used in Taqrib"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "narrator_jarh",
+   "meaning": "A criticism term applied to a narrator by a saying.",
+   "columns": [
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    },
+    {
+     "name": "term_id",
+     "type": "INTEGER",
+     "meaning": "Term"
+    },
+    {
+     "name": "say_id",
+     "type": "INTEGER",
+     "meaning": "Saying"
+    }
+   ],
+   "pk": [],
+   "indexes": [
+    [
+     "narrator_id"
+    ],
+    [
+     "term_id"
+    ],
+    [
+     "say_id"
+    ]
+   ],
+   "fks": [
+    [
+     "say_id",
+     "critic_say(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "narrator_relation_type",
+   "meaning": "Tree of relation types between narrators.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "Text"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent (0 = root)"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the type in its tree"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "narrator_relation",
+   "meaning": "A relation between two narrators.",
+   "columns": [
+    {
+     "name": "first_id",
+     "type": "INTEGER",
+     "meaning": "First narrator"
+    },
+    {
+     "name": "second_id",
+     "type": "INTEGER",
+     "meaning": "Second narrator (0 = none)"
+    },
+    {
+     "name": "say_id",
+     "type": "INTEGER",
+     "meaning": "Saying that reports it"
+    },
+    {
+     "name": "type_id",
+     "type": "INTEGER",
+     "meaning": "Type"
+    },
+    {
+     "name": "is_teacher",
+     "type": "BOOL",
+     "meaning": "Teacher flag (as given)"
+    },
+    {
+     "name": "reserve",
+     "type": "TEXT",
+     "meaning": "Reserve"
+    },
+    {
+     "name": "seq",
+     "type": "INTEGER",
+     "meaning": "Position among the rows with the same first_id, in the order of the data (a view that shows the first relation of a type needs it)"
+    }
+   ],
+   "pk": [],
+   "indexes": [
+    [
+     "first_id"
+    ],
+    [
+     "second_id"
+    ],
+    [
+     "say_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "narrator_biography_source",
+   "meaning": "Service text nodes that give a narrator's biography.",
+   "columns": [
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Service text node"
+    }
+   ],
+   "pk": [
+    "narrator_id",
+    "service_node_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "mudabbaj_pair",
+   "meaning": "Pairs for the study of mudabbaj narrations.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Pair id"
+    },
+    {
+     "name": "teacher_id",
+     "type": "INTEGER",
+     "meaning": "Teacher"
+    },
+    {
+     "name": "teacher_name",
+     "type": "TEXT",
+     "meaning": "Name of the teacher as written (237 of 1,292 equal the narrator's name)"
+    },
+    {
+     "name": "narrator_id",
+     "type": "INTEGER",
+     "meaning": "Narrator"
+    },
+    {
+     "name": "narrator_name",
+     "type": "TEXT",
+     "meaning": "RName as written (237 of 1,292 equal)"
+    }
+   ],
+   "pk": [
+    "id",
+    "teacher_id",
+    "narrator_id"
+   ],
+   "indexes": [
+    [
+     "narrator_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "judgment_scholar",
+   "meaning": "Scholars who judge hadiths.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "judgment",
+   "meaning": "A scholar's saying about the grade of a hadith.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "scholar_id",
+     "type": "INTEGER",
+     "meaning": "Scholar"
+    },
+    {
+     "name": "text",
+     "type": "ZTEXT",
+     "meaning": "The saying"
+    },
+    {
+     "name": "link_id",
+     "type": "INTEGER",
+     "meaning": "Link id"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "scholar_id"
+    ]
+   ],
+   "fks": [
+    [
+     "scholar_id",
+     "judgment_scholar(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "judgment_source",
+   "meaning": "Where a judgment is found.",
+   "columns": [
+    {
+     "name": "judgment_id",
+     "type": "INTEGER",
+     "meaning": "Judgment"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Text node"
+    },
+    {
+     "name": "is_hadith_node",
+     "type": "BOOL",
+     "meaning": "The node is in a hadith book"
+    }
+   ],
+   "pk": [
+    "judgment_id",
+    "service_node_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "judgment_hadith",
+   "meaning": "Hadiths a judgment refers to.",
+   "columns": [
+    {
+     "name": "judgment_id",
+     "type": "INTEGER",
+     "meaning": "Judgment"
+    },
+    {
+     "name": "hadith_id",
+     "type": "INTEGER",
+     "meaning": "Hadith node"
+    }
+   ],
+   "pk": [],
+   "indexes": [
+    [
+     "judgment_id"
+    ],
+    [
+     "hadith_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "expression_topic",
+   "meaning": "Tree of hadith-science topics.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "text",
+     "type": "ZTEXT",
+     "meaning": "Text"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the topic in its tree"
+    },
+    {
+     "name": "is_matn",
+     "type": "INTEGER",
+     "meaning": "Whether the topic is of the matn"
+    },
+    {
+     "name": "is_isnad",
+     "type": "INTEGER",
+     "meaning": "Whether the topic is of the isnad"
+    },
+    {
+     "name": "is_narrator",
+     "type": "INTEGER",
+     "meaning": "Whether the topic is of the narrator"
+    },
+    {
+     "name": "is_colored",
+     "type": "INTEGER",
+     "meaning": "Whether the topic is coloured"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "expression_saying",
+   "meaning": "A scholar's saying under an expression topic.",
+   "columns": [
+    {
+     "name": "topic_node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the topic"
+    },
+    {
+     "name": "scholar_id",
+     "type": "INTEGER",
+     "meaning": "Scholar"
+    },
+    {
+     "name": "text",
+     "type": "ZTEXT",
+     "meaning": "The saying"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Source text node"
+    },
+    {
+     "name": "link_id",
+     "type": "INTEGER",
+     "meaning": "Link id"
+    }
+   ],
+   "pk": [
+    "topic_node_id",
+    "scholar_id",
+    "service_node_id",
+    "link_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "expression_hit",
+   "meaning": "Hadiths that illustrate an expression topic.",
+   "columns": [
+    {
+     "name": "topic_node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the topic"
+    },
+    {
+     "name": "hit_id",
+     "type": "INTEGER",
+     "meaning": "Id of the hit"
+    }
+   ],
+   "pk": [],
+   "indexes": [
+    [
+     "topic_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "controversy_topic",
+   "meaning": "Tree of controversy topics.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "text",
+     "type": "ZTEXT",
+     "meaning": "Text"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the topic in its tree"
+    },
+    {
+     "name": "is_colored",
+     "type": "BOOL",
+     "meaning": "Whether the topic is coloured"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ],
+    [
+     "node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "controversy_service",
+   "meaning": "Service texts that discuss a controversy topic.",
+   "columns": [
+    {
+     "name": "topic_node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the topic"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Service text node"
+    }
+   ],
+   "pk": [
+    "topic_node_id",
+    "service_node_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "subject",
+   "meaning": "Tree of subjects for the thematic link.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "meaning": "Title"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the subject in its tree"
+    },
+    {
+     "name": "is_colored",
+     "type": "BOOL",
+     "meaning": "Whether the subject is coloured"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ],
+    [
+     "node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "subject_hit",
+   "meaning": "A paragraph linked to a subject.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "subject_id",
+     "type": "INTEGER",
+     "meaning": "Subject"
+    },
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Paragraph node"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "subject_id",
+     "node_id"
+    ],
+    [
+     "node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "lexicon_item",
+   "meaning": "Tree of lexicon entries.",
+   "columns": [
+    {
+     "name": "lexicon_id",
+     "type": "INTEGER",
+     "meaning": "Lexicon"
+    },
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Entry id"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "Text"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "link_id",
+     "type": "INTEGER",
+     "meaning": "Link id"
+    },
+    {
+     "name": "results_count",
+     "type": "INTEGER",
+     "meaning": "Number of results"
+    },
+    {
+     "name": "left_value",
+     "type": "INTEGER",
+     "meaning": "Nested-set left value, stored: lexicon 1 leaves gaps, so the walk does not reproduce it on 5,807 rows"
+    },
+    {
+     "name": "right_value",
+     "type": "INTEGER",
+     "meaning": "Nested-set right value, stored"
+    }
+   ],
+   "pk": [
+    "lexicon_id",
+    "id"
+   ],
+   "indexes": [
+    [
+     "lexicon_id",
+     "parent_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "lexicon_description",
+   "meaning": "Service texts that describe a lexicon entry.",
+   "columns": [
+    {
+     "name": "lexicon_id",
+     "type": "TEXT",
+     "meaning": "Lexicon id"
+    },
+    {
+     "name": "item_id",
+     "type": "INTEGER",
+     "meaning": "Entry"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Service text node"
+    }
+   ],
+   "pk": [
+    "lexicon_id",
+    "item_id",
+    "service_node_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "lexicon",
+   "meaning": "The lexicons (empty in the data).",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "group_list",
+   "meaning": "Lists of persons or places (empty in the data).",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "group_list_item",
+   "meaning": "Items of a list.",
+   "columns": [
+    {
+     "name": "list_id",
+     "type": "INTEGER",
+     "meaning": "List"
+    },
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Item id"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "Text"
+    }
+   ],
+   "pk": [
+    "list_id",
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "proverb",
+   "meaning": "Proverbs of the hadith.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "text",
+     "type": "ZTEXT",
+     "meaning": "Text"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "matn_date",
+   "meaning": "Dates of matns.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "Text"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "surah",
+   "meaning": "Surahs.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Number"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    },
+    {
+     "name": "has_tafsir",
+     "type": "BOOL",
+     "meaning": "Whether it has tafsir"
+    },
+    {
+     "name": "has_qiraat",
+     "type": "BOOL",
+     "meaning": "Whether it has readings"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "ayah",
+   "meaning": "Verses.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "surah_id",
+     "type": "INTEGER",
+     "meaning": "Surah"
+    },
+    {
+     "name": "ayah_num",
+     "type": "INTEGER",
+     "meaning": "Number in the surah"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "meaning": "Verse, vocalised"
+    },
+    {
+     "name": "has_tafsir",
+     "type": "BOOL",
+     "meaning": "Whether it has tafsir"
+    },
+    {
+     "name": "has_qiraat",
+     "type": "BOOL",
+     "meaning": "Whether it has readings"
+    },
+    {
+     "name": "qiraat_text",
+     "type": "TEXT",
+     "meaning": "Text of its readings"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "surah_id",
+     "ayah_num"
+    ]
+   ],
+   "fks": [
+    [
+     "surah_id",
+     "surah(id)"
+    ]
+   ],
+   "without_rowid": false
+  },
+  {
+   "name": "ayah_service",
+   "meaning": "Service texts about a verse.",
+   "columns": [
+    {
+     "name": "ayah_id",
+     "type": "INTEGER",
+     "meaning": "Verse"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Service text node"
+    },
+    {
+     "name": "surah_id",
+     "type": "INTEGER",
+     "meaning": "Sura as written (equals the verse's surah on 6,234 of 6,236 rows)"
+    },
+    {
+     "name": "ayah_num",
+     "type": "INTEGER",
+     "meaning": "Aya as written (same)"
+    }
+   ],
+   "pk": [
+    "ayah_id",
+    "service_node_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "ayah_qiraat_service",
+   "meaning": "Service texts about the readings of a verse.",
+   "columns": [
+    {
+     "name": "ayah_id",
+     "type": "INTEGER",
+     "meaning": "Verse"
+    },
+    {
+     "name": "service_node_id",
+     "type": "INTEGER",
+     "meaning": "Service text node"
+    }
+   ],
+   "pk": [
+    "ayah_id",
+    "service_node_id"
+   ],
+   "indexes": [
+    [
+     "service_node_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "qiraat_reader",
+   "meaning": "Tree of readers and transmitters.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "meaning": "Name"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "node_id",
+     "type": "INTEGER",
+     "meaning": "Node id of the reader in the tree"
+    },
+    {
+     "name": "is_colored",
+     "type": "BOOL",
+     "meaning": "Whether the reader is coloured"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "qiraat_reader_ayah",
+   "meaning": "Verses a reader reads differently.",
+   "columns": [
+    {
+     "name": "reader_id",
+     "type": "INTEGER",
+     "meaning": "Reader"
+    },
+    {
+     "name": "ayah_id",
+     "type": "INTEGER",
+     "meaning": "Verse"
+    }
+   ],
+   "pk": [
+    "reader_id",
+    "ayah_id"
+   ],
+   "indexes": [
+    [
+     "ayah_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": true
+  },
+  {
+   "name": "index_kind",
+   "meaning": "Index trees such as poetry, verses, notable people.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "meaning": "Title"
+    },
+    {
+     "name": "parent_id",
+     "type": "INTEGER",
+     "meaning": "Parent"
+    },
+    {
+     "name": "sibling_ord",
+     "type": "INTEGER",
+     "meaning": "Rank among siblings in the nested-set numbering: only rebuilds the nested-set values; the reading order of the tree is id"
+    },
+    {
+     "name": "tag",
+     "type": "TEXT",
+     "meaning": "Tag searched in the markup"
+    },
+    {
+     "name": "attribute",
+     "type": "TEXT",
+     "meaning": "Attribute"
+    },
+    {
+     "name": "value",
+     "type": "TEXT",
+     "meaning": "Value"
+    }
+   ],
+   "pk": [
+    "id"
+   ],
+   "indexes": [
+    [
+     "parent_id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  },
+  {
+   "name": "index_item",
+   "meaning": "An entry of an index.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "meaning": "Id"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "meaning": "Title"
+    },
+    {
+     "name": "index_id",
+     "type": "INTEGER",
+     "meaning": "Index"
+    }
+   ],
+   "pk": [],
+   "indexes": [
+    [
+     "index_id",
+     "title"
+    ],
+    [
+     "id"
+    ]
+   ],
+   "fks": [],
+   "without_rowid": false
+  }
+ ],
+ "queries": [
+  {
+   "purpose": "Book list (hadith books screen)",
+   "sql": [
+    "SELECT b.id, b.title, c.name, a.short_name, a.death_year FROM book b JOIN author a ON a.id = b.author_id LEFT JOIN book_category bc ON bc.book_id = b.id LEFT JOIN category c ON c.id = bc.category_id WHERE b.kind = 0 ORDER BY b.sort_order"
+   ],
+   "index": "book(kind, sort_order)"
+  },
+  {
+   "purpose": "Chapters of a book: roots, then children of a node",
+   "sql": [
+    "SELECT id, is_leaf, tarf FROM node WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "node(parent_id), in id order (the reading order)"
+  },
+  {
+   "purpose": "Open a hadith or service text",
+   "sql": [
+    "SELECT * FROM node WHERE id = ?1"
+   ],
+   "index": "node primary key"
+  },
+  {
+   "purpose": "Headings above a node (viewer title)",
+   "sql": [
+    "WITH RECURSIVE up(id, parent_id, tarf, depth) AS (SELECT id, parent_id, tarf, 0 FROM node WHERE id = ?1 UNION ALL SELECT n.id, n.parent_id, n.tarf, up.depth + 1 FROM node n JOIN up ON n.id = up.parent_id) SELECT * FROM up"
+   ],
+   "index": "node primary key"
+  },
+  {
+   "purpose": "Open by part and page",
+   "sql": [
+    "SELECT id FROM node WHERE book_id = ?1 AND part_num = ?2 AND page_num = ?3 AND is_paragraph = 1 ORDER BY id"
+   ],
+   "index": "node(book_id, part_num, page_num)"
+  },
+  {
+   "purpose": "Open by hadith number",
+   "sql": [
+    "SELECT n.id FROM hadith h JOIN node n ON n.id = h.node_id WHERE h.numbering_original = ?2 AND n.book_id = ?1"
+   ],
+   "index": "hadith(numbering_original)"
+  },
+  {
+   "purpose": "Previous / next paragraph",
+   "sql": [
+    "SELECT id FROM node WHERE id > ?2 AND +book_id = ?1 AND +is_paragraph = 1 ORDER BY id LIMIT 1",
+    "SELECT id FROM node WHERE id < ?2 AND +book_id = ?1 AND +is_paragraph = 1 ORDER BY id DESC LIMIT 1"
+   ],
+   "index": "node primary key (rowid order, filtered by book)"
+  },
+  {
+   "purpose": "Services available for a hadith",
+   "sql": [
+    "SELECT services_mask FROM node WHERE id = ?1"
+   ],
+   "index": "node primary key"
+  },
+  {
+   "purpose": "Service texts of a hadith",
+   "sql": [
+    "SELECT service_node_id, type_id FROM hadith_service WHERE hadith_id = ?1 ORDER BY seq"
+   ],
+   "index": "hadith_service primary key"
+  },
+  {
+   "purpose": "Narrator list",
+   "sql": [
+    "SELECT id, name, fame_name, laqab, kunya, nasab, death_year, hadiths_count FROM narrator WHERE is_narrator = 1 AND has_narrations = 1 ORDER BY name"
+   ],
+   "index": "narrator(is_narrator, has_narrations, name)"
+  },
+  {
+   "purpose": "Teachers of a narrator",
+   "sql": [
+    "SELECT teacher_id, hadiths_count FROM narrator_teacher WHERE student_id = ?1"
+   ],
+   "index": "narrator_teacher primary key"
+  },
+  {
+   "purpose": "Students of a narrator",
+   "sql": [
+    "SELECT student_id, hadiths_count FROM narrator_teacher WHERE teacher_id = ?1"
+   ],
+   "index": "narrator_teacher(teacher_id, student_id)"
+  },
+  {
+   "purpose": "Criticism of a narrator",
+   "sql": [
+    "SELECT s.id, s.text, c.scholar_id FROM critic_say s JOIN critic_say_critic sc ON sc.say_id = s.id JOIN critic c ON c.id = sc.critic_id WHERE s.narrator_id = ?1 ORDER BY s.sort"
+   ],
+   "index": "critic_say(narrator_id, sort), critic_say_critic(say_id)"
+  },
+  {
+   "purpose": "Books of a narrator / narrators of a book",
+   "sql": [
+    "SELECT book_id FROM narrator_book WHERE narrator_id = ?1",
+    "SELECT narrator_id FROM narrator_book WHERE book_id = ?1"
+   ],
+   "index": "narrator_book primary key and (book_id, narrator_id)"
+  },
+  {
+   "purpose": "Hadiths in a book's takhreej",
+   "sql": [
+    "SELECT node_id FROM hadith_takhreej_book WHERE book_id = ?1"
+   ],
+   "index": "hadith_takhreej_book(book_id, node_id)"
+  },
+  {
+   "purpose": "Matn comparison",
+   "sql": [
+    "SELECT pairs FROM matn_comparison WHERE master_id = ?1"
+   ],
+   "index": "matn_comparison primary key"
+  },
+  {
+   "purpose": "Takhreej of a hadith",
+   "sql": [
+    "SELECT * FROM takhreej WHERE hadith_id = ?1 ORDER BY seq"
+   ],
+   "index": "takhreej primary key"
+  },
+  {
+   "purpose": "Chain of a hadith, narrators in order",
+   "sql": [
+    "SELECT narrator_id FROM isnad_narrator WHERE isnad_id = ?1 ORDER BY pos"
+   ],
+   "index": "isnad_narrator primary key"
+  },
+  {
+   "purpose": "Chains through a narrator",
+   "sql": [
+    "SELECT isnad_id FROM isnad_narrator WHERE narrator_id = ?1"
+   ],
+   "index": "isnad_narrator(narrator_id)"
+  },
+  {
+   "purpose": "Subjects of a paragraph / paragraphs of a subject",
+   "sql": [
+    "SELECT subject_id FROM subject_hit WHERE node_id = ?1",
+    "SELECT node_id FROM subject_hit WHERE subject_id = ?1"
+   ],
+   "index": "subject_hit(node_id), subject_hit(subject_id, node_id)"
+  },
+  {
+   "purpose": "Children in a tree: category",
+   "sql": [
+    "SELECT * FROM category WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "category(parent_id), in id order"
+  },
+  {
+   "purpose": "Children in a tree: subject",
+   "sql": [
+    "SELECT * FROM subject WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "subject(parent_id), in id order"
+  },
+  {
+   "purpose": "Children in a tree: chain_tree",
+   "sql": [
+    "SELECT * FROM chain_tree WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "chain_tree(parent_id), in id order"
+  },
+  {
+   "purpose": "Children in a tree: expression_topic",
+   "sql": [
+    "SELECT * FROM expression_topic WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "expression_topic(parent_id), in id order"
+  },
+  {
+   "purpose": "Children in a tree: controversy_topic",
+   "sql": [
+    "SELECT * FROM controversy_topic WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "controversy_topic(parent_id), in id order"
+  },
+  {
+   "purpose": "Children in a tree: qiraat_reader",
+   "sql": [
+    "SELECT * FROM qiraat_reader WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "qiraat_reader(parent_id), in id order"
+  },
+  {
+   "purpose": "Children in a tree: index_kind",
+   "sql": [
+    "SELECT * FROM index_kind WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "index_kind(parent_id), in id order"
+  },
+  {
+   "purpose": "Children in a tree: narrator_relation_type",
+   "sql": [
+    "SELECT * FROM narrator_relation_type WHERE parent_id = ?1 ORDER BY id"
+   ],
+   "index": "narrator_relation_type(parent_id), in id order"
+  }
+ ]
+}

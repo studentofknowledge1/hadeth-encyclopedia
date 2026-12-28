@@ -1,0 +1,42 @@
+[
+ {
+  "id": 480389,
+  "scholar_id": 12982,
+  "text": "والصحيح حديث المغيرة",
+  "link_id": 75012442,
+  "scholar_name": "الدارقطني",
+  "refs": [
+   {
+    "node_id": 755060,
+    "book_id": 75,
+    "book_title": "العلل الواردة في الأحاديث النبوية",
+    "part": 7,
+    "page": 111,
+    "hadith_number": null,
+    "link_ids": [
+     75012442
+    ]
+   }
+  ]
+ },
+ {
+  "id": 187,
+  "scholar_id": 10859,
+  "text": "حسن غريب من هذا الوجه",
+  "link_id": 4034882,
+  "scholar_name": "الترمذي",
+  "refs": [
+   {
+    "node_id": 101706,
+    "book_id": 4,
+    "book_title": "جامع الترمذي",
+    "part": 5,
+    "page": 247,
+    "hadith_number": "3185",
+    "link_ids": [
+     4034882
+    ]
+   }
+  ]
+ }
+]

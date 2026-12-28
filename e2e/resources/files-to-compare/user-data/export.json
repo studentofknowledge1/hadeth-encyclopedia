@@ -1,0 +1,107 @@
+{
+ "categories": [
+  {
+   "id": 1,
+   "name": "عام",
+   "parent_id": null,
+   "source_id": "1"
+  },
+  {
+   "id": 2,
+   "name": "الصلاة",
+   "parent_id": null,
+   "source_id": "2"
+  },
+  {
+   "id": 3,
+   "name": "الزكاة",
+   "parent_id": null,
+   "source_id": "3"
+  },
+  {
+   "id": 4,
+   "name": "الحج",
+   "parent_id": null,
+   "source_id": "4"
+  },
+  {
+   "id": 5,
+   "name": "الصوم",
+   "parent_id": null,
+   "source_id": "5"
+  },
+  {
+   "id": 6,
+   "name": "العمرة",
+   "parent_id": null,
+   "source_id": "6"
+  }
+ ],
+ "comments": [
+  {
+   "body": "صحيح البخاري - بدء الوحي - باب كيف كان بدء الوحي إلى رسول الله\r\n",
+   "category_id": 1,
+   "id": 1,
+   "label": "صحيح البخاري- بدء الوحي-باب كيف كان بدء الوحي إلى رسول الله-1-6",
+   "node_id": 6,
+   "node_known": 1
+  },
+  {
+   "body": "الصلاة و السلام على رسول الله",
+   "category_id": 1,
+   "id": 2,
+   "label": "صحيح البخاري- بدء الوحي-باب كيف كان بدء الوحي إلى رسول الله-1-6",
+   "node_id": 5,
+   "node_known": 1
+  },
+  {
+   "body": "مسلم",
+   "category_id": 1,
+   "id": 3,
+   "label": "صحيح مسلم- مقدمة-باب وجوب الرواية عَنْ الثقات وترك الكذابين-1-6",
+   "node_id": 11555,
+   "node_known": 1
+  },
+  {
+   "body": "الصوم فى مسلم",
+   "category_id": 5,
+   "id": 4,
+   "label": "صحيح مسلم- مقدمة-باب وجوب الرواية عَنْ الثقات وترك الكذابين-1-6",
+   "node_id": 11555,
+   "node_known": 1
+  }
+ ],
+ "import_log": [
+  {
+   "categories": 0,
+   "comments": 0,
+   "file": "Scopes.XML",
+   "imported_at": "2026-12-20T00:00:00Z",
+   "scopes": 2,
+   "sha256": "81bcea0489bfe200637ce0caea4d7e688c52a66c456bb0c5dd17bf1cc96ef69a"
+  },
+  {
+   "categories": 6,
+   "comments": 4,
+   "file": "Comments.XML",
+   "imported_at": "2026-12-20T00:00:00Z",
+   "scopes": 0,
+   "sha256": "ac5d82acba4d630ca9fa2659d2e497b5d5b8caa03c7d2e88049f6c312b696a1e"
+  }
+ ],
+ "scopes": [
+  {
+   "book_kind": 1,
+   "definition": "\r\n\t\t\r\n",
+   "id": 1,
+   "name": "ServiceBook"
+  },
+  {
+   "book_kind": 0,
+   "definition": "\r\n\t\t\r\n",
+   "id": 2,
+   "name": "مجال حر"
+  }
+ ],
+ "settings": {}
+}

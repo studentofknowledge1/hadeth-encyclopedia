@@ -1,0 +1,348 @@
+{
+ "total": 7,
+ "found_as": null,
+ "hits": [
+  {
+   "item": {
+    "id": 39709,
+    "label": "بر الوالدين",
+    "parent_id": 39708,
+    "is_leaf": false,
+    "node_id": 18003,
+    "is_colored": true,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": null,
+    "results_count": null
+   },
+   "above": [
+    {
+     "id": 1,
+     "label": "الحديث الشريف",
+     "rawy_id": null
+    },
+    {
+     "id": 39468,
+     "label": "التربية والأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39601,
+     "label": "آداب الأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39708,
+     "label": "حقوق الوالدين على الأولاد",
+     "rawy_id": null
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": 39713,
+    "label": "بر الوالدين المشركين",
+    "parent_id": 39711,
+    "is_leaf": true,
+    "node_id": 18007,
+    "is_colored": true,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": null,
+    "results_count": null
+   },
+   "above": [
+    {
+     "id": 1,
+     "label": "الحديث الشريف",
+     "rawy_id": null
+    },
+    {
+     "id": 39468,
+     "label": "التربية والأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39601,
+     "label": "آداب الأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39708,
+     "label": "حقوق الوالدين على الأولاد",
+     "rawy_id": null
+    },
+    {
+     "id": 39709,
+     "label": "بر الوالدين",
+     "rawy_id": null
+    },
+    {
+     "id": 39711,
+     "label": "أوجه بر الوالدين",
+     "rawy_id": null
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": 39725,
+    "label": "بر الوالدين بعد الموت",
+    "parent_id": 39711,
+    "is_leaf": false,
+    "node_id": 18016,
+    "is_colored": true,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": null,
+    "results_count": null
+   },
+   "above": [
+    {
+     "id": 1,
+     "label": "الحديث الشريف",
+     "rawy_id": null
+    },
+    {
+     "id": 39468,
+     "label": "التربية والأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39601,
+     "label": "آداب الأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39708,
+     "label": "حقوق الوالدين على الأولاد",
+     "rawy_id": null
+    },
+    {
+     "id": 39709,
+     "label": "بر الوالدين",
+     "rawy_id": null
+    },
+    {
+     "id": 39711,
+     "label": "أوجه بر الوالدين",
+     "rawy_id": null
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": 39710,
+    "label": "فضل بر الوالدين",
+    "parent_id": 39709,
+    "is_leaf": true,
+    "node_id": 18004,
+    "is_colored": true,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": null,
+    "results_count": null
+   },
+   "above": [
+    {
+     "id": 1,
+     "label": "الحديث الشريف",
+     "rawy_id": null
+    },
+    {
+     "id": 39468,
+     "label": "التربية والأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39601,
+     "label": "آداب الأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39708,
+     "label": "حقوق الوالدين على الأولاد",
+     "rawy_id": null
+    },
+    {
+     "id": 39709,
+     "label": "بر الوالدين",
+     "rawy_id": null
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": 39711,
+    "label": "أوجه بر الوالدين",
+    "parent_id": 39709,
+    "is_leaf": false,
+    "node_id": 18005,
+    "is_colored": true,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": null,
+    "results_count": null
+   },
+   "above": [
+    {
+     "id": 1,
+     "label": "الحديث الشريف",
+     "rawy_id": null
+    },
+    {
+     "id": 39468,
+     "label": "التربية والأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39601,
+     "label": "آداب الأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39708,
+     "label": "حقوق الوالدين على الأولاد",
+     "rawy_id": null
+    },
+    {
+     "id": 39709,
+     "label": "بر الوالدين",
+     "rawy_id": null
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": 39742,
+    "label": "التكبر على الوالدين",
+    "parent_id": 39740,
+    "is_leaf": true,
+    "node_id": 18027,
+    "is_colored": true,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": null,
+    "results_count": null
+   },
+   "above": [
+    {
+     "id": 1,
+     "label": "الحديث الشريف",
+     "rawy_id": null
+    },
+    {
+     "id": 39468,
+     "label": "التربية والأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39601,
+     "label": "آداب الأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39708,
+     "label": "حقوق الوالدين على الأولاد",
+     "rawy_id": null
+    },
+    {
+     "id": 39735,
+     "label": "عقوق الوالدين",
+     "rawy_id": null
+    },
+    {
+     "id": 39740,
+     "label": "أوجه عقوق الوالدين",
+     "rawy_id": null
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": 39728,
+    "label": "التصدق وغيره من أعمال البر عن الوالدين",
+    "parent_id": 39725,
+    "is_leaf": true,
+    "node_id": 25344,
+    "is_colored": true,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": null,
+    "results_count": null
+   },
+   "above": [
+    {
+     "id": 1,
+     "label": "الحديث الشريف",
+     "rawy_id": null
+    },
+    {
+     "id": 39468,
+     "label": "التربية والأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39601,
+     "label": "آداب الأسرة",
+     "rawy_id": null
+    },
+    {
+     "id": 39708,
+     "label": "حقوق الوالدين على الأولاد",
+     "rawy_id": null
+    },
+    {
+     "id": 39709,
+     "label": "بر الوالدين",
+     "rawy_id": null
+    },
+    {
+     "id": 39711,
+     "label": "أوجه بر الوالدين",
+     "rawy_id": null
+    },
+    {
+     "id": 39725,
+     "label": "بر الوالدين بعد الموت",
+     "rawy_id": null
+    }
+   ]
+  }
+ ]
+}

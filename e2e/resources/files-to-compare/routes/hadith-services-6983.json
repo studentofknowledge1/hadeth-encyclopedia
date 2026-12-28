@@ -1,0 +1,37 @@
+[
+ {
+  "bit": 0,
+  "code": "takhreej",
+  "name": "التخريج"
+ },
+ {
+  "bit": 1,
+  "code": "compound_matn",
+  "name": "متن مجمع"
+ },
+ {
+  "bit": 3,
+  "code": "isnad",
+  "name": "الإسناد"
+ },
+ {
+  "bit": 7,
+  "code": "sharh",
+  "name": "الشرح"
+ },
+ {
+  "bit": 8,
+  "code": "subjects",
+  "name": "الربط الموضوعي"
+ },
+ {
+  "bit": 9,
+  "code": "tafsir",
+  "name": "تفسير الآيات"
+ },
+ {
+  "bit": 19,
+  "code": "matn_comparison",
+  "name": "مقارنة متون"
+ }
+]

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": { "../../target/packed/": "data/" },
+    "category": "Education",
+    "license": "GPL-3.0-only",
+    "licenseFile": "../../LICENSE",
+    "shortDescription": "موسوعة طالب الحديث: the books of hadith, their chains, narrators and services, offline",
+    "linux": {
+      "deb": { "files": { "/usr/share/icons/hicolor/256x256/apps/talib-app.png": "icons/128x128@2x.png" },
+               "section": "education", "depends": ["xdg-utils"], "desktopTemplate": "../../packaging/linux/talib.desktop" },
+      "rpm": { "files": { "/usr/share/icons/hicolor/256x256/apps/talib-app.png": "icons/128x128@2x.png" },
+               "compression": { "type": "none" }, "depends": ["xdg-utils"], "desktopTemplate": "../../packaging/linux/talib.desktop" },
+      "appimage": { "files": { "/usr/lib/libfribidi.so.0": "/usr/lib/x86_64-linux-gnu/libfribidi.so.0" } }
+    }
+  }
+}

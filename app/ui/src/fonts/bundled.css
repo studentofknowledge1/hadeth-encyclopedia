@@ -1,0 +1,44 @@
+/* The bundled fonts that are files of ours (../fonts.ts): each whole, in one file a weight, not split by script as
+   @fontsource's are, so a line's words, spaces and digits are drawn as one run. `size-adjust` evens them out to Amiri, so
+   the text's size means the same in every font (measured on 60,000 words of the books: the width of a word, the height of
+   an alef): Noto's words are 14% wider (its bold 19%) and its letters' bodies larger, Nazli's letters are small. */
+@font-face {
+  font-family: "Noto Naskh";
+  src: url("./NotoNaskh-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 92%;
+}
+@font-face {
+  font-family: "Noto Naskh";
+  src: url("./NotoNaskh-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 92%;
+}
+@font-face {
+  font-family: "Kitab";
+  src: url("./Kitab-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kitab";
+  src: url("./Kitab-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nazli";
+  src: url("./Nazli-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 106%;
+}
+@font-face {
+  font-family: "Nazli";
+  src: url("./Nazli-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 102%;
+}

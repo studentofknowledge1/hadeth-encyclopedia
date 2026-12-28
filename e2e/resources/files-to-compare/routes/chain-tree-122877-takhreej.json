@@ -1,0 +1,1702 @@
+{
+ "hadiths": 27,
+ "chains": 35,
+ "nodes": [
+  {
+   "narrator": 2174,
+   "parent": null,
+   "chains": 35,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 2295,
+   "parent": 0,
+   "chains": 35,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 1224,
+   "parent": 1,
+   "chains": 35,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 644,
+   "parent": 2,
+   "chains": 35,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 6931,
+   "parent": 3,
+   "chains": 9,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 6085,
+   "parent": 4,
+   "chains": 4,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 13154,
+   "parent": 5,
+   "chains": 2,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 12769,
+   "parent": 6,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 11776,
+   "parent": 7,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 15071,
+   "parent": 8,
+   "chains": 1,
+   "ends": [
+    122877
+   ],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 13901,
+   "parent": 6,
+   "chains": 1,
+   "ends": [
+    306373
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 5495,
+   "parent": 5,
+   "chains": 1,
+   "ends": [
+    6767
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 9426,
+   "parent": 5,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12426,
+   "parent": 12,
+   "chains": 1,
+   "ends": [
+    34570
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 691,
+   "parent": 4,
+   "chains": 2,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 9712,
+   "parent": 14,
+   "chains": 2,
+   "ends": [
+    65712,
+    73916
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 5509,
+   "parent": 4,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12391,
+   "parent": 16,
+   "chains": 1,
+   "ends": [
+    26012
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 6910,
+   "parent": 4,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12391,
+   "parent": 18,
+   "chains": 1,
+   "ends": [
+    26013
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 484,
+   "parent": 4,
+   "chains": 1,
+   "ends": [
+    170624
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 6709,
+   "parent": 3,
+   "chains": 7,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 7021,
+   "parent": 21,
+   "chains": 2,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 6116,
+   "parent": 22,
+   "chains": 1,
+   "ends": [
+    12980
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 10922,
+   "parent": 22,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 12767,
+   "parent": 24,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 11776,
+   "parent": 25,
+   "chains": 1,
+   "ends": [],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 15071,
+   "parent": 26,
+   "chains": 1,
+   "ends": [
+    122877
+   ],
+   "own": true,
+   "cut": null
+  },
+  {
+   "narrator": 499,
+   "parent": 21,
+   "chains": 2,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 10859,
+   "parent": 28,
+   "chains": 2,
+   "ends": [
+    96927,
+    101449
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 2122,
+   "parent": 21,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12391,
+   "parent": 30,
+   "chains": 1,
+   "ends": [
+    26012
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 5869,
+   "parent": 21,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 2577,
+   "parent": 32,
+   "chains": 1,
+   "ends": [
+    90316
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 2439,
+   "parent": 21,
+   "chains": 1,
+   "ends": [
+    114469
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 7130,
+   "parent": 3,
+   "chains": 7,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 17186,
+   "parent": 35,
+   "chains": 2,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 13105,
+   "parent": 36,
+   "chains": 2,
+   "ends": [
+    282699,
+    297081
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 17355,
+   "parent": 35,
+   "chains": 2,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 13105,
+   "parent": 38,
+   "chains": 2,
+   "ends": [
+    282700,
+    297081
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 5509,
+   "parent": 35,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12391,
+   "parent": 40,
+   "chains": 1,
+   "ends": [
+    26012
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 499,
+   "parent": 35,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 10859,
+   "parent": 42,
+   "chains": 1,
+   "ends": [
+    101448
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 3185,
+   "parent": 35,
+   "chains": 1,
+   "ends": [
+    193029
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 5027,
+   "parent": 3,
+   "chains": 3,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 549,
+   "parent": 45,
+   "chains": 2,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 6116,
+   "parent": 46,
+   "chains": 1,
+   "ends": [
+    12981
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12070,
+   "parent": 46,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12426,
+   "parent": 48,
+   "chains": 1,
+   "ends": [
+    34578
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 118,
+   "parent": 45,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 5495,
+   "parent": 50,
+   "chains": 1,
+   "ends": [
+    1965
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 3875,
+   "parent": 3,
+   "chains": 3,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 2711,
+   "parent": 52,
+   "chains": 2,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 9712,
+   "parent": 53,
+   "chains": 2,
+   "ends": [
+    72963,
+    87593
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 1269,
+   "parent": 52,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12334,
+   "parent": 55,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12426,
+   "parent": 56,
+   "chains": 1,
+   "ends": [
+    34568
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 6068,
+   "parent": 3,
+   "chains": 2,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 499,
+   "parent": 58,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 10859,
+   "parent": 59,
+   "chains": 1,
+   "ends": [
+    101448
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 3213,
+   "parent": 58,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 12682,
+   "parent": 61,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 13901,
+   "parent": 62,
+   "chains": 1,
+   "ends": [
+    306374
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 3955,
+   "parent": 3,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 3889,
+   "parent": 64,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 6116,
+   "parent": 65,
+   "chains": 1,
+   "ends": [
+    12981
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 6792,
+   "parent": 3,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 3889,
+   "parent": 67,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 6116,
+   "parent": 68,
+   "chains": 1,
+   "ends": [
+    12981
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 5786,
+   "parent": 3,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 499,
+   "parent": 70,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 10859,
+   "parent": 71,
+   "chains": 1,
+   "ends": [
+    101448
+   ],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 7182,
+   "parent": 3,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 484,
+   "parent": 73,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 3562,
+   "parent": 74,
+   "chains": 1,
+   "ends": [],
+   "own": false,
+   "cut": null
+  },
+  {
+   "narrator": 13901,
+   "parent": 75,
+   "chains": 1,
+   "ends": [
+    306375
+   ],
+   "own": false,
+   "cut": null
+  }
+ ],
+ "narrators": [
+  {
+   "id": 118,
+   "name": "إبراهيم بن موسى بن يزيد بن زاذان",
+   "short_name": "إبراهيم بن موسى بن يزيد الفراء",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "الحافظ ,  قال أبو زرعة كتبت عنه مائة ألف حديث ، وهو أتقن من أبي بكر بن أبي شيبة",
+   "tabaqa": "العاشرة",
+   "death_year": "219 هـ ، أو 220 هـ وبضع",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 484,
+   "name": "أحمد بن محمد بن حنبل بن هلال بن أسد",
+   "short_name": "أحمد بن حنبل",
+   "rank_ibn_hajar": "ثقة حافظ فقيه حجة",
+   "rank_dhahabi": "الإمام",
+   "tabaqa": "رأس الطبقة العاشرة",
+   "death_year": "241 هـ , وقال أبو أمية محمد بن إبراهيم الطرسوسي : 242 هـ ، ولم يتابعه أحد على قوله",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 499,
+   "name": "أحمد بن منيع بن عبد الرحمن",
+   "short_name": "أحمد بن منيع البغوي",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "العاشرة",
+   "death_year": "244 هـ ، أو 243 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 549,
+   "name": "إسحاق بن إبراهيم بن مخلد بن إبراهيم بن مطر ، وقال ابن حزم : ابن عبد الله بن مطر بن عبيد الله بن غالب بن الوارث بن عبيد الله بن عطية بن مرة بن كعب بن همام بن أسد بن مرة بن عمرو بن حنظلة بن مالك بن زيد مناة بن تميم",
+   "short_name": "إسحاق ابن راهويه",
+   "rank_ibn_hajar": "ثقة حافظ مجتهد",
+   "rank_dhahabi": "الإمام ، عالم خراسان",
+   "tabaqa": "",
+   "death_year": "237 هـ ، أو 238 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 644,
+   "name": "إسماعيل بن أبي خالد : هرمز ، ويقال : سعد ، ويقال : كثير",
+   "short_name": "إسماعيل بن أبي خالد",
+   "rank_ibn_hajar": "ثقة ثبت",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "الرابعة",
+   "death_year": "136 هـ ، أو 145هـ ، أو 146 هـ ، أو 148 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 691,
+   "name": "إسماعيل بن مسعود",
+   "short_name": "إسماعيل بن مسعود الجحدري",
+   "rank_ibn_hajar": "ثقة",
+   "rank_dhahabi": "ثقة",
+   "tabaqa": "العاشرة",
+   "death_year": "248 هـ ، وفي « كتاب » الصريفيني : مات سنة 242 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 1224,
+   "name": "الحارث بن شبيل بن عوف بن أبي حبيبة ، ويقال : ابن شبل",
+   "short_name": "الحارث بن شبيل الأحمسي",
+   "rank_ibn_hajar": "ثقة",
+   "rank_dhahabi": "ثقة",
+   "tabaqa": "الخامسة",
+   "death_year": "150 هـ : 160 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 1269,
+   "name": "حبان بن موسى بن سوار",
+   "short_name": "حبان بن موسى الكشميهني",
+   "rank_ibn_hajar": "ثقة",
+   "rank_dhahabi": "ثقة",
+   "tabaqa": "العاشرة",
+   "death_year": "231 هـ أو 232 هـ أو 233 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 2122,
+   "name": "زياد بن أيوب بن زياد",
+   "short_name": "دلويه زياد بن أيوب",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "العاشرة",
+   "death_year": "252 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 2174,
+   "name": "زيد بن أرقم بن زيد بن قيس بن النعمان بن مالك بن الأغر بن ثعلبة بن كعب بن الخزرج بن الحارث  بن الخزرج",
+   "short_name": "زيد بن أرقم الأنصاري",
+   "rank_ibn_hajar": "صحابي مشهور",
+   "rank_dhahabi": "غزا سبع عشرة مرة",
+   "tabaqa": "صحابي مشهور",
+   "death_year": "66 هـ  , وقيل : 68 هـ , وقيل 65 هـ , وقيل : 60 هـ",
+   "grade": {
+    "grade": "companion",
+    "rank": 1,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 2295,
+   "name": "سعد بن إياس",
+   "short_name": "سعد بن إياس الشيباني",
+   "rank_ibn_hajar": "ثقة ، مخضرم",
+   "rank_dhahabi": "مخضرم ، ثقة ، معمر",
+   "tabaqa": "الثانية",
+   "death_year": "95 هـ أو 96 هـ أو 98 هـ أو 101 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 2439,
+   "name": "سعيد بن منصور بن شعبة",
+   "short_name": "سعيد بن منصور",
+   "rank_ibn_hajar": "ثقة مصنف",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "العاشرة",
+   "death_year": "226 هـ أو 227 هـ أو 228 هـ أو 229 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 2577,
+   "name": "سليمان بن الأشعث بن إسحاق بن بشير بن شداد بن عمرو بن عمران ، وقيل : سليمان بن الأشعث بن بشر بن شداد ، وقيل : سليمان بن الأشعث بن  شداد بن عمرو بن عامر",
+   "short_name": "أبو داود السجستاني",
+   "rank_ibn_hajar": "ثقة ، حافظ , مصنف السنن وغيرها ، من كبار العلماء",
+   "rank_dhahabi": "ثبت ، حجة ، إمام ، عامل",
+   "tabaqa": "الحادية عشرة",
+   "death_year": "275 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 2711,
+   "name": "سويد بن نصر بن سويد",
+   "short_name": "سويد بن نصر الطوساني",
+   "rank_ibn_hajar": "ثقة",
+   "rank_dhahabi": "ثقة",
+   "tabaqa": "العاشرة",
+   "death_year": "240 هـ , أو : 241 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 3185,
+   "name": "عبد بن حميد بن نصر ، قيل اسمه : عبد الحميد",
+   "short_name": "عبد بن حميد",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "حافظ جوال ذو تصانيف",
+   "tabaqa": "الحادية عشرة",
+   "death_year": "249 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 3213,
+   "name": "عبد الرحمن بن إبراهيم بن عمرو بن ميمون",
+   "short_name": "دحيم",
+   "rank_ibn_hajar": "ثقة حافظ متقن",
+   "rank_dhahabi": "قال أبو داود : حجة ، لم يكن في زمنه مثله",
+   "tabaqa": "العاشرة",
+   "death_year": "245 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 3562,
+   "name": "عبد الله بن أحمد بن محمد بن حنبل بن هلال بن أسد",
+   "short_name": "عبد الله بن أحمد بن حنبل",
+   "rank_ibn_hajar": "ثقة",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "الثانية عشرة",
+   "death_year": "290هـ ، أو 297",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 3875,
+   "name": "عبد الله بن المبارك بن واضح",
+   "short_name": "عبد الله بن المبارك",
+   "rank_ibn_hajar": "ثقة ثبت ، فقيه عالم ، جواد مجاهد ، جمعت فيه خصال الخير",
+   "rank_dhahabi": "شيخ خرسان",
+   "tabaqa": "الثامنة",
+   "death_year": "181 هـ ،أو 182 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 3889,
+   "name": "عبد الله بن محمد بن أبي شيبة : إبراهيم بن عثمان بن خواستي",
+   "short_name": "أبو بكر ابن أبي شيبة",
+   "rank_ibn_hajar": "ثقة حافظ ، صاحب تصانيف",
+   "rank_dhahabi": "قال الفلاس : ما رأيت أحفظ منه . وقال صالح جزرة : هو أحفظ من أدركنا عند المناظرة",
+   "tabaqa": "العاشرة",
+   "death_year": "235 هـ ، أو 234 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 3955,
+   "name": "عبد الله بن نمير",
+   "short_name": "عبد الله بن نمير",
+   "rank_ibn_hajar": "ثقة ، صاحب حديث من أهل السنة",
+   "rank_dhahabi": "حجة",
+   "tabaqa": "كبار التاسعة",
+   "death_year": "199 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 5027,
+   "name": "عيسى بن يونس بن أبي إسحاق",
+   "short_name": "عيسى بن يونس بن أبي إسحاق",
+   "rank_ibn_hajar": "ثقة مأمون",
+   "rank_dhahabi": "أحد الأعلام في الحفظ والعبادة",
+   "tabaqa": "الثامنة",
+   "death_year": "187 هـ ، أو 188 هـ ، أو 191 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 5495,
+   "name": "محمد بن إسماعيل بن إبراهيم بن المغيرة ابن بذدزبة ، وقيل : بردزبة ، وقيل : ابن الأحنف",
+   "short_name": "البخاري",
+   "rank_ibn_hajar": "جبل الحفظ وإمام الدنيا في فقه الحديث",
+   "rank_dhahabi": "كان إماما حافظا حجة رأسا في الفقه والحديث مجتهدا ، من أفراد العالم مع الدين والورع والتأله",
+   "tabaqa": "الحادية عشرة",
+   "death_year": "256 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 5509,
+   "name": "محمد بن بشار بن عثمان بن داود بن كيسان",
+   "short_name": "محمد بن بشار بندار",
+   "rank_ibn_hajar": "ثقة",
+   "rank_dhahabi": "قال أبو داود : كتبت عنه خمسين ألف حديث ، ولولا سلامة فيه ترك حديثه ، قلت : وثقه غير واحد ، وقد قال مرة عن عائشة قال : قالت رسول الله صلى الله عليه وسلم : فقال رجل : أعيذك بالله ما أفصحك ، قال : كنت أختلف إلى أبي عبيدة فقال : قد بان عليك",
+   "tabaqa": "العاشرة",
+   "death_year": "252هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 5786,
+   "name": "محمد بن عبيد بن أبي أمية : عبد الرحمن ، وقيل : إسماعيل",
+   "short_name": "محمد بن عبيد بن أبي أمية",
+   "rank_ibn_hajar": "ثقة يحفظ",
+   "rank_dhahabi": "",
+   "tabaqa": "الحادية عشرة",
+   "death_year": "203 هـ ، أو 204 هـ ، أو 205 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 5869,
+   "name": "محمد بن عيسى بن نجيح بن الطباع",
+   "short_name": "ابن الطباع ، محمد بن عيسى بن نجيح البغدادي",
+   "rank_ibn_hajar": "ثقة فقيه",
+   "rank_dhahabi": "كان حافظا مكثرا فقيها",
+   "tabaqa": "العاشرة",
+   "death_year": "224هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6068,
+   "name": "مروان بن معاوية بن الحارث بن أسماء بن خارجة بن عيينة بن حصن بن حذيفة بن بدر",
+   "short_name": "مروان بن معاوية الفزاري",
+   "rank_ibn_hajar": "ثقة حافظ ، وكان يدلس أسماء الشيوخ",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "الثامنة",
+   "death_year": "193 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6085,
+   "name": "مسدد بن مسرهد بن مسربل بن مستورد ، ويقال : اسمه عبد الملك بن عبد العزيز",
+   "short_name": "مسدد بن مسرهد",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "العاشرة",
+   "death_year": "228 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6116,
+   "name": "مسلم بن الحجاج بن مسلم",
+   "short_name": "مسلم",
+   "rank_ibn_hajar": "ثقة حافظ ، إمام ، مصنف ، عالم بالفقه",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "",
+   "death_year": "قال محمد بن يعقوب : 261 هـ  ، وقال مكي بن عبدان : 259 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6709,
+   "name": "هشيم بن بشير بن  أبي خازم : القاسم بن دينار",
+   "short_name": "هشيم بن بشير",
+   "rank_ibn_hajar": "ثقة ثبت كثير التدليس والإرسال الخفي",
+   "rank_dhahabi": "إمام ثقة مدلس",
+   "tabaqa": "السابعة",
+   "death_year": "181هـ ، أو 183هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6792,
+   "name": "وكيع بن الجراح بن مليح",
+   "short_name": "وكيع بن الجراح",
+   "rank_ibn_hajar": "ثقة حافظ عابد",
+   "rank_dhahabi": "أحد الأعلام ، قال أحمد : ما رأيت أوعى للعلم منه ولا أحفظ ، كان أحفظ من ابن مهدي ، وقال حماد بن زيد : لو شئت لقلت : إنه أرجح من سفيان . وقال أحمد : لما ولي حفص بن غياث القضاء هجره وكيع",
+   "tabaqa": "من كبار التاسعة",
+   "death_year": "196هـ ، أو 197هـ ، أو 198هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6910,
+   "name": "يحيى بن حكيم",
+   "short_name": "يحيى بن حكيم المقوم",
+   "rank_ibn_hajar": "ثقة حافظ عابد مصنف",
+   "rank_dhahabi": "حجة ورع صالح حافظ",
+   "tabaqa": "العاشرة",
+   "death_year": "256 هـ ، أو 248 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 6931,
+   "name": "يحيى بن سعيد بن فروخ",
+   "short_name": "يحيى القطان",
+   "rank_ibn_hajar": "ثقة متقن حافظ ، إمام قدوة",
+   "rank_dhahabi": "قال أحمد : ما رأيت مثله . وقال بندار : حدثنا إمام أهل زمانه يحيى القطان ، واختلفت إليه عشرين سنة ، فما أظن أنه عصى الله قط ، ولد القطان 120 ، ومات 198 في صفر ، وكان رأسا في العلم والعمل .",
+   "tabaqa": "التاسعة",
+   "death_year": "198 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 7021,
+   "name": "يحيى بن يحيى بن بكر بن عبد الرحمن بن يحيى بن حماد",
+   "short_name": "يحيى بن يحيى الحنظلي",
+   "rank_ibn_hajar": "ثقة ثبت إمام .",
+   "rank_dhahabi": "أحد الأعلام ، قال أحمد : ما أخرجت خراسان بعد ابن المبارك مثله ، وقال ابن راهويه : ما رأيت مثله ، ولا رأى مثل نفسه ، ثبت فقيه صاحب حديث ، وليس بالمكثر جدا .",
+   "tabaqa": "العاشرة .",
+   "death_year": "226 هـ , أو : 224 هـ , أو : 225 هـ وكلا الأخيرين خطأ .",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 7130,
+   "name": "يزيد بن هارون بن زاذي ، ويقال : زاذان بن ثابت  .",
+   "short_name": "يزيد بن هارون",
+   "rank_ibn_hajar": "ثقة متقن عابد .",
+   "rank_dhahabi": "قال أحمد : حافظ متقن ، وقال ابن  المديني : ما رأيت أحفظ منه ، وقال العجلي : ثبت متعبد حسن الصلاة جدا ، يصلي الضحى ست عشرة ركعة ، وقد عمي .",
+   "tabaqa": "التاسعة .",
+   "death_year": "206 هـ .",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 7182,
+   "name": "يعلى بن عبيد بن أبي أمية",
+   "short_name": "يعلى بن عبيد الطنافسي",
+   "rank_ibn_hajar": "ثقة إلا في حديثه عن الثوري ففيه لين .",
+   "rank_dhahabi": "ثقه عابد .",
+   "tabaqa": "من كبار \r\nالتاسعة .",
+   "death_year": "209 هـ ، وقيل : 207 هـ .",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 3,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 9426,
+   "name": "الفضل بن الحباب بن محمد بن شعيب بن عبد الرحمن",
+   "short_name": "الفضل بن الحباب الجمحي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "305 هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 9712,
+   "name": "أحمد بن شعيب بن علي بن سنان بن بحر بن دينار",
+   "short_name": "النسائي",
+   "rank_ibn_hajar": "الحافظ",
+   "rank_dhahabi": "الحافظ الحجة , انتهى إليه علم الحديث",
+   "tabaqa": "",
+   "death_year": "302 هـ ، أو 303 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 10859,
+   "name": "محمد بن عيسى بن سورة بن موسى بن الضحاك ، وقيل : محمد بن عيسى بن يزيد بن سورة بن السكن",
+   "short_name": "الترمذي",
+   "rank_ibn_hajar": "ثقة حافظ",
+   "rank_dhahabi": "الحافظ",
+   "tabaqa": "الثانية عشرة",
+   "death_year": "279 هـ ، وفي إكمال التهذيب : 275 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 10922,
+   "name": "محمد بن نصر بن الحجاج",
+   "short_name": "محمد بن نصر المروزي",
+   "rank_ibn_hajar": "ثقة حافظ ، إمام جبل",
+   "rank_dhahabi": "",
+   "tabaqa": "كبار الثانية عشرة",
+   "death_year": "294 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": 2,
+    "by": "ibn_hajar",
+    "from": null
+   }
+  },
+  {
+   "id": 11776,
+   "name": "محمد بن عبد الله بن محمد بن حمدويه بن نعيم بن الحكم",
+   "short_name": "الحاكم",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "403 هـ ، أو 405 هـ",
+   "grade": {
+    "grade": "saduq",
+    "rank": null,
+    "by": "ibn_hajar",
+    "from": "lisan"
+   }
+  },
+  {
+   "id": 12070,
+   "name": "عبد الله بن محمد بن عبد الرحمن بن شيروية بن أسد بن أعين بن يزيد بن ركانة بن عبد يزيد بن المطلب بن عبد مناف",
+   "short_name": "عبد الله بن محمد بن عبد الرحمن النيسابوري",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "305 هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 12334,
+   "name": "الحسن بن سفيان بن عامر بن عبد العزيز بن النعمان بن عطاء",
+   "short_name": "الحسن بن سفيان النسوي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "303 هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 12391,
+   "name": "محمد بن إسحاق بن خزيمة بن المغيرة بن صالح بن بكر",
+   "short_name": "ابن خزيمة",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "311 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": null,
+    "by": "dhahabi",
+    "from": "siyar"
+   }
+  },
+  {
+   "id": 12426,
+   "name": "محمد بن حبان بن أحمد بن حبان بن معاذ بن معبد بن سهيد بن هدية بن مرة بن سعد بن يزيد بن مرة بن زيد بن عبد الله بن دارم بن حنظلة بن مالك بن زيد مناة بن تميم",
+   "short_name": "ابن حبان",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "354 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": null,
+    "by": "ibn_hajar",
+    "from": "lisan"
+   }
+  },
+  {
+   "id": 12682,
+   "name": "إبراهيم بن دحيم : عبد الرحمن بن إبراهيم بن ميمون",
+   "short_name": "إبراهيم بن دحيم الدمشقي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "300هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 12767,
+   "name": "محمد بن محمد بن يوسف بن الحجاج",
+   "short_name": "محمد بن محمد بن يوسف الشافعي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "344 هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 12769,
+   "name": "أحمد بن إسحاق بن أيوب بن يزيد",
+   "short_name": "أحمد بن إسحاق بن أيوب الصبغي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "342 هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 13105,
+   "name": "أحمد بن محمد بن سلامة بن سلمة بن عبد الملك بن سلمة بن سليمان بن حباب",
+   "short_name": "الطحاوي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "321 هـ ، أو 322 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": null,
+    "by": "dhahabi",
+    "from": "siyar"
+   }
+  },
+  {
+   "id": 13154,
+   "name": "معاذ بن المثنى بن معاذ بن معاذ بن نصر بن حسان",
+   "short_name": "معاذ بن المثنى العنبري",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "288هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 13901,
+   "name": "سليمان بن أحمد بن أيوب بن مطير",
+   "short_name": "الطبراني",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "360 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": null,
+    "by": "ibn_hajar",
+    "from": "lisan"
+   }
+  },
+  {
+   "id": 15071,
+   "name": "أحمد بن الحسين بن علي بن موسى",
+   "short_name": "البيهقي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "458 هـ",
+   "grade": {
+    "grade": "thiqa",
+    "rank": null,
+    "by": "dhahabi",
+    "from": "siyar"
+   }
+  },
+  {
+   "id": 17186,
+   "name": "علي بن شيبة بن الصلت بن عصفور",
+   "short_name": "علي بن شيبة بن الصلت البصري",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "272 هـ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  },
+  {
+   "id": 17355,
+   "name": "الحسين بن نصر بن معارك",
+   "short_name": "الحسين بن نصر بن معارك البغدادي",
+   "rank_ibn_hajar": "",
+   "rank_dhahabi": "",
+   "tabaqa": "",
+   "death_year": "261 هــ",
+   "grade": {
+    "grade": "none",
+    "rank": null,
+    "by": null,
+    "from": null
+   }
+  }
+ ],
+ "ends": [
+  {
+   "hadith": 1965,
+   "book": 1,
+   "title": "صحيح البخاري",
+   "number": "1200",
+   "part": 2,
+   "page": 62
+  },
+  {
+   "hadith": 6767,
+   "book": 1,
+   "title": "صحيح البخاري",
+   "number": "4534",
+   "part": 6,
+   "page": 30
+  },
+  {
+   "hadith": 12980,
+   "book": 2,
+   "title": "صحيح مسلم",
+   "number": "539",
+   "part": 2,
+   "page": 71
+  },
+  {
+   "hadith": 12981,
+   "book": 2,
+   "title": "صحيح مسلم",
+   "number": "539",
+   "part": 2,
+   "page": 71
+  },
+  {
+   "hadith": 26012,
+   "book": 11,
+   "title": "صحيح ابن خزيمة",
+   "number": "856",
+   "part": 2,
+   "page": 79
+  },
+  {
+   "hadith": 26013,
+   "book": 11,
+   "title": "صحيح ابن خزيمة",
+   "number": "857",
+   "part": 2,
+   "page": 80
+  },
+  {
+   "hadith": 34568,
+   "book": 10,
+   "title": "صحيح ابن حبان",
+   "number": "2245",
+   "part": 6,
+   "page": 17
+  },
+  {
+   "hadith": 34570,
+   "book": 10,
+   "title": "صحيح ابن حبان",
+   "number": "2246",
+   "part": 6,
+   "page": 21
+  },
+  {
+   "hadith": 34578,
+   "book": 10,
+   "title": "صحيح ابن حبان",
+   "number": "2250",
+   "part": 6,
+   "page": 27
+  },
+  {
+   "hadith": 65712,
+   "book": 5,
+   "title": "سنن النسائي",
+   "number": "1218 / 4",
+   "part": 1,
+   "page": 261
+  },
+  {
+   "hadith": 72963,
+   "book": 22,
+   "title": "السنن الكبرى",
+   "number": "562",
+   "part": 1,
+   "page": 298
+  },
+  {
+   "hadith": 73916,
+   "book": 22,
+   "title": "السنن الكبرى",
+   "number": "1143",
+   "part": 2,
+   "page": 44
+  },
+  {
+   "hadith": 87593,
+   "book": 22,
+   "title": "السنن الكبرى",
+   "number": "10981",
+   "part": 10,
+   "page": 35
+  },
+  {
+   "hadith": 90316,
+   "book": 3,
+   "title": "سنن أبي داود",
+   "number": "949",
+   "part": 1,
+   "page": 358
+  },
+  {
+   "hadith": 96927,
+   "book": 4,
+   "title": "جامع الترمذي",
+   "number": "405",
+   "part": 1,
+   "page": 430
+  },
+  {
+   "hadith": 101448,
+   "book": 4,
+   "title": "جامع الترمذي",
+   "number": "2986",
+   "part": 5,
+   "page": 92
+  },
+  {
+   "hadith": 101449,
+   "book": 4,
+   "title": "جامع الترمذي",
+   "number": "2986 (م)",
+   "part": 5,
+   "page": 92
+  },
+  {
+   "hadith": 114469,
+   "book": 30,
+   "title": "سنن سعيد بن منصور",
+   "number": "408",
+   "part": 3,
+   "page": 923
+  },
+  {
+   "hadith": 122877,
+   "book": 17,
+   "title": "سنن البيهقي الكبرى",
+   "number": "3394",
+   "part": 2,
+   "page": 248
+  },
+  {
+   "hadith": 170624,
+   "book": 8,
+   "title": "مسند أحمد",
+   "number": "19586",
+   "part": 8,
+   "page": 4430
+  },
+  {
+   "hadith": 193029,
+   "book": 29,
+   "title": "مسند عبد بن حميد",
+   "number": "260",
+   "part": 1,
+   "page": 113
+  },
+  {
+   "hadith": 282699,
+   "book": 28,
+   "title": "شرح معاني الآثار",
+   "number": "1016",
+   "part": 1,
+   "page": 170
+  },
+  {
+   "hadith": 282700,
+   "book": 28,
+   "title": "شرح معاني الآثار",
+   "number": "1017",
+   "part": 1,
+   "page": 170
+  },
+  {
+   "hadith": 297081,
+   "book": 31,
+   "title": "شرح مشكل الآثار",
+   "number": "5927",
+   "part": 15,
+   "page": 169
+  },
+  {
+   "hadith": 306373,
+   "book": 12,
+   "title": "المعجم الكبير",
+   "number": "5062",
+   "part": 5,
+   "page": 193
+  },
+  {
+   "hadith": 306374,
+   "book": 12,
+   "title": "المعجم الكبير",
+   "number": "5063",
+   "part": 5,
+   "page": 193
+  },
+  {
+   "hadith": 306375,
+   "book": 12,
+   "title": "المعجم الكبير",
+   "number": "5064",
+   "part": 5,
+   "page": 193
+  }
+ ]
+}

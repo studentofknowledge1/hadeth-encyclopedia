@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "windows": [
+    "main"
+  ],
+  "permissions": [],
+  "description": "The window reaches the app only through the talib: scheme's /v1 API (fetch, no command); no core API is granted."
+}

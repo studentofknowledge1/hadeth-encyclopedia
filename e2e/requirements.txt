@@ -1,0 +1,7 @@
+robotframework>=7
+robotframework-seleniumlibrary
+robotframework-datadriver[XLS]
+# exactly: a newer one has rules this one had not, and the check fails
+robotframework-robocop==9.1.0
+WatchUI
+psutil

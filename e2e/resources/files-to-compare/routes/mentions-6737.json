@@ -1,0 +1,13 @@
+{
+ "mentioned": [],
+ "others": [
+  {
+   "node_id": 3333,
+   "kind": "other_chain"
+  },
+  {
+   "node_id": 5691,
+   "kind": "other_chain"
+  }
+ ]
+}

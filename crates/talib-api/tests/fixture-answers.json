@@ -1,0 +1,1536 @@
+{
+  "/v1/attribute-nodes?source=hadith&tag=%D8%B1%D8%A7%D9%88%D9%8A&value=1": [
+    10
+  ],
+  "/v1/ayahs/1192/readings": [
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "content": null,
+      "id": 11,
+      "links": [],
+      "page": 6,
+      "part": 1,
+      "roles": []
+    }
+  ],
+  "/v1/ayahs/1192/tafsir": [
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "content": "حدثنا",
+      "id": 10,
+      "links": [],
+      "page": 5,
+      "part": 1,
+      "roles": []
+    }
+  ],
+  "/v1/book-categories/1/books": [
+    {
+      "author_death_year": 100,
+      "author_short_name": "a",
+      "book_id": 1,
+      "category_id": 2,
+      "category_name": "الصحاح",
+      "category_parent_id": 1,
+      "compiler_id": null,
+      "default_hadith_id": null,
+      "part_page_edition": null,
+      "print1_edition": "ط1",
+      "print2_edition": null,
+      "title": "كتاب"
+    }
+  ],
+  "/v1/book-categories?parent=0": [
+    {
+      "id": 1,
+      "name": "كتب الحديث",
+      "parent_id": 0,
+      "sibling_ord": 1
+    }
+  ],
+  "/v1/books/1": {
+    "author_id": 1,
+    "card_info": null,
+    "compiler_id": null,
+    "default_hadith_id": null,
+    "fame": null,
+    "id": 1,
+    "part_page_edition": null,
+    "print1_edition": "ط1",
+    "print2_edition": null,
+    "sort_order": null,
+    "strength": null,
+    "summary": "ملخص",
+    "takhreej_author": null,
+    "takhreej_author_death_year": null,
+    "takhreej_book": null,
+    "title": "كتاب"
+  },
+  "/v1/books/1/compare?with=2&show=additions&texts_only=true": [
+    10
+  ],
+  "/v1/books/1/compare?with=2,3&show=additions": [
+    10
+  ],
+  "/v1/books/1/compare?with=2,3&show=agreed": [],
+  "/v1/books/1/editions": {
+    "print1_edition": "ط1",
+    "print2_edition": null
+  },
+  "/v1/books/1/nodes/0/children": [
+    {
+      "id": 10,
+      "paragraph": 10
+    },
+    {
+      "id": 11,
+      "paragraph": 11
+    }
+  ],
+  "/v1/books/1/nodes/0/headings": [
+    {
+      "id": 10,
+      "is_leaf": true,
+      "tarf": "باب \"الإيمان\" & <غيره>"
+    },
+    {
+      "id": 11,
+      "is_leaf": true,
+      "tarf": "باب"
+    }
+  ],
+  "/v1/books/1/pages/5/nodes?part=0": [
+    10
+  ],
+  "/v1/books/1/summary": {
+    "summary": "ملخص"
+  },
+  "/v1/books/narrator-counts": [
+    {
+      "id": 1,
+      "narrators_count": 3,
+      "title": "كتاب"
+    }
+  ],
+  "/v1/compound-matns/1": {
+    "text": "متن"
+  },
+  "/v1/critics": [
+    {
+      "id": 1,
+      "relater_id": null,
+      "relater_name": null,
+      "scholar_id": 1,
+      "scholar_name": "ابن معين"
+    }
+  ],
+  "/v1/critics/scholars": [
+    {
+      "name": "ابن معين",
+      "sayings": 1,
+      "scholar_id": 1
+    }
+  ],
+  "/v1/critics/scholars/1/sayings": [
+    {
+      "id": 1,
+      "narrator_id": 1,
+      "text": "ثقة"
+    }
+  ],
+  "/v1/hadith/10/additions": [
+    12
+  ],
+  "/v1/hadith/10/chain-tree?scope=takhreej": {
+    "chains": 1,
+    "ends": [
+      {
+        "book": 1,
+        "hadith": 10,
+        "number": "1",
+        "page": 5,
+        "part": 1,
+        "title": "كتاب"
+      }
+    ],
+    "hadiths": 2,
+    "narrators": [
+      {
+        "death_year": null,
+        "grade": {
+          "by": null,
+          "from": null,
+          "grade": "none",
+          "rank": null
+        },
+        "id": 1,
+        "name": "أبو هريرة",
+        "rank_dhahabi": null,
+        "rank_ibn_hajar": null,
+        "short_name": "",
+        "tabaqa": null
+      }
+    ],
+    "nodes": [
+      {
+        "chains": 1,
+        "cut": null,
+        "ends": [],
+        "narrator": 2,
+        "own": true,
+        "parent": null
+      },
+      {
+        "chains": 1,
+        "cut": null,
+        "ends": [
+          10
+        ],
+        "narrator": 1,
+        "own": true,
+        "parent": 0
+      }
+    ]
+  },
+  "/v1/hadith/10/commentaries": [
+    11
+  ],
+  "/v1/hadith/10/compound-matns": [
+    4
+  ],
+  "/v1/hadith/10/isnads": [
+    {
+      "id": 5,
+      "narrators": [
+        2,
+        1
+      ]
+    }
+  ],
+  "/v1/hadith/10/judgments": [
+    2
+  ],
+  "/v1/hadith/10/judgments/by-scholar": [
+    {
+      "judgments": [
+        {
+          "judgment_ids": [
+            2
+          ],
+          "refs": [
+            {
+              "book_id": 1,
+              "book_title": "كتاب",
+              "hadith_number": "1",
+              "link_ids": [
+                8
+              ],
+              "node_id": 10,
+              "page": 5,
+              "part": 1
+            }
+          ],
+          "text": "صحيح"
+        }
+      ],
+      "scholar_id": 1,
+      "scholar_name": "الألباني"
+    }
+  ],
+  "/v1/hadith/10/service-texts?types=1,6": [
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "content": null,
+      "id": 11,
+      "links": [],
+      "page": 6,
+      "part": 1,
+      "roles": []
+    }
+  ],
+  "/v1/hadith/10/services": [
+    {
+      "bit": 0,
+      "code": "takhreej",
+      "name": "التخريج"
+    },
+    {
+      "bit": 7,
+      "code": "sharh",
+      "name": "الشرح"
+    }
+  ],
+  "/v1/hadith/10/takhreej": [
+    {
+      "author": null,
+      "author_death_year": null,
+      "book_id": 1,
+      "cited_as": null,
+      "groups": [
+        3
+      ],
+      "id": 10,
+      "number": "1",
+      "page": 5,
+      "part": 1,
+      "same_words": null,
+      "title": "كتاب"
+    }
+  ],
+  "/v1/hadith/10/takhreej-books": [
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "hadith_number": null,
+      "link_ids": [],
+      "node_id": 11,
+      "page": 6,
+      "part": 1
+    }
+  ],
+  "/v1/hadith/10/takhreej-groups": [
+    3
+  ],
+  "/v1/hadith/10/takhreej-sharing": [
+    10,
+    13
+  ],
+  "/v1/hadith/12/witnesses": [
+    {
+      "hadith_ids": [
+        10
+      ],
+      "narrator_id": 2
+    }
+  ],
+  "/v1/hadith/by-chain?narrators=2,1": [
+    10
+  ],
+  "/v1/hadith/compound": [
+    10
+  ],
+  "/v1/hadith/counterparts?ids=30,10,99&books=3,2": [
+    {
+      "book_id": 2,
+      "counterparts": [
+        {
+          "book_id": 3,
+          "id": 31,
+          "note": "بمثله.",
+          "number": "9 ",
+          "page": 8,
+          "part": 3
+        }
+      ],
+      "id": 30,
+      "number": "4",
+      "page": 7,
+      "part": 2
+    },
+    {
+      "book_id": 1,
+      "counterparts": [],
+      "id": 10,
+      "number": "1",
+      "page": 5,
+      "part": 1
+    }
+  ],
+  "/v1/hadith/numbered?kind=1&token=1&book=1": [
+    10
+  ],
+  "/v1/hadith/soundness?ids=10,1": [
+    {
+      "id": 10,
+      "in_sahih": false,
+      "more": [],
+      "objection": null,
+      "origins": [],
+      "others": 0,
+      "others_all_object": false,
+      "others_by": null,
+      "rulings": [
+        {
+          "route": null,
+          "scholar_id": 1,
+          "scholar_name": "الألباني",
+          "source": {
+            "book_id": 1,
+            "book_title": "كتاب",
+            "hadith_number": "1",
+            "link_ids": [
+              8
+            ],
+            "node_id": 10,
+            "page": 5,
+            "part": 1
+          },
+          "text": "صحيح"
+        }
+      ]
+    }
+  ],
+  "/v1/index-kinds": [
+    {
+      "id": 1,
+      "parent_id": 0,
+      "tag": "علم",
+      "title": "الأعلام"
+    }
+  ],
+  "/v1/indexes/1/items": [
+    {
+      "id": 1,
+      "title": "زيد"
+    }
+  ],
+  "/v1/isnads/1": {
+    "error": "not_found",
+    "message": "no isnad 1"
+  },
+  "/v1/jarh-terms": [
+    {
+      "id": 1,
+      "is_taqrib": false,
+      "sort": 1,
+      "text": "ثقة"
+    }
+  ],
+  "/v1/jarh-terms/1/narrators": [
+    {
+      "narrator_id": 1,
+      "say_id": null
+    }
+  ],
+  "/v1/judgments/1": {
+    "error": "not_found",
+    "message": "no judgment 1"
+  },
+  "/v1/judgments/scholars": [
+    {
+      "id": 1,
+      "name": "الألباني"
+    }
+  ],
+  "/v1/judgments/scholars/1/verdicts": {
+    "total": 1,
+    "verdicts": [
+      {
+        "hadith_id": 10,
+        "judgment_id": 2,
+        "text": "صحيح"
+      }
+    ]
+  },
+  "/v1/judgments?ids=2,1,2": [
+    {
+      "id": 2,
+      "link_id": 8,
+      "refs": [
+        {
+          "book_id": 1,
+          "book_title": "كتاب",
+          "hadith_number": "1",
+          "link_ids": [
+            8
+          ],
+          "node_id": 10,
+          "page": 5,
+          "part": 1
+        }
+      ],
+      "scholar_id": 1,
+      "scholar_name": "الألباني",
+      "text": "صحيح"
+    }
+  ],
+  "/v1/lexicons/1/items/71/texts": [
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "content": null,
+      "id": 11,
+      "links": [],
+      "page": 6,
+      "part": 1,
+      "roles": []
+    }
+  ],
+  "/v1/matn-comparisons/1": [
+    {
+      "note": null,
+      "slave": 10,
+      "sort": 1
+    }
+  ],
+  "/v1/narrators": [
+    {
+      "called": [],
+      "hadiths_count": 0,
+      "id": 1,
+      "name": "أبو هريرة",
+      "short_name": ""
+    },
+    {
+      "called": [],
+      "hadiths_count": 0,
+      "id": 4,
+      "name": "نافع",
+      "short_name": null
+    }
+  ],
+  "/v1/narrators/1": {
+    "birth_city": null,
+    "birth_year": null,
+    "book_ids": [
+      1
+    ],
+    "death_city": null,
+    "death_year": null,
+    "death_year_num": null,
+    "fame_name": null,
+    "grade": {
+      "by": null,
+      "from": null,
+      "grade": "none",
+      "rank": null
+    },
+    "hadiths_count": 1,
+    "has_narrations": true,
+    "id": 1,
+    "is_ambiguous": null,
+    "is_for_work": null,
+    "is_narrator": true,
+    "is_noun": null,
+    "is_scholar": null,
+    "journey_city": null,
+    "journey_date": null,
+    "kinship": null,
+    "kunya": null,
+    "laqab": null,
+    "living_city": null,
+    "madhhab": null,
+    "name": "أبو هريرة",
+    "nasab": null,
+    "notes": null,
+    "rank_dhahabi": null,
+    "rank_ibn_hajar": null,
+    "short_name": "",
+    "tabaqa": null,
+    "tabaqa_num": null
+  },
+  "/v1/narrators/1/biography": [
+    11
+  ],
+  "/v1/narrators/1/biography/entries": [
+    {
+      "author_death_year": null,
+      "content": null,
+      "source": {
+        "book_id": 1,
+        "book_title": "كتاب",
+        "hadith_number": null,
+        "link_ids": [],
+        "node_id": 11,
+        "page": 6,
+        "part": 1
+      }
+    }
+  ],
+  "/v1/narrators/1/books": [
+    {
+      "book_id": 1,
+      "hadith_count": 1,
+      "title": "كتاب"
+    }
+  ],
+  "/v1/narrators/1/books/1/hadiths": [
+    10
+  ],
+  "/v1/narrators/1/name-forms": [
+    {
+      "form_text_id": 1,
+      "frequency": 3,
+      "id": 1,
+      "text": "أبو هريرة"
+    }
+  ],
+  "/v1/narrators/1/name-forms/summed": [
+    {
+      "form_text_id": 1,
+      "frequency": 3,
+      "shapes": [
+        {
+          "frequency": 3,
+          "shape": null
+        }
+      ],
+      "text": "أبو هريرة"
+    }
+  ],
+  "/v1/narrators/1/relations": [
+    {
+      "first_id": 1,
+      "is_teacher": false,
+      "reserve": null,
+      "say_id": 1,
+      "second_id": 0,
+      "type_id": 5
+    }
+  ],
+  "/v1/narrators/1/relations/by-type": [
+    {
+      "groups": [
+        {
+          "critic_ids": [
+            1
+          ],
+          "inferred": null,
+          "names": [
+            "ابن معين"
+          ],
+          "narrator_ids": [
+            1
+          ],
+          "sayings": [
+            {
+              "refs": [
+                {
+                  "book_id": 1,
+                  "book_title": "كتاب",
+                  "hadith_number": "1",
+                  "link_ids": [
+                    7
+                  ],
+                  "node_id": 10,
+                  "page": 5,
+                  "part": 1
+                }
+              ],
+              "say_ids": [
+                1
+              ],
+              "sort": 1,
+              "text": "ثقة"
+            }
+          ]
+        }
+      ],
+      "name": "أخ",
+      "narrators": [],
+      "type_id": 5
+    }
+  ],
+  "/v1/narrators/1/relations/pairs": [
+    {
+      "narrator_id": 4,
+      "types": [
+        {
+          "name": null,
+          "type_id": 6
+        }
+      ]
+    }
+  ],
+  "/v1/narrators/1/relations/with/4": {
+    "as_first": [],
+    "as_second": [
+      {
+        "groups": [],
+        "name": null,
+        "narrators": [],
+        "type_id": 6
+      }
+    ]
+  },
+  "/v1/narrators/1/sayings": [
+    {
+      "critic_id": 1,
+      "critic_name": "ابن معين",
+      "narrator_id": 1,
+      "refs": [
+        {
+          "book_id": 1,
+          "book_title": "كتاب",
+          "hadith_number": "1",
+          "link_ids": [
+            7
+          ],
+          "node_id": 10,
+          "page": 5,
+          "part": 1
+        }
+      ],
+      "say_id": 1,
+      "scholar_id": 1,
+      "sort": 1,
+      "text": "ثقة"
+    }
+  ],
+  "/v1/narrators/1/sayings/by-critic": [
+    {
+      "critic_ids": [
+        1
+      ],
+      "inferred": null,
+      "names": [
+        "ابن معين"
+      ],
+      "narrator_ids": [
+        1
+      ],
+      "sayings": [
+        {
+          "refs": [
+            {
+              "book_id": 1,
+              "book_title": "كتاب",
+              "hadith_number": "1",
+              "link_ids": [
+                7
+              ],
+              "node_id": 10,
+              "page": 5,
+              "part": 1
+            }
+          ],
+          "say_ids": [
+            1
+          ],
+          "sort": 1,
+          "text": "ثقة"
+        }
+      ]
+    }
+  ],
+  "/v1/narrators/1/students": [
+    {
+      "hadiths_count": 2,
+      "student_id": 3,
+      "teacher_id": 1
+    }
+  ],
+  "/v1/narrators/1/teachers": [
+    {
+      "hadiths_count": 1,
+      "student_id": 1,
+      "teacher_id": 2
+    }
+  ],
+  "/v1/narrators/1/teachers/2/hadiths": [
+    10
+  ],
+  "/v1/narrators/1/teachers/2/hadiths/forms": [
+    {
+      "form_id": 323,
+      "hadith_ids": [
+        10
+      ],
+      "name": "حدثنا"
+    }
+  ],
+  "/v1/narrators/4/mentions": {
+    "mentioned": [
+      {
+        "kind": "unclear",
+        "node_id": 10
+      }
+    ],
+    "others": []
+  },
+  "/v1/narrators/4/name-forms/2/hadiths": [
+    10
+  ],
+  "/v1/narrators/grades?ids=1,99": [
+    {
+      "grade": {
+        "by": null,
+        "from": null,
+        "grade": "none",
+        "rank": null
+      },
+      "id": 1,
+      "rank_ibn_hajar": null
+    }
+  ],
+  "/v1/narrators/in-books?books=1": [
+    1,
+    4
+  ],
+  "/v1/narrators/names?ids=1,99": [
+    {
+      "id": 1,
+      "name": "أبو هريرة"
+    }
+  ],
+  "/v1/narrators/totals": {
+    "names": 2,
+    "reporting": 1
+  },
+  "/v1/nodes/10": {
+    "book_id": 1,
+    "book_title": "كتاب",
+    "chapter_text": " ",
+    "content": "حدثنا",
+    "hadith": {
+      "compiler_id": null,
+      "numbering_original": null,
+      "numbering_print1": "1",
+      "numbering_print2": null,
+      "takhreej_books": []
+    },
+    "id": 10,
+    "is_leaf": true,
+    "is_paragraph": true,
+    "last_part": 1,
+    "next_paragraph": 11,
+    "ordinal_in_book": 1,
+    "page_num": 5,
+    "paragraph_id": 10,
+    "parent_id": 0,
+    "part_num": 1,
+    "prev_paragraph": null,
+    "section_text": null,
+    "services_mask": 129,
+    "tarf": "باب \"الإيمان\" & <غيره>"
+  },
+  "/v1/nodes/10/ancestors": [
+    {
+      "id": 10,
+      "is_leaf": true,
+      "tarf": "باب \"الإيمان\" & <غيره>"
+    }
+  ],
+  "/v1/nodes/10/subjects": [
+    {
+      "id": 2,
+      "title": "الإيمان ‹ الشعب"
+    }
+  ],
+  "/v1/nodes/cards?ids=11,99,10": [
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "id": 10,
+      "number": "1",
+      "page": 5,
+      "part": 1,
+      "tarf": "باب \"الإيمان\" & <غيره>"
+    },
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "id": 11,
+      "number": null,
+      "page": 6,
+      "part": 1,
+      "tarf": "باب"
+    }
+  ],
+  "/v1/nodes/chapters?ids=11,99,10": [
+    {
+      "chapter": null,
+      "id": 11,
+      "section": null
+    },
+    {
+      "chapter": null,
+      "id": 10,
+      "section": null
+    }
+  ],
+  "/v1/nodes/texts?ids=11,99,10": [
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "content": "حدثنا",
+      "id": 10,
+      "number": "1",
+      "page": 5,
+      "part": 1,
+      "tarf": "باب \"الإيمان\" & <غيره>"
+    },
+    {
+      "book_id": 1,
+      "book_title": "كتاب",
+      "content": null,
+      "id": 11,
+      "number": null,
+      "page": 6,
+      "part": 1,
+      "tarf": "باب"
+    }
+  ],
+  "/v1/proverbs": [
+    {
+      "id": 1,
+      "node_id": null,
+      "text": "مثل"
+    }
+  ],
+  "/v1/relation-types/5/narrators": [
+    {
+      "narrator_id": 1,
+      "relations": 1
+    }
+  ],
+  "/v1/sayings?ids=1,2": [
+    {
+      "critic_id": 1,
+      "critic_name": "ابن معين",
+      "narrator_id": 1,
+      "refs": [
+        {
+          "book_id": 1,
+          "book_title": "كتاب",
+          "hadith_number": "1",
+          "link_ids": [
+            7
+          ],
+          "node_id": 10,
+          "page": 5,
+          "part": 1
+        }
+      ],
+      "say_id": 1,
+      "scholar_id": 1,
+      "sort": 1,
+      "text": "ثقة"
+    }
+  ],
+  "/v1/status": {
+    "build": null,
+    "content": true,
+    "integrity": null,
+    "search": false,
+    "search_error": null,
+    "search_pending": false,
+    "setup": {
+      "done": 0,
+      "error": null,
+      "needed": false,
+      "room": null,
+      "state": "idle",
+      "step": null,
+      "total": 0
+    },
+    "user": true,
+    "user_error": null,
+    "user_newer": false,
+    "version": "1.0.0"
+  },
+  "/v1/subjects": [
+    {
+      "id": 1,
+      "parent_id": 0,
+      "title": "الإيمان"
+    },
+    {
+      "id": 2,
+      "parent_id": 1,
+      "title": "الشعب"
+    }
+  ],
+  "/v1/subjects/1/count": {
+    "texts": 1
+  },
+  "/v1/subjects/1/hits": [
+    10
+  ],
+  "/v1/takhreej-groups/3/hadith": [
+    10,
+    13
+  ],
+  "/v1/topics/5/controversy-services": [
+    11
+  ],
+  "/v1/topics/5/hits": [
+    10
+  ],
+  "/v1/topics/5/sayings?scholar=7": [
+    {
+      "link_id": 1,
+      "refs": [
+        {
+          "book_id": 1,
+          "book_title": "كتاب",
+          "hadith_number": "1",
+          "link_ids": [
+            1
+          ],
+          "node_id": 10,
+          "page": 5,
+          "part": 1
+        }
+      ],
+      "scholar_id": 7,
+      "service_node_id": 10,
+      "text": null,
+      "topic_node_id": 5
+    }
+  ],
+  "/v1/topics/scholars": [
+    {
+      "sayings": 1,
+      "scholar_id": 7
+    }
+  ],
+  "/v1/topics/scholars/7": [
+    {
+      "text": "النية",
+      "topic_node_id": 5
+    }
+  ],
+  "/v1/trail": {
+    "build": null,
+    "calls": [
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/nodes/10"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/nodes/0/children"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/nodes/0/headings"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/services"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/service-texts?types=1,6"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/lexicons/1/items/71/texts"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/nodes/10/subjects"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/ayahs/1192/tafsir"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/ayahs/1192/readings"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/nodes/10/ancestors"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/nodes/texts?ids=11,99,10"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/nodes/cards?ids=11,99,10"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/nodes/chapters?ids=11,99,10"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/summary"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/editions"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/book-categories?parent=0"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/book-categories/1/books"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/narrator-counts"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/teachers"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/students"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/biography"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/biography/entries"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/name-forms"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/name-forms/summed"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/4/name-forms/2/hadiths"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/totals"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/in-books?books=1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/books"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/4/mentions"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/teachers/2/hadiths"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/teachers/2/hadiths/forms"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/books/1/hadiths"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/jarh-terms/1/narrators"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/critics"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/sayings"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/sayings/by-critic"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/sayings?ids=1,2"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/isnads/1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/isnads"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/chain-tree?scope=takhreej"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/judgments/1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/judgments?ids=2,1,2"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/judgments/scholars"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/pages/5/nodes?part=0"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/compare?with=2,3&show=additions"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/compare?with=2,3&show=agreed"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/books/1/compare?with=2&show=additions&texts_only=true"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/counterparts?ids=30,10,99&books=3,2"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/by-chain?narrators=2,1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/names?ids=1,99"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/grades?ids=1,99"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/critics/scholars"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/critics/scholars/1/sayings"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/judgments/scholars/1/verdicts"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/judgments"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/judgments/by-scholar"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/soundness?ids=10,1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/takhreej"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/takhreej-groups"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/takhreej-groups/3/hadith"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/takhreej-sharing"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/takhreej-books"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/additions"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/12/witnesses"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/commentaries"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/compound-matns/1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/compound"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/10/compound-matns"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/matn-comparisons/1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/relations"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/relations/by-type"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/relations/pairs"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/narrators/1/relations/with/4"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/relation-types/5/narrators"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/topics/scholars"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/topics/scholars/7"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/topics/5/sayings?scholar=7"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/topics/5/hits"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/topics/5/controversy-services"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/trees/relation-types/children?parent=0"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/trees/subject/search?q=%D8%A7%D9%84%D8%B4%D8%B9%D8%A8"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/indexes/1/items"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/index-kinds"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/subjects/1/hits"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/subjects"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/subjects/1/count"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/proverbs"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/jarh-terms"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/hadith/numbered?kind=1&token=1&book=1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/attribute-nodes?source=hadith&tag=%D8%B1%D8%A7%D9%88%D9%8A&value=1"
+      },
+      {
+        "body": null,
+        "method": "GET",
+        "path": "/v1/views/AmthalList?limit=5"
+      }
+    ],
+    "integrity": null,
+    "version": "1.0.0"
+  },
+  "/v1/trees/relation-types/children?parent=0": [
+    {
+      "flags": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "id": 5,
+      "is_colored": null,
+      "is_leaf": true,
+      "label": "أخ",
+      "link_id": null,
+      "node_id": null,
+      "parent_id": 0,
+      "rawy_id": null,
+      "results_count": null
+    }
+  ],
+  "/v1/trees/subject/search?q=%D8%A7%D9%84%D8%B4%D8%B9%D8%A8": {
+    "found_as": null,
+    "hits": [
+      {
+        "above": [
+          {
+            "id": 1,
+            "label": "الإيمان",
+            "rawy_id": null
+          }
+        ],
+        "item": {
+          "flags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "id": 2,
+          "is_colored": null,
+          "is_leaf": true,
+          "label": "الشعب",
+          "link_id": null,
+          "node_id": null,
+          "parent_id": 1,
+          "rawy_id": null,
+          "results_count": null
+        }
+      }
+    ],
+    "total": 1
+  },
+  "/v1/user/categories": [],
+  "/v1/user/comments?node=10": [],
+  "/v1/user/export": {
+    "categories": [],
+    "comments": [],
+    "import_log": [],
+    "saved_at": null,
+    "scopes": [],
+    "settings": {},
+    "window": null
+  },
+  "/v1/user/scopes": [],
+  "/v1/views/AmthalList?limit=5": {
+    "rows": [
+      [
+        1,
+        "مثل"
+      ]
+    ],
+    "total": 1
+  }
+}

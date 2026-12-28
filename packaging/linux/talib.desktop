@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Talib al-Hadith
+Name[ar]=موسوعة طالب الحديث
+GenericName=Hadith encyclopedia
+GenericName[ar]=موسوعة الحديث
+Comment=The books of hadith, their chains, narrators and services, offline
+Comment[ar]=كتب الحديث وأسانيدها ورواتها وخدماتها، بلا اتصال بالشبكة
+Exec={{exec}}
+Icon={{icon}}
+Terminal=false
+StartupWMClass={{exec}}
+Categories=Education;Literature;
+Keywords=hadith;isnad;narrators;حديث;إسناد;رواة;

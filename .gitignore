@@ -1,0 +1,19 @@
+target/
+node_modules/
+dist/
+e2e/results/
+*.db
+# a user.db as an earlier version wrote it, for the tests
+!crates/talib-api/tests/data/user-*.db
+.venv/
+__pycache__/
+# the data (data/SOURCE.md): not in git, except its description
+data/*
+!data/SOURCE.md
+# makepkg run in packaging/aur/ itself (the scripts run it elsewhere)
+packaging/aur/*
+!packaging/aur/PKGBUILD
+.robocop_cache/
+.ruff_cache/
+.claude/
+.cache/

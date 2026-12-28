@@ -1,0 +1,32 @@
+{
+ "total": 1,
+ "found_as": null,
+ "hits": [
+  {
+   "item": {
+    "id": 12965,
+    "label": "تبوك",
+    "parent_id": 12963,
+    "is_leaf": true,
+    "node_id": null,
+    "is_colored": null,
+    "rawy_id": null,
+    "flags": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "link_id": 80025641,
+    "results_count": 0
+   },
+   "above": [
+    {
+     "id": 12963,
+     "label": "ت",
+     "rawy_id": null
+    }
+   ]
+  }
+ ]
+}

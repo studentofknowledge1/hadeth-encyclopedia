@@ -1,0 +1,179 @@
+# Builds the packages of every system and puts them, with their sums, on a DRAFT release: it is seen by nobody until it is
+# published by hand on its page. Started by hand (Actions, release, Run workflow) or by a tag v<version>.
+# The data comes from the release `data-1` (data/SOURCE.md), which has to be there first.
+#
+# `shared` makes once what every package has in it; linux and windows make their packages side by side, each in the container of
+# packaging/<system>; arch repacks the .deb (packaging/aur/PKGBUILD), in Arch's container and not as root. All by the same
+# scripts as scripts/build.sh on one's own machine.
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      build: ${{ steps.read.outputs.build }}
+    steps:
+      - uses: actions/checkout@v5
+      # publishing a draft makes its tag, which starts this workflow again: nothing is built for a version already out
+      - id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME, the version in Cargo.toml $version"
+            exit 1
+          fi
+          if [ "$(gh release view "v$version" --json isDraft --jq .isDraft 2> /dev/null)" = false ]; then
+            echo "::notice::v$version is published already: nothing to build"
+            echo "build=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+  shared:
+    needs: version
+    if: needs.version.outputs.build == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch the data and check it
+        run: scripts/get-data.sh
+      - name: The npm packages, the window and the packed data
+        run: scripts/build.sh --only shared "$RUNNER_TEMP/packages"
+      # one archive: an artifact keeps neither links nor modes
+      - run: tar -cf "$RUNNER_TEMP/shared.tar" app/ui/node_modules app/ui/dist target/packed
+      - uses: actions/upload-artifact@v6
+        with:
+          name: shared
+          path: ${{ runner.temp }}/shared.tar
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  packages:
+    needs: shared
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      # one that fails leaves the others to end: its job alone can be run again
+      fail-fast: false
+      matrix:
+        system: [linux, windows]
+    steps:
+      # the whole history: the version of a build counts the commits
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
+        with:
+          name: shared
+          path: ${{ runner.temp }}
+      # --touch: newer than the files of the checkout, or npm would install again
+      - run: |
+          tar --touch -xf "$RUNNER_TEMP/shared.tar"
+          rm "$RUNNER_TEMP/shared.tar"
+      - name: bsdtar, which reads the finished packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libarchive-tools
+      - name: Build the packages of ${{ matrix.system }}
+        env:
+          TALIB_STEP_LIMIT: 120m
+        run: scripts/build.sh --only ${{ matrix.system }} "$RUNNER_TEMP/packages"
+      - name: Logs, and the room left on the disk
+        if: always()
+        run: |
+          tail -n 60 target/docker/logs/*.log || true
+          df -h /
+      - uses: actions/upload-artifact@v6
+        with:
+          name: packages-${{ matrix.system }}
+          path: ${{ runner.temp }}/packages/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+  arch:
+    needs: packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: packages-linux
+          path: ${{ runner.temp }}/packages
+      - name: bsdtar, which reads the finished package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libarchive-tools
+      - name: Repack the .deb
+        run: |
+          scripts/build.sh --only arch "$RUNNER_TEMP/packages"
+          mkdir "$RUNNER_TEMP/arch"
+          mv "$RUNNER_TEMP"/packages/*.pkg.tar.zst "$RUNNER_TEMP/arch/"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: packages-arch
+          path: ${{ runner.temp }}/arch/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+  draft:
+    needs: [version, packages, arch]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: packages-*
+          path: ${{ runner.temp }}/packages
+          merge-multiple: true
+      - name: The sums
+        run: |
+          cd "$RUNNER_TEMP/packages"
+          ls -l
+          [ "$(ls | wc -l)" = 5 ]
+          sha256sum -- * > "$RUNNER_TEMP/sums"
+          mv "$RUNNER_TEMP/sums" "talib_${VERSION}_SHA256SUMS"
+          cat "talib_${VERSION}_SHA256SUMS"
+      - name: The draft release
+        run: |
+          tag="v$VERSION"
+          draft="$(gh release view "$tag" --json isDraft --jq .isDraft 2> /dev/null || true)"
+          case "$draft" in
+            false) echo "::error::$tag is published already: raise the version"; exit 1 ;;
+            # an earlier run's draft
+            true) gh release delete "$tag" --yes ;;
+          esac
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "موسوعة طالب الحديث $VERSION" \
+            --notes-file .github/release-notes.md "$RUNNER_TEMP"/packages/*

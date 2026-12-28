@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "موسوعة طالب الحديث",
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "languages": ["Arabic"],
+        "customLanguageFiles": { "Arabic": "windows/Arabic.nsh" },
+        "installerHooks": "windows/hooks.nsh",
+        "compression": "zlib",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "windows/sidebar.bmp"
+      }
+    }
+  }
+}

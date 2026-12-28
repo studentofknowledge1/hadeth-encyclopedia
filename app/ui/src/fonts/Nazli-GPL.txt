@@ -1,0 +1,18 @@
+Nazli-Regular.ttf and Nazli-Bold.ttf are the files nazli.ttf and nazlib.ttf of FarsiWeb, version 2.900 (2004), CHANGED for
+Talib al-Hadith on 2026-12-26 by scripts/fonts/nazli.py, which tells what was changed and why (the places of the marks; no
+letter). What the published files say of themselves:
+
+  Copyright (c) 2003 by Sharif FarsiWeb Inc. All Rights Reserved.
+  Copyright (c) 1999 by (URW)++ Design & Development
+
+  This font is based on the Nazanin [Bold: Nazanin Bold] and URW Nimbus Roman No9 L Regular [Bold: Medium] fonts.
+
+  The original source of the Nazanin font is unknown, and the version this font is based on, had a copyright phrase of
+  "(c) 1999 Everybody!". You may freely change and/or redistribute this font under the GNU General Public License.
+  Versions with other licensing may be available from Sharif FarsiWeb Inc, which you may contact at
+  http://www.farsiweb.info/ or mailto:fwpg@sharif.edu.
+
+  The GNU General Public License can be found at <http://www.gnu.org/copyleft/gpl.html>.
+
+They name no version of the licence, so any may be chosen; here it is the version 3 of the app itself (LICENSE at the root
+of its source). Debian distributes the published files, in fonts-farsiweb, as GPL 2 or later.

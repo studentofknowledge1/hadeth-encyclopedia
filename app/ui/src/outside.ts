@@ -1,0 +1,12 @@
+// The addresses outside the program that it names. A click on one opens it in the system's browser or mail program, never in
+// the program's own window, which goes to these and to no other address: OUTSIDE in app/src-tauri/src/main.rs has the same.
+
+/** Where a report of a problem is sent. */
+export const ISSUES = "https://github.com/studentofknowledge1/hadeth-encyclopedia/issues";
+/** The developer's mail. */
+export const DEVELOPER = "iresearch@tutanota.com";
+
+/** Sends the window to one of them: the program opens it outside, and the window stays. */
+export function openOutside(address: string): void {
+  window.location.href = address;
+}

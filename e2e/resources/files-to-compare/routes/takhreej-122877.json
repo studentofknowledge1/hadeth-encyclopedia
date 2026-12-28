@@ -1,0 +1,407 @@
+[
+ {
+  "id": 1965,
+  "book_id": 1,
+  "title": "صحيح البخاري",
+  "author": "البخاري",
+  "author_death_year": 256,
+  "cited_as": "صحيحه",
+  "number": "1200",
+  "part": 2,
+  "page": 62,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 6767,
+  "book_id": 1,
+  "title": "صحيح البخاري",
+  "author": "البخاري",
+  "author_death_year": 256,
+  "cited_as": "صحيحه",
+  "number": "4534",
+  "part": 6,
+  "page": 30,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 12980,
+  "book_id": 2,
+  "title": "صحيح مسلم",
+  "author": "مسلم",
+  "author_death_year": 261,
+  "cited_as": "صحيحه",
+  "number": "539",
+  "part": 2,
+  "page": 71,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 12981,
+  "book_id": 2,
+  "title": "صحيح مسلم",
+  "author": "مسلم",
+  "author_death_year": 261,
+  "cited_as": "صحيحه",
+  "number": "539",
+  "part": 2,
+  "page": 71,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 90316,
+  "book_id": 3,
+  "title": "سنن أبي داود",
+  "author": "أبو داود",
+  "author_death_year": 275,
+  "cited_as": "سننه",
+  "number": "949",
+  "part": 1,
+  "page": 358,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 96927,
+  "book_id": 4,
+  "title": "جامع الترمذي",
+  "author": "الترمذي",
+  "author_death_year": 279,
+  "cited_as": "جامعه",
+  "number": "405",
+  "part": 1,
+  "page": 430,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 101448,
+  "book_id": 4,
+  "title": "جامع الترمذي",
+  "author": "الترمذي",
+  "author_death_year": 279,
+  "cited_as": "جامعه",
+  "number": "2986",
+  "part": 5,
+  "page": 92,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 101449,
+  "book_id": 4,
+  "title": "جامع الترمذي",
+  "author": "الترمذي",
+  "author_death_year": 279,
+  "cited_as": "جامعه",
+  "number": "2986 (م)",
+  "part": 5,
+  "page": 92,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 65712,
+  "book_id": 5,
+  "title": "سنن النسائي",
+  "author": "النسائي",
+  "author_death_year": 303,
+  "cited_as": "المجتبى",
+  "number": "1218 / 4",
+  "part": 1,
+  "page": 261,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 72963,
+  "book_id": 22,
+  "title": "السنن الكبرى",
+  "author": "النسائي",
+  "author_death_year": 303,
+  "cited_as": "الكبرى",
+  "number": "562",
+  "part": 1,
+  "page": 298,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 73916,
+  "book_id": 22,
+  "title": "السنن الكبرى",
+  "author": "النسائي",
+  "author_death_year": 303,
+  "cited_as": "الكبرى",
+  "number": "1143",
+  "part": 2,
+  "page": 44,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 87593,
+  "book_id": 22,
+  "title": "السنن الكبرى",
+  "author": "النسائي",
+  "author_death_year": 303,
+  "cited_as": "الكبرى",
+  "number": "10981",
+  "part": 10,
+  "page": 35,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 114469,
+  "book_id": 30,
+  "title": "سنن سعيد بن منصور",
+  "author": "سعيد بن منصور",
+  "author_death_year": 227,
+  "cited_as": "سننه",
+  "number": "408",
+  "part": 3,
+  "page": 923,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 170624,
+  "book_id": 8,
+  "title": "مسند أحمد",
+  "author": "أحمد",
+  "author_death_year": 241,
+  "cited_as": "مسنده",
+  "number": "19586",
+  "part": 8,
+  "page": 4430,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 193029,
+  "book_id": 29,
+  "title": "مسند عبد بن حميد",
+  "author": "عبد بن حميد",
+  "author_death_year": 249,
+  "cited_as": "المنتخب من مسنده",
+  "number": "260",
+  "part": 1,
+  "page": 113,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 26012,
+  "book_id": 11,
+  "title": "صحيح ابن خزيمة",
+  "author": "ابن خزيمة",
+  "author_death_year": 311,
+  "cited_as": "صحيحه",
+  "number": "856",
+  "part": 2,
+  "page": 79,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 26013,
+  "book_id": 11,
+  "title": "صحيح ابن خزيمة",
+  "author": "ابن خزيمة",
+  "author_death_year": 311,
+  "cited_as": "صحيحه",
+  "number": "857",
+  "part": 2,
+  "page": 80,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 282699,
+  "book_id": 28,
+  "title": "شرح معاني الآثار",
+  "author": "الطحاوي",
+  "author_death_year": 321,
+  "cited_as": "شرح معاني الآثار",
+  "number": "1016",
+  "part": 1,
+  "page": 170,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 282700,
+  "book_id": 28,
+  "title": "شرح معاني الآثار",
+  "author": "الطحاوي",
+  "author_death_year": 321,
+  "cited_as": "شرح معاني الآثار",
+  "number": "1017",
+  "part": 1,
+  "page": 170,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 297081,
+  "book_id": 31,
+  "title": "شرح مشكل الآثار",
+  "author": "الطحاوي",
+  "author_death_year": 321,
+  "cited_as": "شرح مشكل الآثار",
+  "number": "5927",
+  "part": 15,
+  "page": 169,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 34568,
+  "book_id": 10,
+  "title": "صحيح ابن حبان",
+  "author": "ابن حبان",
+  "author_death_year": 354,
+  "cited_as": "صحيحه",
+  "number": "2245",
+  "part": 6,
+  "page": 17,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 34570,
+  "book_id": 10,
+  "title": "صحيح ابن حبان",
+  "author": "ابن حبان",
+  "author_death_year": 354,
+  "cited_as": "صحيحه",
+  "number": "2246",
+  "part": 6,
+  "page": 21,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 34578,
+  "book_id": 10,
+  "title": "صحيح ابن حبان",
+  "author": "ابن حبان",
+  "author_death_year": 354,
+  "cited_as": "صحيحه",
+  "number": "2250",
+  "part": 6,
+  "page": 27,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 306373,
+  "book_id": 12,
+  "title": "المعجم الكبير",
+  "author": "الطبراني",
+  "author_death_year": 360,
+  "cited_as": "الكبير",
+  "number": "5062",
+  "part": 5,
+  "page": 193,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 306374,
+  "book_id": 12,
+  "title": "المعجم الكبير",
+  "author": "الطبراني",
+  "author_death_year": 360,
+  "cited_as": "الكبير",
+  "number": "5063",
+  "part": 5,
+  "page": 193,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 306375,
+  "book_id": 12,
+  "title": "المعجم الكبير",
+  "author": "الطبراني",
+  "author_death_year": 360,
+  "cited_as": "الكبير",
+  "number": "5064",
+  "part": 5,
+  "page": 193,
+  "groups": [
+   82157
+  ],
+  "same_words": false
+ },
+ {
+  "id": 122877,
+  "book_id": 17,
+  "title": "سنن البيهقي الكبرى",
+  "author": "البيهقي",
+  "author_death_year": 458,
+  "cited_as": "سننه الكبير",
+  "number": "3394",
+  "part": 2,
+  "page": 248,
+  "groups": [
+   82157
+  ],
+  "same_words": true
+ }
+]

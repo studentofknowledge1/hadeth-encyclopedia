@@ -1,0 +1,22 @@
+[package]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+name = "talib-cli"
+
+[dependencies]
+talib-api.workspace = true
+talib-core.workspace = true
+http.workspace = true
+tokio.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
