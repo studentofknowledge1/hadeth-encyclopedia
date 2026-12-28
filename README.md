@@ -1,3 +1,5 @@
+[English](#talib-al-hadith)
+
 <div dir="rtl">
 
 # موسوعة طالب الحديث
@@ -6,21 +8,37 @@
 
 يعمل على جهازك بلا اتصال بالشبكة، ولا يحتاج إلى حساب، ولا يرسل شيئًا.
 
+## تنزيل البرنامج | Download
+
+<a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/latest"><img src="pictures/download-ar.png" alt="تنزيل البرنامج" width="435"></a>
+
+| النظام | الملف | التثبيت |
+|---|---|---|
+| **Windows** | <a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib_1.0.0_x64-setup.exe"><code dir="ltr">talib_1.0.0_x64-setup.exe</code></a> | افتح الملف واتبع الصفحات. إن حذّرك Windows من برنامج غير معروف، لأن المثبّت غير موقّع، فاضغط <code dir="ltr">More info</code> ثم <code dir="ltr">Run anyway</code>. ولا يحتاج التثبيت إلى الشبكة إلا إن لم يكن <code dir="ltr">WebView2</code> في الجهاز. |
+| **Debian 12 وUbuntu 22.04**<br>وما بعدهما | <a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib_1.0.0_amd64.deb"><code dir="ltr">talib_1.0.0_amd64.deb</code></a> | <code dir="ltr">sudo apt install ./talib_1.0.0_amd64.deb</code> |
+| **Fedora** | <a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib-1.0.0-1.x86_64.rpm"><code dir="ltr">talib-1.0.0-1.x86_64.rpm</code></a> | <code dir="ltr">sudo dnf install ./talib-1.0.0-1.x86_64.rpm</code> |
+| **Arch** | من <code dir="ltr">AUR</code>، أو <a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib-hadith-bin-1.0.0-1-x86_64.pkg.tar.zst"><code dir="ltr">talib-hadith-bin-1.0.0-1-x86_64.pkg.tar.zst</code></a> | <code dir="ltr">yay -S talib-hadith-bin</code><br>أو للملف: <code dir="ltr">sudo pacman -U talib-hadith-bin-1.0.0-1-x86_64.pkg.tar.zst</code> |
+| **غيرها من Linux** | <a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib_1.0.0_amd64.AppImage"><code dir="ltr">talib_1.0.0_amd64.AppImage</code></a> | <code dir="ltr">chmod +x talib_1.0.0_amd64.AppImage</code> ثم <code dir="ltr">./talib_1.0.0_amd64.AppImage</code> |
+
+الزر الأخضر <code dir="ltr">Code</code> وملف <code dir="ltr">Source code (zip)</code> فيهما الشيفرة المصدرية للمبرمجين، لا البرنامج نفسه.
+
+الحجم نحو ٦٠٠ ميغابايت، ويحتاج بعد التجهيز إلى نحو ٢ غيغابايت، على الأجهزة ذات المعالج <code dir="ltr">x86_64</code>. تُكتب الأوامر في المجلد الذي نزّلت فيه الملف. والتشغيل الأول يجهّز المحتوى في دقيقة أو دقيقتين، وبعده يفتح البرنامج فورًا. وتجده في قائمة البرامج باسم «موسوعة طالب الحديث»، إلا ملف <code dir="ltr">AppImage</code> فيُفتح من مكانه.
+
 <table>
 <tr>
-<td width="50%"><img src="pictures/hadith.png" alt="حديث في القارئ وتحته خدماته"><br>الحديث وخدماته</td>
-<td width="50%"><img src="pictures/search.png" alt="نتائج البحث عن كلمة النية"><br>البحث</td>
+<td colspan="3" width="50%"><img src="pictures/hadith.png" alt="حديث في القارئ وتحته خدماته"><br>الحديث وخدماته</td>
+<td colspan="3" width="50%"><img src="pictures/search.png" alt="نتائج البحث عن كلمة النية"><br>البحث</td>
 </tr>
 <tr>
-<td colspan="2"><img src="pictures/texts.png" alt="شجرة المتون: روايات الحديث بأسانيدها، وتحت ما اختلف من ألفاظها خط"><br>التخريج: شجرة المتون، وتحت ما اختلف من الألفاظ خط</td>
+<td colspan="6"><img src="pictures/texts.png" alt="شجرة المتون: روايات الحديث بأسانيدها، وتحت ما اختلف من ألفاظها خط"><br>التخريج: شجرة المتون، وتحت ما اختلف من الألفاظ خط</td>
 </tr>
 <tr>
-<td><img src="pictures/chains.png" alt="شجرة أسانيد حديث إنما الأعمال بالنيات"><br>شجرة الأسانيد</td>
-<td><img src="pictures/topics.png" alt="المواضيع الرئيسة وما تحتها"><br>المواضيع</td>
+<td colspan="6"><img src="pictures/chains.png" alt="شجرة أسانيد حديث إنما الأعمال بالنيات"><br>شجرة الأسانيد</td>
 </tr>
 <tr>
-<td><img src="pictures/narrator.png" alt="صفحة الإمام مالك في قائمة الرواة، بالسمة الداكنة"><br>الرواة (السمة الداكنة)</td>
-<td><img src="pictures/books.png" alt="قائمة كتب الحديث"><br>الكتب</td>
+<td colspan="2" width="33%"><img src="pictures/topics.png" alt="المواضيع الرئيسة وما تحتها"><br>المواضيع</td>
+<td colspan="2" width="33%"><img src="pictures/narrator.png" alt="صفحة الإمام مالك في قائمة الرواة، بالسمة الداكنة"><br>الرواة (السمة الداكنة)</td>
+<td colspan="2" width="33%"><img src="pictures/books.png" alt="قائمة كتب الحديث"><br>الكتب</td>
 </tr>
 </table>
 
@@ -35,26 +53,6 @@
 - **الرواة:** تراجمهم وشيوخهم وتلاميذهم ورواياتهم وأقوال العلماء فيهم.
 - **ولعملك أنت:** تعليقات على الأحاديث في تصنيفات، ونسخ الحديث بمرجعه، وطباعته.
 
-## التثبيت
-
-الملفات في صفحة التنزيل:
-
-<code dir="ltr">https://github.com/studentofknowledge1/hadeth-encyclopedia/releases</code>
-
-حجم الملف نحو ٦٠٠ ميغابايت، ويحتاج البرنامج بعد تثبيته وتجهيزه إلى نحو ٢ غيغابايت. وهو للأجهزة ذات المعالج <code dir="ltr">x86_64</code>.
-
-| النظام | الملف | الأمر أو الخطوات |
-|---|---|---|
-| Windows | <code dir="ltr">talib_&lt;version&gt;_x64-setup.exe</code> | افتح الملف. إن حذّرك Windows من برنامج غير معروف، لأن المثبّت غير موقّع، فاضغط <code dir="ltr">More info</code> ثم <code dir="ltr">Run anyway</code>. ثم اتبع الصفحات. لا يحتاج إلى كلمة مرور، ولا إلى الشبكة إلا إن لم يكن <code dir="ltr">WebView2</code> في الجهاز. |
-| Debian 12<br>Ubuntu 22.04<br>وما بعدهما | <code dir="ltr">talib_&lt;version&gt;_amd64.deb</code> | <code dir="ltr">sudo apt install ./talib_&#42;_amd64.deb</code> |
-| Fedora | <code dir="ltr">talib-&lt;version&gt;-1.x86_64.rpm</code> | <code dir="ltr">sudo dnf install ./talib-&#42;.x86_64.rpm</code> |
-| Arch | <code dir="ltr">talib-hadith-bin-&lt;version&gt;-1-x86_64.pkg.tar.zst</code> | <code dir="ltr">sudo pacman -U talib-hadith-bin-&#42;-x86_64.pkg.tar.zst</code> |
-| غيرها من Linux | <code dir="ltr">talib_&lt;version&gt;_amd64.AppImage</code> | <code dir="ltr">chmod +x talib_&#42;.AppImage</code> ثم <code dir="ltr">./talib_&#42;.AppImage</code> |
-
-تُكتب الأوامر في المجلد الذي نزّلت فيه الملف. ثم تجد البرنامج في قائمة البرامج باسم «موسوعة طالب الحديث»، إلا ملف <code dir="ltr">AppImage</code> فيُفتح من مكانه.
-
-**التشغيل الأول** يجهّز المحتوى في دقيقة أو دقيقتين، ويُظهر تقدّمه. وبعد ذلك يفتح البرنامج فورًا.
-
 ## بياناتك
 
 تعليقاتك وتصنيفاتها ومجالات بحثك في ملف واحد، هو <code dir="ltr">user.db</code>:
@@ -63,7 +61,6 @@
 |---|---|
 | Linux | <code dir="ltr">~/.local/share/org.talib.hadith</code> |
 | Windows | <code dir="ltr">%APPDATA%\org.talib.hadith</code> |
-| macOS | <code dir="ltr">~/Library/Application Support/org.talib.hadith</code> |
 
 **النسخة الاحتياطية:** افتح «التعليقات والمجالات»، واضغط «حفظ نسخة احتياطية». تُحفظ في ملف واحد، ومعها إعداداتك ومواضع قراءتك وعمليات بحثك السابقة. وزر «استعادة نسخة» في المكان نفسه يعيدها، على هذا الجهاز أو غيره.
 
@@ -75,7 +72,7 @@
 
 إن رأيت خطأ فاضغط «بلّغ عن مشكلة» في أعلى النافذة، وانسخ البلاغ وأرسله مع وصف ما رأيت إلى:
 
-<code dir="ltr">https://github.com/studentofknowledge1/hadeth-encyclopedia/issues</code>
+<a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/issues"><code dir="ltr">https://github.com/studentofknowledge1/hadeth-encyclopedia/issues</code></a>
 
 في البلاغ آخر ما فتحته من النصوص وما بحثت عنه منذ بدأ البرنامج، وليس فيه شيء من بياناتك الخاصة. ولا يرسله البرنامج بنفسه.
 
@@ -104,21 +101,37 @@
 A desktop program for studying hadith and its sciences. Its interface and its texts are in Arabic. It works offline, needs
 no account and sends nothing.
 
+## Download
+
+<a href="https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/latest"><img src="pictures/download-en.png" alt="Download the program" width="435"></a>
+
+| System | File | To install |
+|---|---|---|
+| **Windows** | [`talib_1.0.0_x64-setup.exe`](https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib_1.0.0_x64-setup.exe) | Open the file and follow the pages. If Windows warns about an unknown program (the installer is not signed), choose `More info`, then `Run anyway`. It needs the network only if `WebView2` is not on the computer. |
+| **Debian 12, Ubuntu 22.04** or later | [`talib_1.0.0_amd64.deb`](https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib_1.0.0_amd64.deb) | `sudo apt install ./talib_1.0.0_amd64.deb` |
+| **Fedora** | [`talib-1.0.0-1.x86_64.rpm`](https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib-1.0.0-1.x86_64.rpm) | `sudo dnf install ./talib-1.0.0-1.x86_64.rpm` |
+| **Arch** | from the AUR, or [`talib-hadith-bin-1.0.0-1-x86_64.pkg.tar.zst`](https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib-hadith-bin-1.0.0-1-x86_64.pkg.tar.zst) | `yay -S talib-hadith-bin`<br>or, for the file: `sudo pacman -U talib-hadith-bin-1.0.0-1-x86_64.pkg.tar.zst` |
+| **Other Linux** | [`talib_1.0.0_amd64.AppImage`](https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/v1.0.0/talib_1.0.0_amd64.AppImage) | `chmod +x talib_1.0.0_amd64.AppImage`, then `./talib_1.0.0_amd64.AppImage` |
+
+The green `Code` button and `Source code (zip)` give the source code, for programmers, not the program itself.
+
+About 600 MB to download and about 2 GB of disk once prepared; `x86_64` only. Type the commands in the folder of the
+downloaded file. The first start prepares the content in a minute or two; after that the program opens at once.
+It is in the menu of programs as «موسوعة طالب الحديث»; the AppImage is opened from where it is.
+
+## What is in it
+
 It has 33 books of hadith and 57 books of commentary, takhreej, narrator criticism and the like; under each hadith its
 chain, commentary, takhreej, supporting texts, judgments and topics, where there are any; search by word, stem or root; the
 tree of a hadith's chains; the tree of its texts, with the words that differ underlined; 21,994 topics; the narrators, with their biographies, teachers and students; and your own comments.
 
-**Install.** Download the file for your system from `https://github.com/studentofknowledge1/hadeth-encyclopedia/releases` (about 600 MB; about 2 GB of disk once
-prepared; `x86_64` only). The table above has the commands. On Windows, if a warning about an unknown program appears (the
-installer is not signed), choose `More info`, then `Run anyway`. The first start prepares the content in a minute or two.
-
-**Your data** is `user.db`, in `~/.local/share/org.talib.hadith` on Linux, `%APPDATA%\org.talib.hadith` on Windows and
-`~/Library/Application Support/org.talib.hadith` on macOS. To back it up or restore it, use the two buttons below. Removing
-the program leaves it, unless on Windows you tick the uninstaller's box.
+**Your data** is `user.db`, in `~/.local/share/org.talib.hadith` on Linux and `%APPDATA%\org.talib.hadith` on Windows. To
+back it up or restore it, use the two buttons below. Removing the program leaves it, unless on Windows you tick the
+uninstaller's box.
 
 **Known faults of the data.** Some narrators are there twice, and some texts are linked to the wrong narrator or topic;
 these are under review. To report a fault, press the report button at the top of the window, copy the report and send it
-with a description to `https://github.com/studentofknowledge1/hadeth-encyclopedia/issues`.
+with a description to <https://github.com/studentofknowledge1/hadeth-encyclopedia/issues>.
 
 | To | Press | Where |
 |---|---|---|
