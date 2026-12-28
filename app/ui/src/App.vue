@@ -3,7 +3,7 @@ import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, r
 import { back, forward, holdAddress, moveTabs, open, route, scroller, section as toSection, show } from "./router";
 import { SCREENS, sectionOf } from "./sections";
 import { activeTab, canBack, canForward, closeTab, scrollOf, tabs } from "./tabs";
-import { isWebviewKey, KEYS, MAC, mouseStepOf, shortcutOf } from "./keys";
+import { isWebviewKey, KEYS, mouseStepOf, shortcutOf } from "./keys";
 import TabBar from "./screens/TabBar.vue";
 import RenderCheck from "./RenderCheck.vue";
 import BooksScreen from "./screens/BooksScreen.vue";
@@ -158,8 +158,6 @@ function shortcut(e: KeyboardEvent): void {
     if (isWebviewKey(e)) e.preventDefault();
     return;
   }
-  // with no tab to close, a Mac's Cmd+W is its menu's: it closes the window
-  if (MAC && action === "close-tab" && tabs.list.length === 1) return;
   e.preventDefault();
   switch (action) {
     case "search":

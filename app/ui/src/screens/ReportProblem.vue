@@ -5,7 +5,7 @@
 // `mail` adds the developer's address, which the settings have below. `ids` makes the robot ids: <ids>-note, <ids>-page, <ids>-address, <ids>-copy, <ids>-open, <ids>-developer, <ids>-text.
 import { computed, ref } from "vue";
 import { get } from "../api";
-import { toClipboardWhenRead } from "../copy";
+import { toClipboard } from "../copy";
 import { ISSUES } from "../outside";
 import { ar } from "../prefs";
 import { parseHash } from "../router";
@@ -29,8 +29,10 @@ const copied = ref(false);
 let copiedFor: ReturnType<typeof setTimeout> | undefined;
 async function copyTrail(): Promise<void> {
   const seen = { path: activePath(), title: page.value, section: section() };
-  const text = guarded(() => get("/v1/trail")).then((t) => (t === undefined ? null : (trail.value = trailText(t, seen))));
-  if (!(await toClipboardWhenRead(text))) return;
+  const t = await guarded(() => get("/v1/trail"));
+  if (t === undefined) return;
+  trail.value = trailText(t, seen);
+  if (!(await toClipboard(trail.value))) return;
   copied.value = true;
   clearTimeout(copiedFor);
   copiedFor = setTimeout(() => (copied.value = false), 1800);

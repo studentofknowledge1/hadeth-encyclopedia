@@ -6,7 +6,6 @@
 // narrator's card opened from a name in the passage comes over it in turn, and the pointer going into that card keeps
 // this one (NarratorCard.vue leaves it as the pointer leaves).
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { named } from "../keys";
 import { closeRefCard, leaveRef, placePath, placeText, refCard, stayRef } from "../refCard";
 import { raise } from "../popover";
 import { open } from "../router";
@@ -14,7 +13,7 @@ import { prefs } from "../prefs";
 import { openAt } from "../searched";
 import { soundnessOf } from "../soundness";
 import PieceText from "./PieceText.vue";
-import { citedMatn, citedText, NO_MATN, toClipboardWhenRead, withRulings, type Cited } from "../copy";
+import { citedMatn, citedText, NO_MATN, toClipboard, withRulings, type Cited } from "../copy";
 
 const el = ref<HTMLElement | null>(null);
 const body = ref<HTMLElement | null>(null);
@@ -80,7 +79,7 @@ async function copy(what: "text" | "matn" = "text"): Promise<void> {
   const node = refCard.place?.node;
   if (cited.value === null || node === undefined) return;
   const text = what === "matn" ? matn.value : citedText(cited.value);
-  if (text === null || !(await toClipboardWhenRead(soundnessOf(node).then((s) => withRulings(text, s))))) return;
+  if (text === null || !(await toClipboard(withRulings(text, await soundnessOf(node))))) return;
   copied.value = what;
   clearTimeout(copiedFor);
   copiedFor = setTimeout(() => (copied.value = null), 1800);
@@ -165,7 +164,7 @@ function openBook(): void {
       <button
         type="button"
         class="copy btn btn-secondary btn-text"
-        :title="`انسخ النص كله مع مرجعه (${named('Ctrl+C')})`"
+        title="انسخ النص كله مع مرجعه (Ctrl+C)"
         aria-label="انسخ النص كله مع مرجعه"
         :disabled="refCard.content === null"
         data-robotframework-id="reference-card-copy"

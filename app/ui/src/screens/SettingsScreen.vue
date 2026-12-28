@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { ApiError, get, post, type Schemas } from "../api";
 import { FONT_LABEL, FONTS, type TextFont } from "../fonts";
-import { KEYS, named, RESULT_KEYS } from "../keys";
+import { KEYS, RESULT_KEYS } from "../keys";
 import { ar, prefs, THEMES, UI_SCALE } from "../prefs";
 import { app, clearError, guarded, UNVERIFIABLE } from "../store";
 import ChoiceBar from "./ChoiceBar.vue";
@@ -78,7 +78,7 @@ const READER_KEYS = [
   { keys: ["←", "→"], does: "الحديث التالي، والسابق" },
   { keys: [RESULT_KEYS.next, RESULT_KEYS.previous], does: "النتيجة التالية، والسابقة، في حديث فتحته من قائمة" },
   { keys: [KEYS.back, KEYS.forward], does: "رجوع، وتقدّم" },
-  { keys: ["/", named("Ctrl+K")], does: "البحث السريع" },
+  { keys: ["/", "Ctrl+K"], does: "البحث السريع" },
   { keys: [KEYS["next-tab"], KEYS["close-tab"]], does: "اللسان التالي، وإغلاق اللسان" },
   { keys: [KEYS["toggle-nav"]], does: "طيّ القائمة أو توسيعها" },
 ];
@@ -186,7 +186,7 @@ function dateTime(iso: string): string {
         data-robotframework-id="settings-ui-size-note"
       >
         القوائم والألسنة والأزرار والبطاقات والنوافذ وشجرة الأسانيد: كل شيء إلا نص الحديث، فله حجمه أعلاه.
-        <kbd>{{ KEYS["ui-bigger"] }}</kbd> أو <kbd>{{ named("Ctrl++") }}</kbd> للتكبير، و<kbd>{{ KEYS["ui-smaller"] }}</kbd> للتصغير، و<kbd>{{ KEYS["ui-normal"] }}</kbd> للحجم المعتاد.
+        <kbd>Ctrl+=</kbd> أو <kbd>Ctrl++</kbd> للتكبير، و<kbd>Ctrl+-</kbd> للتصغير، و<kbd>Ctrl+0</kbd> للحجم المعتاد.
       </p>
     </section>
 

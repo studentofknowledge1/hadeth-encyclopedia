@@ -6,7 +6,7 @@
 // button says what was copied for a moment. The takhreej is read as the button is reached, so that it is there at the
 // click. A text that is no hadith has nothing to choose from: the button copies it at once.
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from "vue";
-import { citedMatn, citedText, NO_MATN, takhreejText, toClipboardWhenRead, withRulings, type Cited } from "../copy";
+import { citedMatn, citedText, NO_MATN, takhreejText, toClipboard, withRulings, type Cited } from "../copy";
 import { counted } from "../counted";
 import { soundnessOf } from "../soundness";
 import { takhreejOf, type Narration } from "../takhreej";
@@ -80,7 +80,8 @@ async function textOf(what: What): Promise<string | null> {
 const done = ref(true);
 async function copy(what: What): Promise<void> {
   const whole = props.hadith === null;
-  done.value = await toClipboardWhenRead(textOf(what));
+  const text = await textOf(what);
+  done.value = text !== null && (await toClipboard(text));
   said.value = done.value ? (whole ? "نُسخ النص" : SAID[what]) : "تعذّر النسخ";
   clearTimeout(saidFor);
   saidFor = setTimeout(() => (said.value = ""), 1800);
