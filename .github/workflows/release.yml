@@ -129,8 +129,8 @@ jobs:
 
   macos:
     needs: shared
-    # Intel: GitHub's arm64 Macs often find no free runner; the package is for both either way
-    runs-on: macos-15-intel
+    # an Apple Silicon Mac: GitHub had no Intel one free (macos-15-intel); the package is for both either way, and that half is tried
+    runs-on: macos-15
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
