@@ -63,6 +63,7 @@
 |---|---|
 | Linux | <code dir="ltr">~/.local/share/org.talib.hadith</code> |
 | Windows | <code dir="ltr">%APPDATA%\org.talib.hadith</code> |
+| macOS | <code dir="ltr">~/Library/Application Support/org.talib.hadith</code> |
 
 **النسخة الاحتياطية:** افتح «التعليقات والمجالات»، واضغط «حفظ نسخة احتياطية». تُحفظ في ملف واحد، ومعها إعداداتك ومواضع قراءتك وعمليات بحثك السابقة. وزر «استعادة نسخة» في المكان نفسه يعيدها، على هذا الجهاز أو غيره.
 
@@ -111,9 +112,9 @@ tree of a hadith's chains; the tree of its texts, with the words that differ und
 prepared; `x86_64` only). The table above has the commands. On Windows, if a warning about an unknown program appears (the
 installer is not signed), choose `More info`, then `Run anyway`. The first start prepares the content in a minute or two.
 
-**Your data** is `user.db`, in `~/.local/share/org.talib.hadith` on Linux and `%APPDATA%\org.talib.hadith` on Windows. To
-back it up or restore it, use the two buttons below. Removing the program leaves it, unless on Windows you tick the
-uninstaller's box.
+**Your data** is `user.db`, in `~/.local/share/org.talib.hadith` on Linux, `%APPDATA%\org.talib.hadith` on Windows and
+`~/Library/Application Support/org.talib.hadith` on macOS. To back it up or restore it, use the two buttons below. Removing
+the program leaves it, unless on Windows you tick the uninstaller's box.
 
 **Known faults of the data.** Some narrators are there twice, and some texts are linked to the wrong narrator or topic;
 these are under review. To report a fault, press the report button at the top of the window, copy the report and send it

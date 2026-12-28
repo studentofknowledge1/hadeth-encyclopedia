@@ -3,6 +3,13 @@
 // place too (`code`), as an Arabic layout gives Ctrl+W as «ص». Each is shown where its action is: the quick search's
 // placeholder, the tabs', the back and forward buttons' and the side menu's toggle's titles.
 
+/** Whether this is a Mac, whose Cmd is what Ctrl is elsewhere, and whose Ctrl and Option with a letter or an arrow are the
+ *  system's own in a box typed in. */
+export const MAC = /Macintosh/.test(navigator.userAgent);
+
+/** Keys as this machine's keyboard has them, from their names elsewhere; along the tabs it is Ctrl on a Mac too. */
+export const named = (keys: string): string => (MAC ? keys.replace(/Ctrl(?!\+(Shift\+)?Tab)/g, "Cmd").replace(/Alt/g, "Option") : keys);
+
 export type Shortcut =
   | "search"
   | "close-tab"
@@ -17,16 +24,16 @@ export type Shortcut =
 
 /** What each shortcut does, as the titles say it (the keys as written on them). */
 export const KEYS: Record<Shortcut, string> = {
-  search: "/ أو Ctrl+K",
-  "close-tab": "Ctrl+W",
-  "next-tab": "Ctrl+Tab",
-  "previous-tab": "Ctrl+Shift+Tab",
-  back: "Alt+→",
-  forward: "Alt+←",
-  "ui-bigger": "Ctrl+=",
-  "ui-smaller": "Ctrl+-",
-  "ui-normal": "Ctrl+0",
-  "toggle-nav": "Ctrl+B",
+  search: named("/ أو Ctrl+K"),
+  "close-tab": named("Ctrl+W"),
+  "next-tab": named("Ctrl+Tab"),
+  "previous-tab": named("Ctrl+Shift+Tab"),
+  back: named("Alt+→"),
+  forward: named("Alt+←"),
+  "ui-bigger": named("Ctrl+="),
+  "ui-smaller": named("Ctrl+-"),
+  "ui-normal": named("Ctrl+0"),
+  "toggle-nav": named("Ctrl+B"),
 };
 
 /** The step in the tab's history a mouse's side button asks: its back button (the DOM's button 3) back, its forward
@@ -37,7 +44,7 @@ export function mouseStepOf(e: MouseEvent): "back" | "forward" | null {
 
 /** The keys of the result bar of a hit opened from a list (ResultBar.vue): Alt+↑ and Alt+↓, free of the reader's
  *  arrows (a text before or after) and of the tab's history (Alt+→ and Alt+←). */
-export const RESULT_KEYS = { next: "Alt+↓", previous: "Alt+↑" } as const;
+export const RESULT_KEYS = { next: named("Alt+↓"), previous: named("Alt+↑") };
 
 /** The step among the results a key pressed asks (not while typing in a box), or null. */
 export function resultStepOf(e: KeyboardEvent): 1 | -1 | null {
@@ -55,7 +62,8 @@ const letter = (e: KeyboardEvent, l: string): boolean => e.key.toLowerCase() ===
 
 /** The shortcut a key pressed is, or null. */
 export function shortcutOf(e: KeyboardEvent): Shortcut | null {
-  const ctrl = e.ctrlKey || e.metaKey;
+  const alongTabs = e.key === "Tab" || e.code === "Tab" || e.key === "PageDown" || e.key === "PageUp";
+  const ctrl = e.metaKey || (e.ctrlKey && (!MAC || alongTabs));
   if (ctrl && !e.altKey) {
     if (letter(e, "k")) return "search";
     if (letter(e, "w")) return "close-tab";
@@ -90,8 +98,10 @@ const WEBVIEW_KEYS = ["F3", "F5", "F7", "BrowserBack", "BrowserForward", "Browse
 
 /** Whether a key pressed is the webview's own and not the program's: on Windows it opened Edge's English find bar or
  *  downloads, reloaded the page, or stepped in the webview's own history, which is not the tabs' (Alt+← in a box typed
- *  in, where it is no shortcut of ours). App.vue takes them from it. */
+ *  in, where it is no shortcut of ours). App.vue takes them from it. A Mac's web view has none of them: there they are the
+ *  menu's (Cmd+H hides the program) and the text's (Option+← goes a word on). */
 export function isWebviewKey(e: KeyboardEvent): boolean {
+  if (MAC) return false;
   if (WEBVIEW_KEYS.includes(e.key)) return true;
   if (e.altKey && !e.ctrlKey && !e.metaKey) return e.key === "ArrowLeft" || e.key === "ArrowRight";
   // AltGr is Ctrl+Alt, and types

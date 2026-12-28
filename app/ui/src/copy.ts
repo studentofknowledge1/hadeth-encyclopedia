@@ -3,6 +3,7 @@
 // number, its part and page. And the takhreej of a hadith copied whole, as a takhreej is written.
 import { tellerOf } from "./companion";
 import { counted } from "./counted";
+import { MAC } from "./keys";
 import { plainLines, plainText } from "./markup";
 import { ar } from "./prefs";
 import type { Soundness } from "./soundness";
@@ -158,6 +159,27 @@ export const NO_MATN = "لم يُميَّز المتن في هذا النص: ا�
 export async function toClipboard(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The same of a text still being read; false when there is none too. A Mac's web view opens the clipboard only as the
+ *  click is handled, not once an answer has come: there the text is promised to it at once. */
+export async function toClipboardWhenRead(text: Promise<string | null>): Promise<boolean> {
+  if (!MAC) {
+    const read = await text;
+    return read !== null && (await toClipboard(read));
+  }
+  const promised = text.then((read) => {
+    if (read === null) throw new Error("no text to copy");
+    return new Blob([read], { type: "text/plain" });
+  });
+  // the clipboard may refuse before it looks at the text
+  promised.catch(() => undefined);
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "text/plain": promised })]);
     return true;
   } catch {
     return false;

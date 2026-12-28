@@ -5,6 +5,7 @@
 // elsewhere the right click shows nothing. The keys do the same without it, and are said beside each choice.
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { toClipboard } from "../copy";
+import { named } from "../keys";
 import { latest } from "../latest";
 import { app } from "../store";
 import { selectedText } from "../text";
@@ -48,7 +49,7 @@ async function paste(f: Field, span: Span): Promise<void> {
     const text = await navigator.clipboard.readText();
     if (text !== "") type(f, span, text);
   } catch {
-    app.error = "تعذّر اللصق من القائمة. استعمل Ctrl+V.";
+    app.error = `تعذّر اللصق من القائمة. استعمل ${named("Ctrl+V")}.`;
   }
 }
 
@@ -58,15 +59,15 @@ function ofField(f: Field): Choice[] {
   const fixed = f.readOnly || f.disabled;
   return [
     {
-      id: "cut", label: "قص", keys: "Ctrl+X", off: fixed || selected === "",
+      id: "cut", label: "قص", keys: named("Ctrl+X"), off: fixed || selected === "",
       run: async () => {
         if (await toClipboard(selected)) type(f, span, "");
       },
     },
-    { id: "copy", label: "نسخ", keys: "Ctrl+C", off: selected === "", run: async () => void (await toClipboard(selected)) },
-    { id: "paste", label: "لصق", keys: "Ctrl+V", off: fixed, run: () => paste(f, span) },
+    { id: "copy", label: "نسخ", keys: named("Ctrl+C"), off: selected === "", run: async () => void (await toClipboard(selected)) },
+    { id: "paste", label: "لصق", keys: named("Ctrl+V"), off: fixed, run: () => paste(f, span) },
     {
-      id: "all", label: "تحديد الكل", keys: "Ctrl+A", off: f.value === "",
+      id: "all", label: "تحديد الكل", keys: named("Ctrl+A"), off: f.value === "",
       run: () => {
         f.focus();
         f.select();
@@ -82,7 +83,7 @@ function ofSelection(target: Element): Choice[] {
   if (sel === null || sel.isCollapsed || !sel.getRangeAt(0).intersectsNode(target)) return [];
   const text = selectedText(sel);
   if (text.trim() === "") return [];
-  return [{ id: "copy", label: "نسخ", keys: "Ctrl+C", run: async () => void (await toClipboard(text)) }];
+  return [{ id: "copy", label: "نسخ", keys: named("Ctrl+C"), run: async () => void (await toClipboard(text)) }];
 }
 
 /** The meaning of the word under the pointer, asked of the lexicon before the menu shows; none where there is no word, or
