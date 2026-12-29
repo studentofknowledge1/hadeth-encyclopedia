@@ -36,9 +36,9 @@ scripts/build.sh --only arch <folder>       # Arch's, of the .deb in that folder
 
 ## macOS
 
-One .dmg for Apple Silicon and Intel, for macOS 13 or later. It is built on a Mac, by hand, and added to the draft like the package
-for Android. The Mac needs Xcode's command line tools (`xcode-select --install`), [Rust](https://rustup.rs), Node.js 22 with npm,
-`zstd` (`brew install zstd`), and about 15 GB free:
+One .dmg for Apple Silicon and Intel, for macOS 13 or later. `release.yml` builds and tries it on GitHub's Macs, and a release does
+not wait for it (below). On a Mac of one's own, which needs Xcode's command line tools (`xcode-select --install`), [Rust](https://rustup.rs), Node.js 22 with npm,
+`zstd` (`brew install zstd`) and about 15 GB free:
 
 ```sh
 scripts/build-macos.sh <folder>                # fetches the data (600 MB) when it is not there, and makes the .dmg
@@ -86,7 +86,12 @@ e2e/run-ui.sh search/ui                                                   # thos
   `v<version>`, builds the five packages by the steps above and puts them, with their sums, on a **draft** release with the text
   of `.github/release-notes.md` and the version's changes, from `CHANGELOG.md`, in it
   (`scripts/release-notes.sh`). Nobody sees the draft until it is published on its page.
-  - When one system fails there is no draft; the packages of the others stay with the run for three days, and «Re-run failed
+  - The package for macOS is built and tried there too, on a Mac, and is added to the draft when that went well, with the lines of
+    the two texts that name macOS. When it fails the draft is without it and without them. The run's artifact `tried-macos` has the
+    app's logs and pictures of the screen.
+  - Started with `systems` = `macos` (`gh workflow run release.yml -f systems=macos`), it builds and tries that package alone and
+    makes no draft. `-f mac=macos-15-intel` takes an Intel Mac in place of an Apple Silicon one.
+  - When one of the other systems fails there is no draft; the packages of the others stay with the run for three days, and «Re-run failed
     jobs» builds the one that failed and makes the draft.
 
 To make a release:
@@ -97,7 +102,8 @@ To make a release:
    them when they look for updates. The workflow stops at once without it.
 3. Push, and start the workflow.
 4. Build the Android package of the same commit, sign it, and add it and its sum to the draft; the key stays on your machine, so
-   the workflow cannot do it. The .dmg, built on a Mac from the same commit, is added in the same way, with its line in the sums:
+   the workflow cannot do it. A .dmg built by hand from the same commit is added in the same way, and the
+   text then made again: `scripts/release-notes.sh <version> --macos`, given to `gh release edit --notes-file`:
 
    ```sh
    scripts/build-android.sh <folder>

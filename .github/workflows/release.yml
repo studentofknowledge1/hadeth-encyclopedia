@@ -6,12 +6,26 @@
 # packaging/<system>; arch repacks the .deb (packaging/aur/PKGBUILD), in Arch's container and not as root. All by the same
 # scripts as scripts/build.sh on one's own machine.
 #
-# The draft is made when all five packages are there. When one system fails, the packages of the others stay with the run (its
+# The draft is made when these five packages are there. When one system fails, the packages of the others stay with the run (its
 # artifacts, three days): «Re-run failed jobs» builds that system alone, and then the draft is made.
+# macOS holds nothing up: its package is built and tried on a Mac (scripts/test-macos.sh) beside the others, and when that went
+# well it is added to the draft, with its lines in the text. When it fails, or GitHub has no Mac free, the draft is without it.
+# Started by hand with systems = macos, only that package is built and tried, and no draft is made.
 name: release
 
 on:
   workflow_dispatch:
+    inputs:
+      systems:
+        description: What to build (macos alone makes no draft)
+        type: choice
+        options: [all, macos]
+        default: all
+      mac:
+        description: The Mac to build and try on (macos-15 is Apple Silicon; the package is for both either way)
+        type: choice
+        options: [macos-15, macos-15-intel]
+        default: macos-15
   push:
     tags: ["v*"]
 
@@ -49,12 +63,12 @@ jobs:
             echo "build=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: The version's changes are written
-        if: steps.read.outputs.build == 'yes'
+        if: steps.read.outputs.build == 'yes' && inputs.systems != 'macos'
         run: scripts/release-notes.sh "${{ steps.read.outputs.version }}"
 
   shared:
     needs: version
-    if: needs.version.outputs.build == 'yes'
+    if: needs.version.outputs.build == 'yes' || inputs.systems == 'macos'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -81,6 +95,7 @@ jobs:
 
   packages:
     needs: shared
+    if: inputs.systems != 'macos'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
@@ -121,6 +136,54 @@ jobs:
           retention-days: 3
           compression-level: 0
           if-no-files-found: error
+
+  macos:
+    needs: shared
+    # the package is for both kinds of Mac wherever it is built; the half of the one chosen is tried. GitHub may have none free
+    runs-on: ${{ inputs.mac || 'macos-15' }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v7
+        with:
+          name: shared
+          path: ${{ runner.temp }}
+      # not its npm packages: they hold programs for Linux (scripts/build-macos.sh installs a Mac's)
+      - run: |
+          tar -xf "$RUNNER_TEMP/shared.tar" target/packed
+          rm "$RUNNER_TEMP/shared.tar"
+      - name: Build the package
+        run: scripts/build-macos.sh "$RUNNER_TEMP/packages"
+      - name: The room left on the disk
+        if: always()
+        run: df -h /
+      # before it is tried, to have it also when that fails
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macos-package
+          path: ${{ runner.temp }}/packages/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - name: Try it
+        timeout-minutes: 40
+        run: scripts/test-macos.sh "$RUNNER_TEMP"/packages/*.dmg "$RUNNER_TEMP/tried"
+      - name: The app's logs
+        if: always()
+        run: tail -n 60 "$RUNNER_TEMP"/tried/*.log || true
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: tried-macos
+          path: ${{ runner.temp }}/tried/
+          retention-days: 3
+          overwrite: true
 
   arch:
     needs: packages
@@ -185,3 +248,32 @@ jobs:
           esac
           gh release create "$tag" --draft --target "$GITHUB_SHA" --title "موسوعة طالب الحديث $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/packages/*
+
+  draft-macos:
+    needs: [version, draft, macos]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: macos-package
+          path: ${{ runner.temp }}/macos
+      - name: Add the package, its sum and its lines to the draft
+        run: |
+          tag="v$VERSION" sums="talib_${VERSION}_SHA256SUMS" dmg="talib_${VERSION}_universal.dmg"
+          if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" != true ]; then
+            echo "::warning::$tag is published already: the package for macOS stays with the run (macos-package)"
+            exit 0
+          fi
+          scripts/release-notes.sh "$VERSION" --macos > "$RUNNER_TEMP/notes.md"
+          cd "$RUNNER_TEMP/macos"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$sums"
+          sha256sum -- "$dmg" >> "$sums"
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber "$dmg" "$sums"
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"

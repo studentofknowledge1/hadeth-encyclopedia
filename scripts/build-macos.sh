@@ -24,7 +24,8 @@ export TALIB_BUILD
 (cd app && ui/node_modules/.bin/tauri build --target universal-apple-darwin --bundles dmg --config src-tauri/tauri.bundle.json \
   --config '{"build":{"beforeBuildCommand":""},"bundle":{"licenseFile":null}}')
 release="${CARGO_TARGET_DIR:-target}/universal-apple-darwin/release"
-scripts/no-home-path.sh "$release/talib-app" app/ui/dist
+# the home folder of GitHub's machine names nobody
+[ -n "${CI:-}" ] || scripts/no-home-path.sh "$release/talib-app" app/ui/dist
 version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
 name="talib_${version}_universal.dmg"
 cp "$release/bundle/dmg/$name" "$out/$name"
