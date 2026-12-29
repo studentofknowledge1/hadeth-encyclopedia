@@ -1,5 +1,6 @@
 # Builds the packages of every system and puts them, with their sums, on a DRAFT release: it is seen by nobody until it is
-# published by hand on its page. Started by hand (Actions, release, Run workflow) or by a tag v<version>.
+# published by hand on its page. Started by hand alone (Actions, release, Run workflow): publishing makes the tag v<version>, which
+# must not build everything again.
 # The data comes from the release `data-1` (data/SOURCE.md), which has to be there first.
 #
 # `shared` makes once what every package has in it; linux and windows make their packages side by side, each in the container of
@@ -26,8 +27,6 @@ on:
         type: choice
         options: [macos-15-intel, macos-15]
         default: macos-15-intel
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: read
