@@ -25,7 +25,7 @@
 
 **في Windows وLinux:** الحجم نحو ٦٠٠ ميغابايت، ويحتاج بعد التجهيز إلى نحو ٢ غيغابايت، على الأجهزة ذات المعالج <code dir="ltr">x86_64</code>. تُكتب الأوامر في المجلد الذي نزّلت فيه الملف. والتشغيل الأول يجهّز المحتوى في دقيقة أو دقيقتين، وبعده يفتح البرنامج فورًا. وتجده في قائمة البرامج باسم «موسوعة طالب الحديث»، إلا ملف <code dir="ltr">AppImage</code> فيُفتح من مكانه.
 
-**في Android:** حجم الملف نحو ٢٦ ميغابايت، على الأجهزة ذات المعالج <code dir="ltr">arm64</code>. وعند أول تشغيل ينزّل البرنامج محتوى الموسوعة، نحو ٦٠٠ ميغابايت، ثم يجهّزه في دقائق، ويحتاج لذلك إلى نحو ٢٫١ غيغابايت خالية، يبقى منها مشغولًا نحو ١٫٥. وبعدها يعمل بلا شبكة. وهذه أول نسخة لـAndroid، وبعض الشاشات، كشجرة الأسانيد، أوضح على شاشة كبيرة.
+**في Android:** حجم الملف نحو ٢٦ ميغابايت، على الأجهزة ذات المعالج <code dir="ltr">arm64</code>. وعند أول تشغيل ينزّل البرنامج محتوى الموسوعة، نحو ٦٠٠ ميغابايت، ثم يجهّزه في دقائق، ويحتاج لذلك إلى نحو ٢٫١ غيغابايت خالية، يبقى منها مشغولًا نحو ١٫٥. وبعدها يعمل بلا شبكة. ويحتاج إلى <code dir="ltr">Android System WebView</code>، وهو من أجزاء النظام، بالإصدار ١١٤ أو ما بعده؛ فإن كان أقدم أخبرك البرنامج أن تحدّثه. وهذه أول نسخة لـAndroid، وبعض الشاشات، كشجرة الأسانيد، أوضح على شاشة كبيرة.
 
 <table>
 <tr>
@@ -133,7 +133,8 @@ It is in the menu of programs as «موسوعة طالب الحديث»; the App
 
 **Android.** The file is about 26 MB, for `arm64` devices. At its first start the program downloads its content, about 600 MB,
 and prepares it in a few minutes; that needs about 2.1 GB free, of which about 1.5 GB stay in use. After that it works offline.
-This is the first version for Android, and some screens, such as the tree of chains, are clearer on a large one.
+It needs `Android System WebView`, a part of the system, at version 114 or later; if yours is older, the program asks you to
+update it. This is the first version for Android, and some screens, such as the tree of chains, are clearer on a large one.
 
 ## What is in it
 
