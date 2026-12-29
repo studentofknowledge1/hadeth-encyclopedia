@@ -1,5 +1,15 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "موسوعة طالب الحديث",
-  "identifier": "io.github.studentofknowledge1.talib"
+  "identifier": "io.github.studentofknowledge1.talib",
+  "bundle": {
+    "resources": [
+      "../../LICENSE",
+      "../ui/src/fonts/Amiri-OFL.txt",
+      "../ui/src/fonts/Kitab-OFL.txt",
+      "../ui/src/fonts/Nazli-GPL.txt",
+      "../ui/src/fonts/NotoNaskh-OFL.txt",
+      "../ui/src/fonts/PrimeIcons-MIT.txt"
+    ]
+  }
 }
