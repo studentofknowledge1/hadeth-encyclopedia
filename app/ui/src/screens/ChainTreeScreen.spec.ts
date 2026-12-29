@@ -1,6 +1,7 @@
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChainTree } from "../chaintree";
+import { low, narrow } from "../phoneSize";
 import { prefs } from "../prefs";
 import { byId, mountScreen, notFound } from "../test-helpers";
 import ChainTreeScreen from "./ChainTreeScreen.vue";
@@ -125,5 +126,26 @@ describe("ChainTreeScreen", () => {
     prefs.uiScale = 100;
     await flushPromises();
     expect(canvas.style.transform).toBe(`scale(${zoom})`);
+  });
+
+  it("says on a phone, upright or sideways, that a larger screen shows it better, until that is closed for good", async () => {
+    get.mockImplementation((path: string) => (path === "/v1/hadith/{id}/chain-tree" ? Promise.resolve(small("أ")) : notFound()));
+    const w = await mountScreen(ChainTreeScreen);
+    const note = () => w.find(byId("chain-tree-note")).exists();
+    expect(note()).toBe(false);
+    try {
+      for (const phone of [low, narrow]) {
+        low.value = narrow.value = false;
+        phone.value = true;
+        await flushPromises();
+        expect(note()).toBe(true);
+      }
+      await w.get(byId("chain-tree-note-close")).trigger("click");
+      expect(note()).toBe(false);
+      expect(prefs.treeNoteClosed).toBe(true);
+    } finally {
+      low.value = narrow.value = false;
+      prefs.treeNoteClosed = false;
+    }
   });
 });

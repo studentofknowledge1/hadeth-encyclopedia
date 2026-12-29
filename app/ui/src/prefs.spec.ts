@@ -55,6 +55,17 @@ describe("the room on a disk", () => {
   });
 });
 
+describe("the note over the chain tree", () => {
+  it("stays closed at the next start", async () => {
+    for (const [saved, closed] of [["{}", false], ['{"treeNoteClosed":true}', true], ['{"treeNoteClosed":"x"}', false]] as const) {
+      localStorage.setItem("talib.prefs", saved);
+      vi.resetModules();
+      expect((await import("./prefs")).prefs.treeNoteClosed).toBe(closed);
+    }
+    localStorage.setItem("talib.prefs", "{}");
+  });
+});
+
 describe("the interface's size", () => {
   afterEach(() => {
     prefs.uiScale = 100;

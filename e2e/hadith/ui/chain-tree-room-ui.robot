@@ -2,7 +2,7 @@
 Documentation       UI: شجرة الأسانيد has the screen for its tree (a fifth of it once went to the
 ...                 title, the legend and a few options): all of them are in one line at every size of the window and of the
 ...                 interface, and the colours are explained by the button «الألوان», here and over شجرة المتون.
-Resource            ../../resources/ui.resource
+Resource            ../../resources/phone.resource
 Suite Setup         Open The App On    /chains/5
 Suite Teardown      Close The App
 Test Setup          Show Fresh    /chains/5
@@ -91,8 +91,37 @@ Open All Shows The Start Of A Tree Much Larger Than The Window
     Wait Until Keyword Succeeds    5s    200 ms    The Start Should Be In The Middle
     Capture Page Screenshot    chain-tree-all-open.png
 
+On A Phone A Note Says A Larger Screen Is Better Until It Is Closed
+    [Documentation]    Upright and sideways: at most two lines over the tree, which keeps its room and is dragged as before.
+    ...    Closed, it is gone for good; a tablet and the program's window never have it.
+    Page Should Not Contain Element    css:[data-robotframework-id="chain-tree-note"]
+    Open The App On A Phone    ${600}    ${880}    /chains/5
+    Wait For    chain-tree-node
+    Page Should Not Contain Element    css:[data-robotframework-id="chain-tree-note"]
+    FOR    ${width}    ${height}    ${most}    ${least}    IN    ${360}    ${728}    ${50}    ${450}
+    ...    ${752}    ${336}    ${40}    ${200}
+        Turn The Phone    ${width}    ${height}
+        The Note Should Leave The Tree Its Room    ${most}    ${least}
+    END
+    Press    chain-tree-note-close
+    Wait For Absent    chain-tree-note
+    # as at the next start: the page is read anew
+    Open The App On A Phone    ${360}    ${728}    /chains/5
+    Wait For    chain-tree-node
+    Page Should Not Contain Element    css:[data-robotframework-id="chain-tree-note"]
+    [Teardown]    Put The Phone Away
+
 
 *** Keywords ***
+The Note Should Leave The Tree Its Room
+    [Documentation]    The note is there, no higher than the first number, and the tree no lower than the second (px).
+    [Arguments]    ${most: int}    ${least: int}
+    Text Should Contain    chain-tree-note    وعلى الهاتف اسحبها بإصبعك لترى بقيتها.
+    ${note}=    Box Of    [data-robotframework-id="chain-tree-note"]
+    ${tree}=    Box Of    [data-robotframework-id="chain-tree-viewport"]
+    Should Be True    $note[1] <= $most    the note is ${note}[1] high
+    Should Be True    $tree[1] >= $least    the tree is ${tree}[1] high
+
 The Side Menu Open Is
     [Documentation]    The side menu open (true) or folded to its icons (false), by its toggle.
     [Arguments]    ${open: str}

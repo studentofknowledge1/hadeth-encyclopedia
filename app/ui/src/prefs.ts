@@ -35,6 +35,8 @@ interface Prefs {
    *  dialogs, the chain tree's names. The root's font size (style.css): the sizes are in rem. */
   uiScale: number;
   nav: NavChoice;
+  /** The note over the chain tree on a phone (ChainTreeScreen.vue) was closed: it stays so. */
+  treeNoteClosed: boolean;
 }
 
 /** The interface's sizes, in percent: a tenth at a time (Ctrl+= and Ctrl+-), Ctrl+0 the normal. */
@@ -80,6 +82,7 @@ function readPrefs(): Prefs {
     textFont: textFontOf(saved),
     uiScale: uiScaleOf(saved.uiScale),
     nav: saved.nav === "rail" ? "rail" : "auto",
+    treeNoteClosed: saved.treeNoteClosed === true,
   };
 }
 

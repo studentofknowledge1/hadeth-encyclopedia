@@ -18,6 +18,7 @@ import {
   type TreeEnd,
   type TreeNarrator,
 } from "../chaintree";
+import { low, narrow } from "../phoneSize";
 import { ar, num, prefs } from "../prefs";
 import { go, open as openIn, route } from "../router";
 import { hadithName } from "../sections";
@@ -468,6 +469,23 @@ watch([hadith, scope], () => void load(), { immediate: true });
         </template>
       </div>
     </header>
+    <p
+      v-if="(narrow || low) && !prefs.treeNoteClosed"
+      class="note muted"
+      data-robotframework-id="chain-tree-note"
+    >
+      <span>شجرة الأسانيد أوضح على جهاز لوحي أو حاسوب. وعلى الهاتف اسحبها بإصبعك لترى بقيتها.</span>
+      <button
+        type="button"
+        class="btn btn-icon btn-text btn-secondary"
+        aria-label="أغلق التنبيه"
+        title="أغلق التنبيه"
+        data-robotframework-id="chain-tree-note-close"
+        @click="prefs.treeNoteClosed = true"
+      >
+        <i class="pi pi-times" />
+      </button>
+    </p>
 
     <div class="stage">
       <div
@@ -810,6 +828,28 @@ watch([hadith, scope], () => void load(), { immediate: true });
   min-width: 2.8em;
   text-align: center;
   color: var(--muted);
+}
+/* on a phone, until it is closed */
+.note {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.1rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.note span {
+  flex: 1;
+}
+.note .btn {
+  flex: none;
+}
+.low .note .btn {
+  height: 2rem;
 }
 .stage {
   flex: 1;
