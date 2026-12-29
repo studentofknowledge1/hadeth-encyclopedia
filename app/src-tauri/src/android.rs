@@ -136,12 +136,22 @@ fn refuse_old_web_view<R: Runtime>(app: &AppHandle<R>) {
     };
     app.dialog()
         .message(format!(
-            "يحتاج البرنامج إلى تحديث «Android System WebView»، وهو من أجزاء النظام: عندك الإصدار {version}، والمطلوب \
-             {OLDEST_WEB_VIEW} فما بعده. حدّثه من متجر التطبيقات أو من تحديثات النظام، ثم افتح البرنامج."
+            "يحتاج البرنامج إلى تحديث «Android System WebView»، وهو من أجزاء النظام: عندك الإصدار {}، والمطلوب {} \
+             فما بعده. حدّثه من متجر التطبيقات أو من تحديثات النظام، ثم افتح البرنامج.",
+            arabic(version),
+            arabic(OLDEST_WEB_VIEW)
         ))
         .buttons(MessageDialogButtons::OkCustom("إغلاق".to_owned()))
         .blocking_show();
     app.exit(0);
+}
+
+/// A number in the Arabic digits, as the page writes its own.
+fn arabic(n: u32) -> String {
+    n.to_string()
+        .chars()
+        .filter_map(|c| c.to_digit(10).and_then(|d| char::from_u32('٠' as u32 + d)))
+        .collect()
 }
 
 fn internal(e: impl std::fmt::Display) -> ApiError {
