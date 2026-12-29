@@ -34,6 +34,7 @@ import ReportProblem from "./screens/ReportProblem.vue";
 import { fetching } from "./phone";
 import { prefs, scaleUi, THEMES } from "./prefs";
 import { navFolded, navFoldsAtWork, toggleNav, watchWidth } from "./nav";
+import { low, watchSize } from "./phoneSize";
 import { checkAtFirstStart, checkForUpdates } from "./update";
 import { dropRoom, watchPointer } from "./still";
 import { watchWork, worked } from "./work";
@@ -229,7 +230,7 @@ onBeforeUnmount(() => unwatch.forEach((stop) => stop()));
 
 onMounted(() => {
   watchWidth();
-  unwatch.push(navFoldsAtWork(() => nav.value), watchPointer(), watchWork(), watchNames());
+  unwatch.push(watchSize(), navFoldsAtWork(() => nav.value), watchPointer(), watchWork(), watchNames());
   window.addEventListener("keydown", shortcut);
   for (const type of ["mousedown", "mouseup", "auxclick"] as const) window.addEventListener(type, mouseStep);
   void start();
@@ -241,7 +242,7 @@ onMounted(() => {
     data-robotframework-id="app-shell-root"
     dir="rtl"
     class="shell"
-    :class="{ rail: navFolded }"
+    :class="{ rail: navFolded, low }"
   >
     <RenderCheck v-if="showRenderCheck" />
     <template v-else>
@@ -681,6 +682,32 @@ nav .pi {
 /* it takes the focus after a click on a tab (TabBar.vue), for the keys: nothing to show of it */
 .content:focus {
   outline: none;
+}
+/* a phone held sideways (phoneSize.ts): the bar and the tabs share one line, and the page has the height of the other */
+.low .main:has(> .tabbar) {
+  display: grid;
+  grid-template: repeat(4, auto) minmax(0, 1fr) / minmax(0, 9fr) minmax(0, 11fr);
+}
+.low .main:has(> .tabbar) > * {
+  grid-column: 1 / -1;
+}
+.low .main > .tabbar {
+  grid-area: 1 / 2;
+  padding-inline: 0.5rem;
+}
+.low .main:has(> .tabbar) > .top {
+  grid-area: 1 / 1;
+  min-height: 0;
+  padding: 0.2rem 0.5rem;
+}
+.low .main:has(> .tabbar) > .content {
+  grid-row: 5;
+}
+.low .quick {
+  margin-inline: 0;
+}
+.low .theme {
+  display: none;
 }
 /* a phone: the search has the place of the theme's button, which Settings has too */
 @media (max-width: 36rem) {

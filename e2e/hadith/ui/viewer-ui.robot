@@ -1,5 +1,6 @@
 *** Settings ***
 Documentation       UI: the viewer shows a hadith, its place in the book and its neighbours as talib-cli gives them.
+Resource            ../../resources/phone.resource
 Resource            ../../resources/ui.resource
 Suite Setup         Open The App On    /node/6983
 Suite Teardown      Close The App
@@ -233,8 +234,37 @@ The Contents Show The Path To A Text Deep In The Book, Each Level On The Page Of
     Element Attribute Value Should Be    ${kitabs} [data-robotframework-id="pager-status"]    data-page    1
     Page Should Not Contain Element    css:[data-robotframework-id="viewer-tree"] .tree-label[data-id="8032"]
 
+On A Phone Held Sideways The Height Is The Text's
+    [Documentation]    The bar and the tabs in one line, the tools in one line that goes up with the text, and of a window
+    ...    336 px high more than 70% for the page read; two lines of the text are whole in it at once, and scrolled it has all
+    ...    of that height. A tablet keeps the bar, the tabs and the tools as in the program's window.
+    Open The App On A Phone    ${752}    ${336}    /node/5
+    Wait For    viewer-content
+    ${top}=    Box Of    .top
+    ${tabs}=    Box Of    .tabbar
+    Should Be Equal    ${tabs}[0]    ${top}[0]
+    ${page}=    Box Of    .reader
+    Should Be True    $page[1] > 0.7 * 336    the page read has ${page}[1] of 336
+    The Tools Should Be In One Row
+    ${text}=    Box Of    [data-robotframework-id="viewer-content"]
+    ${line}=    Execute Javascript
+    ...    return parseFloat(getComputedStyle(document.querySelector('[data-robotframework-id="viewer-content"]')).lineHeight)
+    Should Be True    336 - $text[0] > 2 * $line    the text begins at ${text}[0], a line is ${line} high
+    Turn The Phone    ${600}    ${880}
+    ${top}=    Box Of    .top
+    ${tabs}=    Box Of    .tabbar
+    Should Be Equal    ${tabs}[0]    ${{ $top[0] + $top[1] }}
+    [Teardown]    Put The Phone Away
+
 
 *** Keywords ***
+The Tools Should Be In One Row
+    [Documentation]    The buttons over the text.
+    ${rows}=    Execute Javascript
+    ...    return new Set([...document.querySelectorAll(".page > .head .btn")]
+    ...    .map((b) => { const r = b.getBoundingClientRect(); return Math.round((r.top + r.bottom) / 2); })).size
+    Should Be Equal As Integers    ${rows}    1    the tools are in ${rows} rows
+
 Each Level Should Show The Page Of Its Row On The Path To
     [Documentation]    Every level of the contents on the path to the node (its ancestors, as talib-cli gives them)
     ...    shows the page that holds the path's row there (no pager for a level of 50 rows or fewer).

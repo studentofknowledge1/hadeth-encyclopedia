@@ -1177,4 +1177,34 @@ onMounted(load);
   max-width: var(--longest);
   margin-inline: auto;
 }
+/* a phone held sideways (phoneSize.ts): the height is the text's. The bar over it stays, for the next hadith, but no higher
+   than its buttons; the tools are one line, which goes up with the text */
+.low .viewer {
+  padding: 0.2rem 0.5rem 0;
+}
+.low .column {
+  gap: 0.2rem;
+}
+.low .page {
+  padding: 0.3rem 1rem 1rem;
+}
+.low .head {
+  gap: 0.1rem;
+  padding-bottom: 0.1rem;
+  margin-bottom: 0.2rem;
+}
+/* the book and the kind give way to the tools: a second line only beside the contents, or with a large interface */
+.low .head .where {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: max-content;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-inline-start: 0.4rem;
+}
+.low .head .spacer {
+  flex: none;
+  margin-inline-start: auto;
+}
 </style>
