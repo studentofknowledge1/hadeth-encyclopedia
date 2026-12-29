@@ -2,6 +2,7 @@
 // releases). Asked when the person presses the button, and once by itself, on the first start; at no other time. Nothing of
 // the person's goes with it: no account, no cookie, no header of ours, not even this version, which is compared here.
 import { reactive } from "vue";
+import { ANDROID } from "./phone";
 import { app } from "./store";
 
 export const RELEASES = "https://api.github.com/repos/studentofknowledge1/hadeth-encyclopedia/releases?per_page=30";
@@ -105,6 +106,8 @@ export function checkForUpdates(): Promise<void> {
 
 /** The one check nobody asked for: true when it found a newer version. A profile that had it answers false at once. */
 export async function checkAtFirstStart(): Promise<boolean> {
+  // on Android the store it came from says so, and the first start has asked for the network once
+  if (ANDROID) return false;
   try {
     if (localStorage.getItem(ASKED) !== null) return false;
     await checkForUpdates();

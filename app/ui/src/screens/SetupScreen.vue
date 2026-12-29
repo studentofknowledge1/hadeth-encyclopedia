@@ -183,4 +183,9 @@ const percent = computed(() =>
   color: var(--bad);
   margin-top: 1rem;
 }
+@media (max-width: 38rem) {
+  .setup {
+    margin: 1.5rem 1rem;
+  }
+}
 </style>

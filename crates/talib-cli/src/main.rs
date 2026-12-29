@@ -52,6 +52,18 @@ const COMMANDS: &[(Command, Handler)] = &[
     ),
     (
         Command {
+            words: "describe",
+            opts: &[
+                Need("--archive", "<talib-data-1.tar.zst>"),
+                Need("--scratch", "<new dir>"),
+            ],
+            rest: "",
+            note: "the manifest of the data's archive (crates/talib-core/data/archive-1.json), of a first start made here once",
+        },
+        describe,
+    ),
+    (
+        Command {
             words: "room",
             opts: &[Need("--packed", "<packed dir>")],
             rest: "",
@@ -276,6 +288,19 @@ fn build(a: &args::Args) -> Run {
             ExitCode::SUCCESS
         }
         Err(e) => failed("build", e),
+    })
+}
+
+fn describe(a: &args::Args) -> Run {
+    let (archive, scratch) = (a.need("--archive")?, a.need("--scratch")?);
+    let described = talib_core::data::describe(Path::new(archive), Path::new(scratch))
+        .and_then(|m| Ok(serde_json::to_string_pretty(&m)?));
+    Ok(match described {
+        Ok(text) => {
+            out!("{text}");
+            ExitCode::SUCCESS
+        }
+        Err(e) => failed("describe", e),
     })
 }
 

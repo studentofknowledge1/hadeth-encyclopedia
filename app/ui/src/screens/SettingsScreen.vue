@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from "vue";
 import { ApiError, get, post, type Schemas } from "../api";
 import { FONT_LABEL, FONTS, type TextFont } from "../fonts";
 import { KEYS, RESULT_KEYS } from "../keys";
+import { ANDROID } from "../phone";
 import { ar, prefs, THEMES, UI_SCALE } from "../prefs";
 import { app, clearError, guarded, UNVERIFIABLE } from "../store";
 import ChoiceBar from "./ChoiceBar.vue";
@@ -42,7 +43,7 @@ async function change(asked: Schemas["LoopbackChange"]): Promise<void> {
 }
 
 /** The API's own page (Swagger), where it is read and tried: opened in the system's browser (the window never leaves its
- *  own page: app/src-tauri/src/main.rs). */
+ *  own page: app/src-tauri/src/lib.rs). */
 const docs = computed(() => `http://localhost:${loopback.value?.port}/docs/`);
 function setPort(): void {
   const p = Number(port.value);
@@ -51,7 +52,8 @@ function setPort(): void {
 
 // the setting is in user.db: with one of a newer version there is none to show (said at the start)
 onMounted(async () => {
-  if (!app.status.user_newer) shown(await guarded(() => get("/v1/settings")));
+  // and on Android a program that is not seen is put to sleep: it serves no other
+  if (!app.status.user_newer && !ANDROID) shown(await guarded(() => get("/v1/settings")));
 });
 
 // the built data against its pack's record (GET /v1/status, checked at every start in the background)

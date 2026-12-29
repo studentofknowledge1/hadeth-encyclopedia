@@ -16,6 +16,7 @@ const NarratorsScreen = defineAsyncComponent(() => import("./screens/NarratorsSc
 const ReferenceScreen = defineAsyncComponent(() => import("./screens/ReferenceScreen.vue"));
 const ScholarsScreen = defineAsyncComponent(() => import("./screens/ScholarsScreen.vue"));
 const SearchScreen = defineAsyncComponent(() => import("./screens/SearchScreen.vue"));
+const FetchScreen = defineAsyncComponent(() => import("./screens/FetchScreen.vue"));
 const SettingsScreen = defineAsyncComponent(() => import("./screens/SettingsScreen.vue"));
 const SetupScreen = defineAsyncComponent(() => import("./screens/SetupScreen.vue"));
 const StatisticsScreen = defineAsyncComponent(() => import("./screens/StatisticsScreen.vue"));
@@ -30,6 +31,7 @@ import { closeRefCard } from "./refCard";
 import ReferenceCard from "./screens/ReferenceCard.vue";
 import ModalDialog from "./screens/ModalDialog.vue";
 import ReportProblem from "./screens/ReportProblem.vue";
+import { fetching } from "./phone";
 import { prefs, scaleUi, THEMES } from "./prefs";
 import { navFolded, navFoldsAtWork, toggleNav, watchWidth } from "./nav";
 import { checkAtFirstStart, checkForUpdates } from "./update";
@@ -413,8 +415,12 @@ onMounted(() => {
             <i class="pi pi-times" />
           </button>
         </div>
+        <FetchScreen
+          v-if="fetching"
+          :fetch="fetching"
+        />
         <SetupScreen
-          v-if="app.setup"
+          v-else-if="app.setup"
           :setup="app.setup"
           :integrity="app.status.integrity"
           @retry="start"
@@ -441,7 +447,7 @@ onMounted(() => {
         <NarratorCard />
         <ReferenceCard />
         <ContextMenu />
-        <TabBar v-if="!app.setup" />
+        <TabBar v-if="!app.setup && !fetching" />
         <div
           id="tab-panel"
           ref="content"
@@ -453,7 +459,7 @@ onMounted(() => {
         >
           <component
             :is="screen"
-            v-if="app.loaded && !app.setup && (app.status.content || route.name === 'settings')"
+            v-if="app.loaded && !app.setup && !fetching && (app.status.content || route.name === 'settings')"
             :key="tabs.active"
           />
         </div>

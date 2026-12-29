@@ -5,8 +5,8 @@ The picture was drawn as a specification sheet: the master on the left, painted 
 used), labels and blueprint guide lines on a royal-blue field. From the sheet this script measures the master's rim
 against the blue, cuts the rounded square out (the guide lines and the shadow on the blue go, the edge
 anti-aliased, the guide lines that cross the master filled in) and writes the 1024 px master, master.png, beside it. From master.png it writes every icon the repo
-uses: the six that tauri.conf.json names, the UI's logo.png, and the picture at the side of the Windows installer's first
-and last page (tauri.windows.conf.json).
+uses: the six that tauri.conf.json names, the UI's logo.png, the picture at the side of the Windows installer's first
+and last page (tauri.windows.conf.json), and Android's.
 
 master.png is committed, so the sheet is needed only to cut the master again:
 
@@ -29,6 +29,7 @@ MASTER = Path(__file__).resolve().parent / "master.png"
 ICONS = ROOT / "app/src-tauri/icons"
 LOGO = ROOT / "app/ui/public/logo.png"
 SIDEBAR = ROOT / "app/src-tauri/windows/sidebar.bmp"
+ANDROID = ROOT / "app/src-tauri/gen/android/app/src/main/res"
 
 SIZE = 1024
 # The rim is grey (silver and near-black) and the field blue, its guide lines and the shadow blue too: a pixel's
@@ -250,6 +251,20 @@ def write_sidebar(icon):
     picture.save(SIDEBAR)
 
 
+def write_android(icon):
+    """Android's: the icon as it is for the versions before 8, and for the others a sheet of 108 dp of which the phone shows
+    the 72 in the middle, cut to its own shape (a circle, a rounded square): the icon in them, on the colour of its rim
+    (ic_launcher_background.xml)."""
+    for density, k in (("mdpi", 1), ("hdpi", 1.5), ("xhdpi", 2), ("xxhdpi", 3), ("xxxhdpi", 4)):
+        folder = ANDROID / f"mipmap-{density}"
+        folder.mkdir(parents=True, exist_ok=True)
+        icon(int(48 * k)).save(folder / "ic_launcher.png", optimize=True)
+        side = icon(int(72 * k))
+        sheet = Image.new("RGBA", (int(108 * k),) * 2)
+        sheet.paste(side, (int(18 * k),) * 2)
+        sheet.save(folder / "ic_launcher_foreground.png", optimize=True)
+
+
 def write_icons():
     master = Image.open(MASTER).convert("RGBA")
     assert master.size == (SIZE, SIZE), master.size
@@ -268,7 +283,8 @@ def write_icons():
     write_icns(ICONS / "icon.icns", icon)
     icon(128).save(LOGO, optimize=True)
     write_sidebar(icon)
-    for p in sorted(ICONS.iterdir()) + [LOGO, SIDEBAR]:
+    write_android(icon)
+    for p in sorted(ICONS.iterdir()) + [LOGO, SIDEBAR] + sorted(ANDROID.glob("mipmap-*/*.png")):
         print(f"wrote {p.relative_to(ROOT)} ({p.stat().st_size} bytes)")
 
 

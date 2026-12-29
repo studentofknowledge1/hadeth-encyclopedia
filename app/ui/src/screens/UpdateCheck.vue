@@ -4,6 +4,7 @@
 import { computed } from "vue";
 import { dayOf } from "../backup";
 import { RELEASE } from "../outside";
+import { ANDROID } from "../phone";
 import { ar } from "../prefs";
 import { app } from "../store";
 import { checkForUpdates, update } from "../update";
@@ -11,7 +12,7 @@ import { checkForUpdates, update } from "../update";
 const newest = computed(() => update.newer[0]);
 const told = computed(() => update.newer.filter((r) => r.changes.length > 0));
 /** Where the program may have come from the AUR. */
-const LINUX = /Linux/.test(navigator.userAgent);
+const LINUX = !ANDROID && /Linux/.test(navigator.userAgent);
 </script>
 
 <template>

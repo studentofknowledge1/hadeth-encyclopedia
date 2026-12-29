@@ -1,6 +1,7 @@
 // What every screen shares: whether the databases are open, and the last error to show.
 import { reactive } from "vue";
 import { ApiError, get, messageOf, post, whenDamaged, type Schemas } from "./api";
+import { ANDROID, awake, untilHere } from "./phone";
 
 type Status = Schemas["Status"];
 type Setup = Schemas["Setup"];
@@ -74,7 +75,12 @@ export async function start(): Promise<void> {
     app.status.integrity = status.integrity;
     if (!status.content && status.setup.needed) {
       app.loaded = true;
-      await runSetup(status.setup.state !== "building");
+      const begun = status.setup.state === "building";
+      if (ANDROID && !begun) {
+        app.setup = null;
+        await untilHere();
+      }
+      await runSetup(!begun);
       if (app.setup?.state !== "done") return;
       app.setup = null;
     }
@@ -92,6 +98,7 @@ export async function start(): Promise<void> {
  * progress, until it is done or failed. */
 async function runSetup(start = true): Promise<void> {
   if (start) await post("/v1/setup/start", {});
+  void awake(true);
   for (;;) {
     try {
       const status = await get("/v1/status");
@@ -104,6 +111,7 @@ async function runSetup(start = true): Promise<void> {
     if (app.setup.state !== "building") break;
     await pause(250);
   }
+  void awake(false);
 }
 
 /** The built data is checked in the background at start: look again until the check is over; found damaged, it is

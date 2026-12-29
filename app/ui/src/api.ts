@@ -1,8 +1,11 @@
 // The only way to the app: the `/v1` API (crates/talib-api), typed by its OpenAPI description (openapi.ts, generated
 // from crates/talib-api/openapi.json by `npm run api:types`). In the app the calls go through the `talib://` scheme
-// (app/src-tauri/src/main.rs); in a browser to `/v1` on the page's own origin.
-import { convertFileSrc, isTauri } from "@tauri-apps/api/core";
+// (app/src-tauri/src/lib.rs); in a browser to `/v1` on the page's own origin.
+import { convertFileSrc, invoke, isTauri } from "@tauri-apps/api/core";
 import type { components, paths } from "./openapi";
+
+/** The program on Android, whose window is the system's web view (phone.ts). */
+export const ANDROID = /\bAndroid\b/.test(navigator.userAgent);
 
 /** The shapes of the API's answers and requests. */
 export type Schemas = components["schemas"];
@@ -105,9 +108,18 @@ export function whenDamaged(f: (() => void) | undefined): void {
   onDamaged = f;
 }
 
+/** The answer to a request. Android's web view hands the scheme a request without its body, so a POST goes to the same
+ *  routes by the program's one command (`post` in app/src-tauri/src/lib.rs). */
+async function answerTo(target: string, init?: RequestInit): Promise<Response> {
+  if (!(ANDROID && isTauri() && init?.method === "POST")) return fetch(target, init);
+  const { pathname, search } = new URL(target);
+  const [status, text] = await invoke<[number, string]>("post", { path: pathname + search, body: init.body ?? "" });
+  return new Response(text, { status });
+}
+
 async function send<T>(target: string, init?: RequestInit): Promise<T> {
   // no answer at all (the browser's own words, as "Failed to fetch"): `unreachable`
-  const r = await fetch(target, init).catch((e: unknown) => {
+  const r = await answerTo(target, init).catch((e: unknown) => {
     throw new ApiError(0, "unreachable", e instanceof Error ? e.message : String(e));
   });
   if (!r.ok) {
@@ -128,9 +140,14 @@ export function post<P extends PathOf<"post">>(path: P, body: Body<P>): Promise<
   return send(url(path), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
 
-/** Saves a text as a file where the person says, in the system's own dialog (app/src-tauri/src/main.rs, the window's
+/** Saves a text as a file where the person says, in the system's own dialog (app/src-tauri/src/lib.rs, the window's
  *  alone); where it was saved, null when they closed the dialog. */
 export async function saveFile(name: string, text: string): Promise<string | null> {
   const r = await send<{ path: string | null }>(url("/window/save", { name }), { method: "POST", headers: { "Content-Type": "application/json" }, body: text });
   return r.path;
+}
+
+/** What the window alone may ask of the program (app/src-tauri/src), not the API's other callers. */
+export function ofWindow<T>(path: string, params: Record<string, unknown> = {}, method: "GET" | "POST" = "POST"): Promise<T> {
+  return send(url(path, params), { method });
 }

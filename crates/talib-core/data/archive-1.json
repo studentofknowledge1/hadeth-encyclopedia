@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "content": {
+    "source_sha256": "1c7be9ed6d68b197c2174b0377c7dede5e64cecf9f98e93845e18b1889a3f29d",
+    "bytes": 1101008896,
+    "sha256": "1c7be9ed6d68b197c2174b0377c7dede5e64cecf9f98e93845e18b1889a3f29d",
+    "indexes": [],
+    "tables": {
+      "_dict": 14,
+      "_meta": 1,
+      "author": 163,
+      "ayah": 6236,
+      "ayah_qiraat_service": 5031,
+      "ayah_service": 6236,
+      "book": 245,
+      "book_category": 90,
+      "book_extra_narrator": 12,
+      "category": 25,
+      "chain_tree": 797473,
+      "compound_matn": 16640,
+      "controversy_service": 1165,
+      "controversy_topic": 1189,
+      "critic": 8935,
+      "critic_say": 153371,
+      "critic_say_critic": 171526,
+      "critic_say_source": 153371,
+      "expression_hit": 282,
+      "expression_saying": 269,
+      "expression_topic": 150,
+      "group_list": 2,
+      "group_list_item": 1764,
+      "hadith": 339607,
+      "hadith_isnad": 341289,
+      "hadith_number": 117114,
+      "hadith_service": 919929,
+      "hadith_takhreej_book": 2646337,
+      "index_item": 25922,
+      "index_kind": 9,
+      "isnad": 250279,
+      "isnad_narrator": 1748685,
+      "isnad_relation": 659806,
+      "isnad_relation_narrator": 735667,
+      "isnad_relation_type": 5,
+      "isnad_type": 9,
+      "isnad_type_item": 254197,
+      "jarh_term": 5745,
+      "judgment": 75439,
+      "judgment_hadith": 236933,
+      "judgment_scholar": 444,
+      "judgment_source": 75439,
+      "lexicon": 3,
+      "lexicon_description": 19306,
+      "lexicon_item": 13399,
+      "markup_link": 195340,
+      "matn_comparison": 215694,
+      "matn_comparison_note": 53,
+      "matn_date": 40,
+      "matn_group_member": 347141,
+      "missing_hadith": 1,
+      "mudabbaj_pair": 1292,
+      "narrator": 30087,
+      "narrator_biography_source": 92095,
+      "narrator_book": 114870,
+      "narrator_jarh": 139636,
+      "narrator_name_form": 82757,
+      "narrator_relation": 19951,
+      "narrator_relation_type": 14,
+      "narrator_teacher": 147895,
+      "node": 940182,
+      "node_heading_override": 5813,
+      "node_page": 912900,
+      "proverb": 105,
+      "qiraat_reader": 30,
+      "qiraat_reader_ayah": 423,
+      "service_kind": 22,
+      "service_type": 15,
+      "subject": 21994,
+      "subject_hit": 1349213,
+      "surah": 114,
+      "tahdith_chain": 281936,
+      "tahdith_chain_item": 1939780,
+      "tahdith_form": 985,
+      "takhreej": 281541
+    }
+  },
+  "index": [
+    {
+      "name": ".managed.json",
+      "bytes": 258,
+      "sha256": "b28e97b9577051938a71442ea48c3c5274969cf766211b4cbc55e97388cc667e"
+    },
+    {
+      "name": "68c532e031eb49ea82ac48128c8b9dda.fast",
+      "bytes": 145,
+      "sha256": "02fc3766a9fd151653c76bea17a75ec29c42596984d166e00da2b94f3cb52e59"
+    },
+    {
+      "name": "68c532e031eb49ea82ac48128c8b9dda.fieldnorm",
+      "bytes": 339712,
+      "sha256": "48f235c54b1986778c8072cfe1bc54c7d4fba661036d3c05476953b53c78181f"
+    },
+    {
+      "name": "68c532e031eb49ea82ac48128c8b9dda.idx",
+      "bytes": 106338492,
+      "sha256": "5491a03f768447c9213ed030f8ff328780f179059aac8ad64aa4d4a82c62513d"
+    },
+    {
+      "name": "68c532e031eb49ea82ac48128c8b9dda.pos",
+      "bytes": 47997965,
+      "sha256": "63f0deef38b7776c4d4f7b50cebe871e644557a27de83d5dc94ee8d2ba9d11ed"
+    },
+    {
+      "name": "68c532e031eb49ea82ac48128c8b9dda.store",
+      "bytes": 1366663,
+      "sha256": "37637f6c1fa9cf5c233e767a140b38f085a4cafa791f730c37c4306ff8e02687"
+    },
+    {
+      "name": "68c532e031eb49ea82ac48128c8b9dda.term",
+      "bytes": 9847164,
+      "sha256": "db3d5dc282d39b6b9ba81701f2736d6a5427062d2cef826133f3fbc5111bf903"
+    },
+    {
+      "name": "dict.bin.zst",
+      "bytes": 28408932,
+      "sha256": "68dbbffc7776708d44da61b188d4f49a914a54964767f9e11566bb60594c18b8"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 1736,
+      "sha256": "f5a1bd19bacffd223589f750d842d174cc0c16b791f5c897304706520da1d6c4"
+    },
+    {
+      "name": "meta.json",
+      "bytes": 1081,
+      "sha256": "50a67b9352b3fbedc3742c511011a442cb741caa44c503efd49dd4ba126603c5"
+    }
+  ],
+  "built": [
+    {
+      "name": "content.db",
+      "bytes": 1101225984,
+      "xxh3": "7d6d66ea8f125897134c77ce55adfceb"
+    },
+    {
+      "name": "index/.managed.json",
+      "bytes": 258,
+      "xxh3": "788c1938a3b8c15b93363085b1b9a4d4"
+    },
+    {
+      "name": "index/.tantivy-meta.lock",
+      "bytes": 0,
+      "xxh3": "99aa06d3014798d86001c324468d497f"
+    },
+    {
+      "name": "index/68c532e031eb49ea82ac48128c8b9dda.fast",
+      "bytes": 145,
+      "xxh3": "ddbd64624f9489edce380054fab72e46"
+    },
+    {
+      "name": "index/68c532e031eb49ea82ac48128c8b9dda.fieldnorm",
+      "bytes": 339712,
+      "xxh3": "87cdf6b7faa09e57e7834b0b22369608"
+    },
+    {
+      "name": "index/68c532e031eb49ea82ac48128c8b9dda.idx",
+      "bytes": 106338492,
+      "xxh3": "c1ae31d7a83e484769973dc058ed4f03"
+    },
+    {
+      "name": "index/68c532e031eb49ea82ac48128c8b9dda.pos",
+      "bytes": 47997965,
+      "xxh3": "717e861c3cd37d6a4485410115e7a22f"
+    },
+    {
+      "name": "index/68c532e031eb49ea82ac48128c8b9dda.store",
+      "bytes": 1366663,
+      "xxh3": "aecc5338bd1f12f87e33934f19c92c01"
+    },
+    {
+      "name": "index/68c532e031eb49ea82ac48128c8b9dda.term",
+      "bytes": 9847164,
+      "xxh3": "dccd92eec4d6a042652b449f672a095b"
+    },
+    {
+      "name": "index/dict.bin",
+      "bytes": 160708700,
+      "xxh3": "9765dbcddb059dd358b4af3ebe57c7fe"
+    },
+    {
+      "name": "index/dict.bin.zst",
+      "bytes": 28408932,
+      "xxh3": "642229e682624fe16f273297f5b42da1"
+    },
+    {
+      "name": "index/manifest.json",
+      "bytes": 1736,
+      "xxh3": "ca55267fda52c380b9a6f211358e7c61"
+    },
+    {
+      "name": "index/meta.json",
+      "bytes": 1081,
+      "xxh3": "9cefeb2671cf1442836c465c0744b867"
+    }
+  ]
+}

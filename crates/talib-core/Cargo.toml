@@ -18,6 +18,8 @@ tantivy.workspace = true
 fs4 = { version = "0.13", default-features = false, features = ["sync"] }
 bincode.workspace = true
 sha2 = "0.10"
+# the data's archive, as a phone fetches it (data.rs)
+tar = { version = "0.4", default-features = false }
 # xxHash3-128 of the built data, checked at every start (damage, not tampering: fast, streaming)
 twox-hash = { version = "2", default-features = false, features = ["std", "xxhash3_128"] }
 roxmltree.workspace = true

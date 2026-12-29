@@ -23,6 +23,7 @@
 //! an interrupted build never leaves half-built data in use: the next start begins again, and other packed data
 //! (another manifest) is built anew.
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::io::{self, BufReader, BufWriter, Read, Write};
@@ -50,6 +51,52 @@ const LOCK: &str = ".building.lock";
 const FORMAT: u32 = 1;
 /// The folder `pack` builds its own output in, for the built files' sums, inside the output folder.
 const PACK_BUILD: &str = ".pack-build";
+
+/// The archive of the data on the release `data-1` (data/SOURCE.md): what a phone fetches at its first start. Wherever a
+/// folder of packed data is named, this file may be named instead ([`is_archive`]): `content.db` with its indexes and the
+/// search index, in one tar compressed with zstd. Its manifest is part of the app ([`describe`] wrote it).
+pub const ARCHIVE: Archive = Archive {
+    url: "https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/data-1/talib-data-1.tar.zst",
+    name: "talib-data-1.tar.zst",
+    bytes: 627_697_378,
+    sha256: "3bcc5333369328f6cb93e94e5c9a62e0cca205f024bbec35636291134fa90780",
+};
+const ARCHIVE_MANIFEST: &str = include_str!("../data/archive-1.json");
+
+/// The data's archive: where it is published, and its name, size and sha256.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Archive {
+    pub url: &'static str,
+    pub name: &'static str,
+    pub bytes: u64,
+    pub sha256: &'static str,
+}
+
+/// Whether `packed` names the data's archive (a file), there or not yet, and not a folder that [`pack`] wrote.
+#[must_use]
+pub fn is_archive(packed: &Path) -> bool {
+    packed
+        .file_name()
+        .is_some_and(|n| n.as_encoded_bytes().ends_with(b".tar.zst"))
+}
+
+/// Whether the packed data is there.
+#[must_use]
+pub fn is_there(packed: &Path) -> bool {
+    if is_archive(packed) {
+        packed.is_file()
+    } else {
+        packed.join(MANIFEST).is_file()
+    }
+}
+
+/// Whether the archive is the one published, by its size and its sha256: asked when a build of it failed, which reads
+/// every file in it against its own sum.
+#[must_use]
+pub fn is_whole(archive: &Path) -> bool {
+    fs::metadata(archive).is_ok_and(|m| m.len() == ARCHIVE.bytes)
+        && sha256_file(archive).is_ok_and(|sum| sum == ARCHIVE.sha256)
+}
 
 /// What a build writes beyond the built files, as a part of them (1/20) and at least: measured on the
 /// full data (1,455,353,883 bytes), SQLite's temporary files reach 28,853,425 bytes (2%) while an index is made, its
@@ -201,15 +248,56 @@ fn compress(from: &Path, to: &Path, level: i32, workers: u32) -> Result<()> {
     Ok(())
 }
 
-/// Decompresses `from` into `to`, telling `on` the bytes written so far; returns the sha256 of what was written.
-fn decompress(from: &Path, to: &Path, mut on: impl FnMut(u64)) -> Result<String> {
-    let mut dec = zstd::stream::read::Decoder::new(File::open(from)?)?;
+/// The packed files as they decompress, asked for in the manifest's order.
+enum Contents<'a> {
+    Folder(&'a Path),
+    Archive(tar::Entries<'a, Unpacked>),
+}
+
+/// The archive as it decompresses.
+type Unpacked = zstd::stream::read::Decoder<'static, BufReader<File>>;
+
+fn open_archive(archive: &Path) -> Result<tar::Archive<Unpacked>> {
+    Ok(tar::Archive::new(zstd::stream::read::Decoder::new(
+        File::open(archive)?,
+    )?))
+}
+
+/// The folder of the files in the archive.
+const ARCHIVED: &str = "data";
+
+impl<'a> Contents<'a> {
+    /// The next file, `name` in the data folder (`content.db`, `index/<name>`), as it was before it was packed.
+    fn next(&mut self, name: &str) -> Result<Box<dyn Read + 'a>> {
+        Ok(match self {
+            Contents::Folder(dir) => Box::new(zstd::stream::read::Decoder::new(File::open(
+                dir.join(format!("{name}.zst")),
+            )?)?),
+            Contents::Archive(files) => {
+                let file = files
+                    .next()
+                    .ok_or_else(|| DataError::Check(format!("the archive has no {name}")))??;
+                let found = file.path()?.into_owned();
+                if found != Path::new(ARCHIVED).join(name) {
+                    return Err(DataError::Check(format!(
+                        "the archive has {} where {name} should be",
+                        found.display()
+                    )));
+                }
+                Box::new(file)
+            }
+        })
+    }
+}
+
+/// Writes `from` into `to`, telling `on` the bytes written so far; returns the sha256 of what was written.
+fn write_out(mut from: impl Read, to: &Path, mut on: impl FnMut(u64)) -> Result<String> {
     let mut out = BufWriter::new(File::create(to)?);
     let mut h = Sha256::new();
     let mut buf = vec![0u8; 1 << 20];
     let mut done = 0u64;
     loop {
-        let n = dec.read(&mut buf)?;
+        let n = from.read(&mut buf)?;
         if n == 0 {
             break;
         }
@@ -338,6 +426,77 @@ pub fn pack(db: &Path, index: &Path, out: &Path, level: i32, workers: u32) -> Re
     Ok(manifest)
 }
 
+/// The manifest of the data's archive, for [`ARCHIVE`]: what is in it, and the sums of what the first start makes of it,
+/// which is made here once, in the new folder `scratch`.
+///
+/// # Errors
+/// An archive that is not one of the data's, or `scratch` not written.
+pub fn describe(archive: &Path, scratch: &Path) -> Result<Manifest> {
+    let mut files = Vec::new();
+    for entry in open_archive(archive)?.entries()? {
+        let mut entry = entry?;
+        let name = entry
+            .path()?
+            .strip_prefix(ARCHIVED)
+            .ok()
+            .and_then(|p| p.to_str().map(str::to_owned))
+            .ok_or_else(|| DataError::Check("a file outside data/ in the archive".into()))?;
+        let mut h = Sha256::new();
+        let bytes = io::copy(&mut entry, &mut h)?;
+        files.push(PackedFile {
+            name,
+            bytes,
+            sha256: hex(&h.finalize()),
+        });
+    }
+    let mut files = files.into_iter();
+    let db = files
+        .next()
+        .filter(|f| f.name == CONTENT_DB)
+        .ok_or_else(|| DataError::Check(format!("{CONTENT_DB} is not first in the archive")))?;
+    let mut manifest = Manifest {
+        format: FORMAT,
+        content: PackedDb {
+            source_sha256: db.sha256.clone(),
+            bytes: db.bytes,
+            sha256: db.sha256,
+            // they are in it
+            indexes: Vec::new(),
+            tables: BTreeMap::new(),
+        },
+        index: files
+            .map(|f| match f.name.strip_prefix("index/") {
+                Some(name) => Ok(PackedFile {
+                    name: name.to_owned(),
+                    ..f
+                }),
+                None => Err(DataError::Check(format!("{} in the archive", f.name))),
+            })
+            .collect::<Result<_>>()?,
+        built: None,
+    };
+    fs::create_dir(scratch)?;
+    let _cleanup = Work(scratch.to_owned());
+    let db = scratch.join("tables.db");
+    let mut tar = open_archive(archive)?;
+    write_out(
+        Contents::Archive(tar.entries()?).next(CONTENT_DB)?,
+        &db,
+        |_| {},
+    )?;
+    manifest.content.tables = table_rows(&Connection::open(&db)?)?;
+    fs::remove_file(&db)?;
+    build_as(
+        &manifest,
+        &serde_json::to_vec(&manifest)?,
+        archive,
+        scratch,
+        |_| {},
+    )?;
+    manifest.built = Some(built_files(scratch)?);
+    Ok(manifest)
+}
+
 /// The files of the built data in `data` and their sums: `content.db`, then every file of `index/` by name.
 fn built_files(data: &Path) -> Result<Vec<BuiltFile>> {
     let mut paths = vec![(CONTENT_DB.to_owned(), data.join(CONTENT_DB))];
@@ -399,12 +558,25 @@ pub fn verify(data: &Path) -> Result<Verdict> {
     })
 }
 
+/// The manifest of the packed data in `packed`, as it is written.
+fn manifest_text(packed: &Path) -> io::Result<Cow<'static, [u8]>> {
+    if is_archive(packed) {
+        Ok(Cow::Borrowed(ARCHIVE_MANIFEST.as_bytes()))
+    } else {
+        fs::read(packed.join(MANIFEST)).map(Cow::Owned)
+    }
+}
+
 /// Reads the manifest of the packed data in `packed`.
 ///
 /// # Errors
 /// A missing or unreadable manifest, or one of another format.
 pub fn read_manifest(packed: &Path) -> Result<Manifest> {
-    let m: Manifest = serde_json::from_slice(&fs::read(packed.join(MANIFEST))?)?;
+    parse_manifest(&manifest_text(packed)?)
+}
+
+fn parse_manifest(text: &[u8]) -> Result<Manifest> {
+    let m: Manifest = serde_json::from_slice(text)?;
     if m.format != FORMAT {
         return Err(DataError::Check(format!(
             "manifest format {} (this app reads {FORMAT})",
@@ -420,10 +592,10 @@ pub fn read_manifest(packed: &Path) -> Result<Manifest> {
 /// read, a `stat` per file, the index's metadata and the header of `dict.bin`.
 #[must_use]
 pub fn is_built(packed: &Path, data: &Path) -> bool {
-    let (Ok(m), Ok(b)) = (fs::read(packed.join(MANIFEST)), fs::read(data.join(BUILT))) else {
+    let (Ok(m), Ok(b)) = (manifest_text(packed), fs::read(data.join(BUILT))) else {
         return false;
     };
-    if m != b {
+    if *m != b {
         return false;
     }
     let Ok(manifest) = serde_json::from_slice::<Manifest>(&m) else {
@@ -580,8 +752,19 @@ fn replace(from: &Path, to: &Path) -> Result<()> {
 /// # Errors
 /// Reading the packed data, writing `data`, or a file or table that differs from the manifest; `data` then holds no
 /// `built.json` of this manifest, and the next build starts again.
-pub fn build(packed: &Path, data: &Path, mut on: impl FnMut(Progress)) -> Result<()> {
-    let manifest = read_manifest(packed)?;
+pub fn build(packed: &Path, data: &Path, on: impl FnMut(Progress)) -> Result<()> {
+    let text = manifest_text(packed)?;
+    build_as(&parse_manifest(&text)?, &text, packed, data, on)
+}
+
+/// [`build`], of the packed data that `manifest` describes; `text` is what `built.json` keeps of it.
+fn build_as(
+    manifest: &Manifest,
+    text: &[u8],
+    packed: &Path,
+    data: &Path,
+    mut on: impl FnMut(Progress),
+) -> Result<()> {
     fs::create_dir_all(data)?;
     // one build at a time in a folder: the lock is held until the end (it goes with the file when this returns)
     let lock = File::create(data.join(LOCK))?;
@@ -610,7 +793,14 @@ pub fn build(packed: &Path, data: &Path, mut on: impl FnMut(Progress)) -> Result
         done: 0,
         total,
     });
-    let sha = decompress(&packed.join(format!("{CONTENT_DB}.zst")), &db, |done| {
+    let mut tar;
+    let mut packed_files = if is_archive(packed) {
+        tar = open_archive(packed)?;
+        Contents::Archive(tar.entries()?)
+    } else {
+        Contents::Folder(packed)
+    };
+    let sha = write_out(packed_files.next(CONTENT_DB)?, &db, |done| {
         on(Progress {
             step: Step::Content,
             done,
@@ -656,8 +846,8 @@ pub fn build(packed: &Path, data: &Path, mut on: impl FnMut(Progress)) -> Result
         total,
     });
     for f in &manifest.index {
-        let from = packed.join(INDEX_DIR).join(format!("{}.zst", f.name));
-        let sha = decompress(&from, &work.join(INDEX_DIR).join(&f.name), |done| {
+        let from = packed_files.next(&format!("{INDEX_DIR}/{}", f.name))?;
+        let sha = write_out(from, &work.join(INDEX_DIR).join(&f.name), |done| {
             on(Progress {
                 step: Step::Search,
                 done: before + done,
@@ -728,7 +918,7 @@ pub fn build(packed: &Path, data: &Path, mut on: impl FnMut(Progress)) -> Result
     replace(&work.join(INDEX_DIR), &data.join(INDEX_DIR))?;
     sync_dir(data)?;
     let tmp = data.join(format!("{BUILT}.tmp"));
-    fs::copy(packed.join(MANIFEST), &tmp)?;
+    fs::write(&tmp, text)?;
     sync_file(&tmp)?;
     fs::rename(&tmp, data.join(BUILT))?;
     sync_dir(data)?;
@@ -1170,6 +1360,91 @@ mod tests {
         assert!(!is_built(&packed, &data));
         build(&packed, &data, |_| {}).unwrap();
         assert_eq!(verify(&data).unwrap(), Verdict::Matches);
+    }
+
+    /// The files of a source as the release's archive has them (scripts/data-archive.sh), in the order given.
+    fn archive(dir: &Path, files: &[(&str, &Path)]) -> PathBuf {
+        let to = dir.join("talib-data.tar.zst");
+        let mut tar = tar::Builder::new(zstd::Encoder::new(File::create(&to).unwrap(), 3).unwrap());
+        for (name, file) in files {
+            tar.append_path_with_name(file, name).unwrap();
+        }
+        tar.into_inner().unwrap().finish().unwrap();
+        to
+    }
+
+    #[test]
+    fn a_build_of_the_archive_is_as_its_manifest_says() {
+        let dir = tempfile::tempdir().unwrap();
+        let (db, index) = source(dir.path());
+        let meta = index.join("meta.json");
+        let packed = archive(
+            dir.path(),
+            &[("data/content.db", &db), ("data/index/meta.json", &meta)],
+        );
+        assert!(is_archive(&packed) && is_there(&packed));
+        let scratch = dir.path().join("scratch");
+        let m = describe(&packed, &scratch).unwrap();
+        assert!(!scratch.exists(), "nothing is left of the first start made");
+        assert_eq!(m.content.source_sha256, sha256_file(&db).unwrap());
+        assert_eq!(m.content.tables["node"], 500);
+        assert!(m.content.indexes.is_empty(), "they are in it");
+        assert_eq!(m.built.as_ref().unwrap().len(), 2);
+
+        let data = dir.path().join("data");
+        let text = serde_json::to_vec(&m).unwrap();
+        build_as(&m, &text, &packed, &data, |_| {}).unwrap();
+        assert_eq!(rows_of(&data.join(CONTENT_DB)), rows_of(&db));
+        assert_eq!(
+            fs::read(data.join(INDEX_DIR).join("meta.json")).unwrap(),
+            fs::read(&meta).unwrap()
+        );
+        assert_eq!(fs::read(data.join(BUILT)).unwrap(), text);
+        assert_eq!(verify(&data).unwrap(), Verdict::Matches);
+
+        // files in another order, or one missing, are not the archive described
+        for other in [
+            vec![
+                ("data/index/meta.json", meta.as_path()),
+                ("data/content.db", &db),
+            ],
+            vec![("data/content.db", &db)],
+        ] {
+            let packed = archive(dir.path(), &other);
+            let e = build_as(&m, &text, &packed, &data, |_| {}).unwrap_err();
+            assert!(matches!(e, DataError::Check(_)), "{e}");
+            assert!(!data.join(BUILT).exists());
+        }
+        // nor is a file cut short
+        let whole = fs::read(archive(dir.path(), &[("data/content.db", &db)])).unwrap();
+        fs::write(&packed, &whole[..whole.len() / 2]).unwrap();
+        assert!(build_as(&m, &text, &packed, &data, |_| {}).is_err());
+        assert!(!is_whole(&packed));
+    }
+
+    // the manifest in the app is that of the archive data/SOURCE.md names
+    #[test]
+    fn the_archives_manifest_is_of_the_data_published() {
+        let source = include_str!("../../../data/SOURCE.md");
+        assert!(source.contains(&format!("'{}  {}'", ARCHIVE.sha256, ARCHIVE.name)));
+        assert!(ARCHIVE.url.ends_with(ARCHIVE.name) && source.contains(ARCHIVE.url));
+        let m = read_manifest(Path::new(ARCHIVE.name)).unwrap();
+        let mut files = vec![(m.content.sha256.clone(), format!("data/{CONTENT_DB}"))];
+        files.extend(
+            m.index
+                .iter()
+                .map(|f| (f.sha256.clone(), format!("data/index/{}", f.name))),
+        );
+        let named: Vec<(String, String)> = source
+            .lines()
+            .filter_map(|l| l.trim().split_once("  data/"))
+            .map(|(sum, name)| (sum.to_owned(), format!("data/{name}")))
+            .collect();
+        assert_eq!(files, named);
+        assert!(room(&m).unwrap() > m.content.bytes);
+        // not fetched yet: it is not there, and nothing is built
+        assert!(!is_there(Path::new("/nowhere/talib-data-1.tar.zst")));
+        assert!(!is_built(Path::new(ARCHIVE.name), Path::new("/nowhere")));
     }
 
     fn compress_bytes(bytes: &[u8], to: &Path) {

@@ -777,7 +777,9 @@ impl AppState {
         let Ok(manifest) = data::read_manifest(packed) else {
             return;
         };
-        if manifest.built.is_none() {
+        // on a phone (data::ARCHIVE) the build's own check is the one there is, and what SQLite finds as it reads: 1.4 GB
+        // read at every start take a phone's battery, and its flash seconds in which the first screens wait
+        if manifest.built.is_none() || data::is_archive(packed) {
             return;
         }
         lock(&self.0.integrity).shown = Some(Integrity {
@@ -1005,7 +1007,7 @@ impl AppState {
                 "nothing to build: content.db is given (TALIB_CONTENT_DB)".into(),
             ));
         };
-        if !packed.join(data::MANIFEST).is_file() {
+        if !data::is_there(&packed) {
             return Err(ApiError::Setup(format!(
                 "the packed data is missing: {}",
                 packed.display()
@@ -1060,6 +1062,14 @@ impl AppState {
                 Err(p) => Err((format!("the build stopped: {}", panic_message(&*p)), false)),
             };
             state.after_build(&outcome);
+            // the archive a phone fetched (data::ARCHIVE) is of no more use, or is not the one published: it is fetched
+            // again then. A build that had not the room, say, finds it there when it is tried again
+            if data::is_archive(&packed)
+                && (outcome.is_ok() || !data::is_whole(&packed))
+                && let Err(e) = std::fs::remove_file(&packed)
+            {
+                eprintln!("{}: {e}", packed.display());
+            }
             {
                 let mut s = lock(&state.0.setup);
                 match outcome {
