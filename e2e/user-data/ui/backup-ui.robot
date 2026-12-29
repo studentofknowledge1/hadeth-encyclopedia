@@ -64,6 +64,23 @@ A Restore Is Undone
     Show    /books
     Wait For Absent    books-recent
 
+The File Of Before A Restore Is A Backup
+    [Documentation]    The file that the screen names after a restore is opened as any other: the way back once the app was
+    ...    closed, and «تراجع» gone with it.
+    ${path}=    Save A Backup
+    ${before}=    The User Data
+    Choose The File    ${path}
+    Press    backup-restore
+    Wait For    backup-undo
+    ${kept}=    The File Named In    backup-restored
+    Empty The App
+    Reload On The Backup
+    Choose The File    ${kept}
+    Press    backup-restore
+    Wait For    backup-undo
+    ${now}=    The User Data
+    Should Be Equal    ${now}    ${before}
+
 Cancelled Nothing Changes
     ${path}=    Save A Backup
     Empty The App
