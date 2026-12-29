@@ -3,7 +3,7 @@ resolver = "3"
 members = ["app/src-tauri", "crates/talib-core", "crates/talib-cli", "crates/talib-mapped", "crates/talib-api"]
 
 [workspace.package]
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 license = "GPL-3.0-only"
 rust-version = "1.99"

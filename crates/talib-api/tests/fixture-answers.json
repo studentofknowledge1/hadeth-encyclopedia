@@ -920,7 +920,7 @@
     "user": true,
     "user_error": null,
     "user_newer": false,
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "/v1/subjects": [
     {
@@ -1459,7 +1459,7 @@
       }
     ],
     "integrity": null,
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "/v1/trees/relation-types/children?parent=0": [
     {
