@@ -3,11 +3,13 @@
 # «Talib Android key», the key itself its attachment talib-android.p12, and the key's password the entry's.
 #   scripts/sign-android.sh <database.kdbx> <unsigned.apk> <SHA256SUMS>   # writes the APK without «-unsigned» beside it
 # KeePassXC asks for the database's password by itself, twice: for the key's file, then for its password. This script never has
-# it. The file is only in a folder of memory ($XDG_RUNTIME_DIR) that nobody else may open, gone at the end however it ends; the
-# password goes from KeePassXC straight to apksigner, which runs in the container of packaging/android without a network. The
-# APK is given only when its sum was right and it bears the certificate below (another for a trial: TALIB_CERTIFICATE).
+# it. Both go from KeePassXC straight into the container of packaging/android, and neither is a file on this machine: the
+# container has no network, writes nowhere but in its own memory, which is never swapped to a disk, and goes with all of it when it
+# ends, at the latest after ten minutes, also when this script is killed. The APK is given only when its sum was right, it
+# bears the certificate below (another for a trial: TALIB_CERTIFICATE), and it is the unsigned one and a signature, no byte
+# more (scripts/apk-same.py).
 set -euo pipefail
-[ $# = 3 ] || { sed -n '2,8s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+[ $# = 3 ] || { sed -n '2,11s/^# \{0,1\}//p' "$0" >&2; exit 2; }
 database="$(realpath -e "$1")" apk="$(realpath -e "$2")" sums="$(realpath -e "$3")"
 cd "$(dirname "$0")/.."
 entry='Talib Android key' attachment=talib-android.p12
@@ -18,44 +20,66 @@ name="${apk##*/}"
 signed="${apk%-unsigned.apk}.apk"
 [ ! -e "$signed" ] || { echo "$signed is there already" >&2; exit 1; }
 command -v keepassxc-cli > /dev/null || { echo "keepassxc-cli is missing: it comes with KeePassXC" >&2; exit 1; }
-: "${XDG_RUNTIME_DIR:?no folder of memory to hold the key in}"
-[ "$(stat --file-system --format=%T "$XDG_RUNTIME_DIR")" = tmpfs ] || { echo "$XDG_RUNTIME_DIR is not in memory" >&2; exit 1; }
-
-sum="$(sha256sum "$apk" | cut -c1-64)"
-grep -qxF -- "$sum  $name" "$sums" || { echo "FAILED: $name has not the sum that ${sums##*/} says" >&2; exit 1; }
 image="$(scripts/build-android.sh --image build)"
 
-umask 077
-room="$(mktemp -d "$XDG_RUNTIME_DIR/talib-sign.XXXXXX")"
+room="$(mktemp -d)"
 box="talib-sign-$$"
 # shellcheck disable=SC2329  # the trap calls it
 clear() {
   trap '' INT TERM HUP
   docker rm --force "$box" > /dev/null 2>&1 || true
-  rm -f -- "$room/key/$attachment" "$room/out/signed.apk"
-  rmdir -- "$room/key" "$room/out" "$room"
+  rm -f -- "$room/unsigned.apk" "$room/signed.apk" "$signed.part"
+  rmdir -- "$room" || true
 }
 trap clear EXIT
-trap 'exit 130' INT TERM HUP
-mkdir "$room/key" "$room/out"
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
-# in <command…>: in the container, which sees the APK, the key and the folder of what it writes, and no network
+# the sum is of the copy that is signed: nothing can come in its place in between
+cp -- "$apk" "$room/unsigned.apk"
+sum="$(sha256sum "$room/unsigned.apk" | cut -c1-64)"
+grep -qxF -- "$sum  $name" "$sums" || { echo "FAILED: $name has not the sum that ${sums##*/} says" >&2; exit 1; }
+
+# in_box <APK> <command…>: in the container, which sees that APK alone and writes only in its memory
 in_box() {
-  docker run --rm --interactive --init --name "$box" --network none --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
-    --volume "$apk:/unsigned.apk:ro" --volume "$room/key:/key:ro" --volume "$room/out:/out" --env HOME=/tmp "$image" "$@"
+  local seen="$1"
+  shift
+  docker run --rm --interactive --init --name "$box" --network none --cap-drop ALL --security-opt no-new-privileges \
+    --user "$(id -u):$(id -g)" --read-only --tmpfs /tmp:mode=1777,size=512m --env HOME=/tmp --memory 2g --memory-swap 2g \
+    --ulimit core=0 --log-driver none --volume "$seen:/given.apk:ro" "$image" timeout 600 "$@"
 }
 
-echo "== the key's file, from $entry" >&2
-keepassxc-cli attachment-export "$database" "$entry" "$attachment" "$room/key/$attachment"
-echo "== its password" >&2
-keepassxc-cli show --show-protected --attributes Password "$database" "$entry" \
-  | in_box apksigner sign --ks "/key/$attachment" --ks-type PKCS12 --ks-pass stdin --out /out/signed.apk --v4-signing-enabled false /unsigned.apk \
-  > /dev/null   # it asks aloud for the password that it is given
-rm -f -- "$room/key/$attachment"
+swap="$(in_box "$room/unsigned.apk" cat /sys/fs/cgroup/memory.swap.max < /dev/null)" || true
+[ "$swap" = 0 ] || { echo "docker cannot keep a container out of the swap here (it needs cgroup v2): the key could reach the disk" >&2; exit 1; }
 
-found="$(in_box apksigner verify --print-certs /out/signed.apk < /dev/null | sed -n 's/^.*certificate SHA-256 digest: \([0-9a-f]\{64\}\)$/\1/p' | sort -u)"
+# in the container, which expands it. The first scheme would put files in the package, and only Android 6 and before ask for it
+# shellcheck disable=SC2016
+sign='
+  umask 077
+  IFS= read -r key
+  base64 --decode <<< "$key" > /tmp/key.p12
+  unset key
+  apksigner sign --ks /tmp/key.p12 --ks-type PKCS12 --ks-pass stdin --alignment-preserved true \
+    --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+    --out /tmp/signed.apk /given.apk > /dev/null   # it asks aloud for the password that it is given
+  rm /tmp/key.p12
+  cat /tmp/signed.apk'
+# the key's file is the first line, in base64, and its password the second, which apksigner reads itself
+{
+  echo "== the key's file, from $entry" >&2
+  # its own --stdout writes the bytes as text, and spoils them; what it says goes to the screen
+  { keepassxc-cli attachment-export "$database" "$entry" "$attachment" /dev/fd/3 3>&1 >&2; } | base64 --wrap 0
+  echo
+  echo "== its password" >&2
+  keepassxc-cli show --show-protected --attributes Password "$database" "$entry"
+} | in_box "$room/unsigned.apk" bash -euo pipefail -c "$sign" > "$room/signed.apk"
+
+python3 -I scripts/apk-same.py "$room/unsigned.apk" "$room/signed.apk"
+found="$(in_box "$room/signed.apk" apksigner verify --print-certs /given.apk < /dev/null | sed -n 's/^.*certificate SHA-256 digest: \([0-9a-f]\{64\}\)$/\1/p' | sort -u)"
 [ "$found" = "$expected" ] || { echo "FAILED: signed with another key: ${found:-none}, not $expected; nothing is given" >&2; exit 1; }
-install -m 644 "$room/out/signed.apk" "$signed.part"
-mv "$signed.part" "$signed"
+install -m 644 "$room/signed.apk" "$signed.part"
+mv --no-clobber -- "$signed.part" "$signed"
+[ ! -e "$signed.part" ] || { echo "$signed is there already" >&2; exit 1; }
 echo "signed: $signed"
 sha256sum "$signed"

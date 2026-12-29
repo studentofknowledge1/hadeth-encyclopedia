@@ -56,7 +56,9 @@ fetches the archive of `data-1` at its first start. The lowest version is Androi
 `app/src-tauri/gen/android/app/build.gradle.kts`).
 
 Android installs only signed packages, and an update only when it has the same signature. `scripts/sign-android.sh` signs with
-the release key, which is in a KeePassXC database and never on GitHub. To try a build in the emulator, no key is needed:
+the release key, which is in a KeePassXC database and never on GitHub. The key is never a file on the machine: it goes from
+KeePassXC into the container's memory. `scripts/apk-same.py` then checks, outside the container, that the signed package is the
+unsigned one and a signature, and nothing else. To try a build in the emulator, no key is needed:
 
 ```sh
 scripts/build-android.sh --test      # signed with a throwaway key

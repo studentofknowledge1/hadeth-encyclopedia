@@ -6,7 +6,9 @@
 # into the app but the NDK's own start-up code. Every one of them has its version in its name; those that sdkmanager gives only as
 # "the latest" are fetched by their file's name and checked. The command line tools are of the last kind that does the work itself:
 # the later ones fetch another program at each run, and tell Google what was run.
-FROM node:22-trixie-slim AS build
+# The release key passes through this image (scripts/sign-android.sh), so what it starts from is named by its sum too, and Rust's
+# installer is checked. Debian's packages have their own signatures, and are of the day the image is made.
+FROM node:22-trixie-slim@sha256:45721e27b64d8e502e2f73c1662ecc4ec1e21da6c750402cbff7b508b4e42298 AS build
 ARG RUST
 ARG COMMAND_LINE_TOOLS=13114758 COMMAND_LINE_TOOLS_SHA256=7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee
 ARG PLATFORM_TOOLS=37.0.3 PLATFORM_TOOLS_SHA256=214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1
@@ -27,8 +29,12 @@ RUN mkdir -p $ANDROID_HOME/cmdline-tools && cd /tmp \
       "build-tools;$BUILD_TOOLS" "ndk;$NDK" > /dev/null \
  && chmod -R a+rX $ANDROID_HOME   # the NDK comes as its owner's alone, and the build is not root's
 ENV RUSTUP_HOME=/opt/rustup
-RUN curl -fsS https://sh.rustup.rs | CARGO_HOME=/opt/cargo sh -s -- -y --no-modify-path --profile minimal \
-      --default-toolchain "$RUST" --target aarch64-linux-android --target x86_64-linux-android
+ARG RUSTUP=1.29.4 RUSTUP_SHA256=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
+RUN cd /tmp && curl -fsS -O https://static.rust-lang.org/rustup/archive/$RUSTUP/x86_64-unknown-linux-gnu/rustup-init \
+ && printf '%s  rustup-init\n' "$RUSTUP_SHA256" | sha256sum --check && chmod +x rustup-init \
+ && CARGO_HOME=/opt/cargo ./rustup-init -y --no-modify-path --profile minimal \
+      --default-toolchain "$RUST" --target aarch64-linux-android --target x86_64-linux-android \
+ && rm rustup-init
 ENV RUSTUP_TOOLCHAIN=$RUST \
     PATH=/opt/cargo/bin:$ANDROID_HOME/build-tools/$BUILD_TOOLS:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
 
