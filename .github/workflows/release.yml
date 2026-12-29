@@ -25,7 +25,7 @@ on:
       mac:
         description: The Mac to build and try on (macos-15 is Apple Silicon, and GitHub often has none free; the package is for both either way)
         type: choice
-        options: [macos-15-intel, macos-15]
+        options: [macos-15-intel, macos-15, macos-latest, macos-26-intel, macos-26]
         default: macos-15-intel
 
 permissions:
