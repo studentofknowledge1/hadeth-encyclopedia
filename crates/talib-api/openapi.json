@@ -6247,7 +6247,7 @@
         "tags": [
           "scholars"
         ],
-        "summary": "The hadith texts that show a topic.",
+        "summary": "The texts of a topic, each once: those listed for it and those that define it.",
         "operationId": "get_topic_hits",
         "parameters": [
           {

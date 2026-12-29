@@ -353,7 +353,7 @@ pub async fn topic_sayings(
     ))
 }
 
-/// The hadith texts that show a topic.
+/// The texts of a topic, each once: those listed for it and those that define it.
 #[utoipa::path(get, path = "/v1/topics/{topic}/hits", operation_id = "get_topic_hits", tag = "scholars",
     params(Topic), responses((status = 200, description = "Node ids", body = [i64]), ReadErrors))]
 pub async fn topic_hits(

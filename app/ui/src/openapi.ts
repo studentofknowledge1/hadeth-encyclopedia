@@ -1711,7 +1711,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The hadith texts that show a topic. */
+        /** The texts of a topic, each once: those listed for it and those that define it. */
         get: operations["get_topic_hits"];
         put?: never;
         post?: never;

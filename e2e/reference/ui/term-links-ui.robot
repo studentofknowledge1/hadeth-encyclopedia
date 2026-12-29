@@ -189,6 +189,17 @@ Every Definition Named Is In Its Text
         END
     END
 
+An Entry Has The Texts That Define Its Term
+    [Documentation]    «المرسل»: the data lists مقدمة ابن الصلاح alone for it; نخبة الفكر and فتح المغيث define it too.
+    Show Fresh    /reference/terms/23
+    The Entry Should Be Shown    23    المرسل
+    ${texts: list}=    Api Get    /v1/topics/23/hits
+    Lists Should Be Equal    ${texts}    ${{ [746347, 746610, 832698, 832738] }}
+    Number Should Be    nodes-total    4
+    Page Should Contain    نخبة الفكر
+    Page Should Contain    فتح المغيث
+    Capture Page Screenshot    term-links-entry-texts.png
+
 
 *** Keywords ***
 Show The Ruling Of

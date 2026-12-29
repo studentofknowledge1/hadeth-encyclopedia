@@ -4,6 +4,7 @@
 use rusqlite::Connection;
 
 use crate::criticism::SayRef;
+use crate::markup_index;
 
 /// A topic (node of the expression tree) with the text a scholar's saying is about, one per (node, text).
 pub fn topics_of_scholar(
@@ -78,11 +79,30 @@ pub fn scholars_of_topics(conn: &Connection) -> rusqlite::Result<Vec<(i64, i64)>
         .collect()
 }
 
-/// The hits of a topic (hadith texts that show it), one per row.
+/// The element that encloses what a book says a term is: `<شرح_مصطلح ربط=" 54 ">`, a list of terms.
+const DEFINITION_TAG: &str = "شرح_مصطلح";
+
+/// The texts of a topic, each once, in id order: those the data lists for it, and those whose markup defines it (the
+/// list lacks 93 of these, over 55 topics).
+///
+/// # Errors
+/// [`rusqlite::Error`] when reading fails.
 pub fn hits(conn: &Connection, topic_node: i64) -> rusqlite::Result<Vec<i64>> {
-    conn.prepare("SELECT hit_id FROM expression_hit WHERE topic_node_id = ?1 ORDER BY hit_id")?
+    let mut nodes: Vec<i64> = conn
+        .prepare("SELECT hit_id FROM expression_hit WHERE topic_node_id = ?1")?
         .query_map([topic_node], |r| r.get(0))?
-        .collect()
+        .collect::<rusqlite::Result<_>>()?;
+    for in_list in [false, true] {
+        nodes.extend(markup_index::nodes(
+            conn,
+            DEFINITION_TAG,
+            in_list,
+            topic_node,
+        )?);
+    }
+    nodes.sort_unstable();
+    nodes.dedup();
+    Ok(nodes)
 }
 
 /// The service texts a controversy of a hadith points to (distinct, in id order).

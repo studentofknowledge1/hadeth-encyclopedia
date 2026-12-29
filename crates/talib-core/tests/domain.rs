@@ -432,6 +432,29 @@ fn the_scholars_of_the_topics_are_counted() {
 }
 
 #[test]
+fn a_topic_has_the_texts_listed_for_it_and_those_that_define_it_once_each() {
+    let conn = db();
+    conn.execute_batch(
+        "INSERT INTO expression_hit (topic_node_id, hit_id) VALUES (5, 20), (5, 10), (5, 10), (6, 40);",
+    )
+    .unwrap();
+    // alone, and in a list of terms (`ربط=" 5 "`)
+    for (tag, in_list, nodes) in [
+        ("شرح_مصطلح", false, vec![15]),
+        ("شرح_مصطلح", true, vec![20, 30]),
+        ("مصطلح", true, vec![50]),
+    ] {
+        conn.execute(
+            "INSERT INTO markup_link (tag, in_list, link, nodes) VALUES (?1, ?2, 5, ?3)",
+            rusqlite::params![tag, in_list, talib_core::packed::pack_ids(&nodes).unwrap()],
+        )
+        .unwrap();
+    }
+    assert_eq!(expressions::hits(&conn, 5).unwrap(), [10, 15, 20, 30]);
+    assert_eq!(expressions::hits(&conn, 6).unwrap(), [40]);
+}
+
+#[test]
 fn the_hadith_with_a_compound_matn_are_listed_once() {
     let conn = db();
     conn.execute_batch(
