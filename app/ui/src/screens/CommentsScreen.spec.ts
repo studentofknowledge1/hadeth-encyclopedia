@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, USER_NEWER } from "../api";
+import { type Backup, restored } from "../backup";
 import { app } from "../store";
 import { byId, mountScreen, notFound, choose, optionsOf } from "../test-helpers";
 import CommentsScreen from "./CommentsScreen.vue";
 
+const on = vi.hoisted(() => ({ android: false }));
 const userExport = vi.fn();
 const addCategory = vi.fn();
 const addComment = vi.fn();
@@ -27,6 +29,9 @@ vi.mock("../api", async (original) => ({
   ...(await original<typeof import("../api")>()),
   get: (path: string) => (path === "/v1/user/export" ? userExport() : Promise.resolve([])),
   post: (path: string, body: unknown) => posts[path]?.(body) ?? Promise.reject(new Error(path)),
+  get ANDROID() {
+    return on.android;
+  },
 }));
 
 const empty = { categories: [], comments: [], scopes: [] };
@@ -353,5 +358,27 @@ describe("CommentsScreen", () => {
     submit(w.find(byId("comments-scope-rename")).element);
     await settle();
     expect(updateScope).toHaveBeenCalledWith({ id: 2, name: "مجال الأصل", book_kind: 1, definition: "<Book ID='3'/>" });
+  });
+
+  it("after a restore says where the data of before are, and on Android, where nobody can open that place, until when to undo", async () => {
+    const path = "/data/user/0/talib/backups/before-restore.json";
+    const said = async (android: boolean, before: Backup | null): Promise<string> => {
+      on.android = android;
+      restored.value = { kept: path, before };
+      const w = await mountScreen(CommentsScreen);
+      await w.find(byId("comments-tab-backup")).trigger("click");
+      on.android = false;
+      const text = w.find(byId("backup-restored")).text();
+      restored.value = null;
+      return text;
+    };
+    const before = {} as Backup;
+    expect(await said(false, before)).toContain(path);
+    expect(await said(false, null)).toContain(path);
+    const phone = await said(true, before);
+    expect(phone).not.toContain(path);
+    expect(phone).toContain("تراجع");
+    expect(phone).toContain("لك أن تتراجع ما لم تغلق البرنامج.");
+    expect(await said(true, null)).toBe("عادت بياناتك كما كانت قبل الاستعادة.");
   });
 });

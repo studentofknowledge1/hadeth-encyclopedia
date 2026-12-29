@@ -8,6 +8,7 @@ import { computed, nextTick, onMounted, ref } from "vue";
 import { ApiError, get, orNull, post, saveFile, USER_NEWER, type Schemas } from "../api";
 import { filterable, filterBy } from "../arabic";
 import { type Backup, backupNow, dayOf, fileName, readBackup, restoreBackup, restored, undoRestore } from "../backup";
+import { ANDROID } from "../phone";
 import { ar, num } from "../prefs";
 import { app, clearError, guarded } from "../store";
 import CategorySheet from "./CategorySheet.vue";
@@ -702,7 +703,18 @@ onMounted(async () => {
               تراجع
             </button>
           </p>
-          <p class="muted">
+          <!-- on Android nobody can open the app's own folder: its path would help no one -->
+          <p
+            v-if="ANDROID && restored.before"
+            class="muted"
+            data-robotframework-id="backup-undo-until"
+          >
+            لك أن تتراجع ما لم تغلق البرنامج.
+          </p>
+          <p
+            v-if="!ANDROID"
+            class="muted"
+          >
             {{ restored.before ? "بياناتك السابقة محفوظة في:" : "وما استُعيد محفوظ في:" }} <bdi
               class="path"
               dir="ltr"
