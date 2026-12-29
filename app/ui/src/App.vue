@@ -29,6 +29,8 @@ import ContextMenu from "./screens/ContextMenu.vue";
 import NarratorCard from "./screens/NarratorCard.vue";
 import { closeRefCard } from "./refCard";
 import ReferenceCard from "./screens/ReferenceCard.vue";
+import TermCard from "./screens/TermCard.vue";
+import { closeTermCard } from "./termCard";
 import ModalDialog from "./screens/ModalDialog.vue";
 import ReportProblem from "./screens/ReportProblem.vue";
 import { fetching } from "./phone";
@@ -223,6 +225,7 @@ watch(() => [route.value.name, ...route.value.params].join("/"), () => {
   clearError();
   closeCard();
   closeRefCard();
+  closeTermCard();
 });
 
 /** The side menu, folded once the person works in the page (nav.ts, work.ts). */
@@ -449,6 +452,7 @@ onMounted(() => {
         </div>
         <NarratorCard />
         <ReferenceCard />
+        <TermCard />
         <ContextMenu />
         <TabBar v-if="!app.setup && !fetching" />
         <div

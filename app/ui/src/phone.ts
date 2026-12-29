@@ -9,6 +9,7 @@ import { card, closeCard } from "./narratorCard";
 import { closeRefCard, refCard } from "./refCard";
 import { back, moveTabs } from "./router";
 import { app } from "./store";
+import { closeTermCard, termCard } from "./termCard";
 import { canBack, closeTab, HOME, showTab, tabs } from "./tabs";
 
 export { ANDROID };
@@ -92,6 +93,10 @@ export function stepOut(): boolean {
   const dialog = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")].at(-1);
   if (dialog) {
     dialog.close();
+    return true;
+  }
+  if (termCard.term !== null) {
+    closeTermCard();
     return true;
   }
   if (card.id !== null) {

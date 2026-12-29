@@ -74,6 +74,20 @@ export function plainLines(content: string): string {
     .trim();
 }
 
+/** The numbers of an element's `ربط`: one, or a list (`ربط=" 71 72 73 "`). */
+export const linksOf = (el: Element): number[] => (el.getAttribute("ربط") ?? "").split(/[^0-9]+/).filter(Boolean).map(Number);
+
+/** The markup inside each element `tag` that carries `link`, as the text has them; one inside another is part of it. */
+export function inside(content: string, tag: string, link: number): string[] {
+  const doc = new DOMParser().parseFromString(`<r>${content}</r>`, "text/xml");
+  if (doc.getElementsByTagName("parsererror").length > 0) return [];
+  const found = Array.from(doc.getElementsByTagName(tag)).filter((el) => linksOf(el).includes(link));
+  const write = new XMLSerializer();
+  return found
+    .filter((el) => !found.some((other) => other !== el && other.contains(el)))
+    .map((el) => Array.from(el.childNodes, (n) => write.serializeToString(n)).join(""));
+}
+
 export function pieces(content: string | null): Piece[] {
   if (content === null || content === "") return [];
   if (!content.includes("<")) return [{ text: plainText(content) }];

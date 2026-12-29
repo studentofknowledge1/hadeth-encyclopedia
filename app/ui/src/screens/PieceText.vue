@@ -6,7 +6,7 @@
 import { defineComponent, h, nextTick, onBeforeUnmount, type PropType, ref, type VNode } from "vue";
 import { get, type Schemas } from "../api";
 import { latest } from "../latest";
-import { isHidden, plainLines } from "../markup";
+import { isHidden, linksOf, plainLines } from "../markup";
 import { ar, num } from "../prefs";
 import { guarded } from "../store";
 import { open } from "../router";
@@ -26,9 +26,10 @@ type TextNode = Schemas["ServiceText"];
  *  of the hadith sciences: «قول_عالم», the only tag of all 269 such passages): a reference opens the text with
  *  the saying's element marked by its link (`passages`). A matn of the same text can carry the same number, so a matn
  *  is marked only for a link no saying of the text carries: the passage a service text gives on a hadith
- *  (`hadith_service.reserve`) is a matn, the only element with its link (all 355,424 found). Other tags are never
- *  marked. */
-const PASSAGE_TAGS = new Set(["نقد", "قول", "رتبة", "نقد_الراوي", "قول_عالم"]);
+ *  (`hadith_service.reserve`) is a matn, the only element with its link (all 355,424 found). The
+ *  definition of a term («شرح_مصطلح», by the term's number, alone or in a list) is one, opened from the term's card.
+ *  Other tags are never marked. */
+const PASSAGE_TAGS = new Set(["نقد", "قول", "رتبة", "نقد_الراوي", "قول_عالم", "شرح_مصطلح"]);
 const MATN = "متن";
 
 function link(el: Element): number | undefined {
@@ -235,9 +236,9 @@ export default defineComponent({
 
     /** An element, inside a mark when it is a passage asked for. */
     function element(el: Element): (VNode | string)[] {
-      const id = link(el);
-      const shown = drawn(el, id);
-      if (id === undefined || !props.passages.includes(id)) return shown;
+      const shown = drawn(el, link(el));
+      const id = props.passages.length === 0 ? undefined : linksOf(el).find((l) => props.passages.includes(l));
+      if (id === undefined) return shown;
       if (!PASSAGE_TAGS.has(el.tagName) && !(el.tagName === MATN && !sayings.has(id))) return shown;
       return [h("span", { class: "passage", "data-robotframework-id": "viewer-passage", "data-link": id }, shown)];
     }
@@ -335,8 +336,7 @@ export default defineComponent({
       sayings = new Set();
       if (props.passages.length > 0) {
         for (const e of Array.from(doc.documentElement.getElementsByTagName("*"))) {
-          const id = PASSAGE_TAGS.has(e.tagName) ? link(e) : undefined;
-          if (id !== undefined && props.passages.includes(id)) sayings.add(id);
+          if (PASSAGE_TAGS.has(e.tagName)) for (const id of linksOf(e)) if (props.passages.includes(id)) sayings.add(id);
         }
       }
       paragraphs(doc);

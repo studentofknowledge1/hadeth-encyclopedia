@@ -23,4 +23,10 @@ describe("the terms in a scholar's words", () => {
     for (const text of ["متروك منكر الحديث", "ليث مضطرب الحديث", "اختلط عليه الأمر", "خلط فيه الراوي", "قراءة شاذة", "مجهول", "دخل الأندلس", "النهي عن المنكر", "صدوق يهم", "صحيح حسن", "موضوعه الصلاة"])
       expect(terms(text), text).toEqual([]);
   });
+
+  it("has the texts that define each, and shows «مجهول العين» and «مجهول الحال» from Ibn Hajar's alone", () => {
+    for (const t of TERMS) expect([...t.defs], t.name).toEqual([...new Set(t.defs)].sort((a, b) => a - b));
+    expect(TERMS.filter((t) => t.defs.length === 0)).toEqual([]);
+    expect(TERMS.filter((t) => t.node === 37 || t.node === 38).map((t) => t.defs)).toEqual([[746634], [746634]]);
+  });
 });

@@ -12,6 +12,7 @@ import { type Fetch, fetching, stepOut, untilHere } from "./phone";
 import { go, open } from "./router";
 import FetchScreen from "./screens/FetchScreen.vue";
 import { activePath, resetTabs, tabs } from "./tabs";
+import { termCard } from "./termCard";
 
 const MB = 2 ** 20;
 const none: Fetch = { state: "none", done: 0, total: 600 * MB, why: null, needed: 2048 * MB, free: 4096 * MB };
@@ -45,8 +46,13 @@ describe("the phone's Back", () => {
     const dialog = document.querySelector("dialog") as HTMLDialogElement;
     dialog.showModal();
     card.id = 7;
+    termCard.term = 56;
     expect(stepOut()).toBe(true);
     expect(dialog.open).toBe(false);
+    // the card of a term in the narrator's grade, then his
+    expect(stepOut()).toBe(true);
+    expect(termCard.term).toBeNull();
+    expect(card.id).toBe(7);
     expect(stepOut()).toBe(true);
     expect(card.id).toBeNull();
     expect(activePath()).toBe("/settings");

@@ -57,7 +57,9 @@ watch(
   },
 );
 
+/** Left for the card of a term in his grade, it stays (that card leaves it in turn). */
 function left(e: MouseEvent): void {
+  if (e.relatedTarget instanceof Element && e.relatedTarget.closest(".tcard")) return;
   leave();
   if (refCard.place !== null && !(e.relatedTarget instanceof Element && e.relatedTarget.closest(".rcard"))) leaveRef();
 }

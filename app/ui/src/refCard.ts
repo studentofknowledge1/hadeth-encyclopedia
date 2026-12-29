@@ -5,10 +5,9 @@
 // once a session.
 import { reactive } from "vue";
 import { get } from "./api";
+import { boxOf, hoverTimes } from "./cards";
 import { ar } from "./prefs";
 import { type Mark, readMarks, type Searched } from "./marks";
-import { CLOSE_AFTER, OPEN_AFTER } from "./narratorCard";
-import { onceItMoves, onceMoved } from "./still";
 
 /** A reference: the text node, the `ربط` of the passages to mark in it, the book, its part and page, and the hadith's
  *  printed number when the node is a hadith. */
@@ -49,8 +48,7 @@ export const refCard = reactive({
 });
 
 const known = new Map<number, Promise<{ content: string | null; book: number | null }>>();
-let opening: ReturnType<typeof setTimeout> | undefined;
-let closing: ReturnType<typeof setTimeout> | undefined;
+const times = hoverTimes(closeRefCard);
 
 function read(node: number): Promise<{ content: string | null; book: number | null }> {
   let p = known.get(node);
@@ -68,8 +66,7 @@ const same = (a: Place | null, b: Place): boolean => a !== null && placePath(a) 
 let shown = 0;
 
 async function show(place: Place, el: Element): Promise<void> {
-  const r = el.getBoundingClientRect();
-  refCard.at = { top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+  refCard.at = boxOf(el);
   if (same(refCard.place, place)) return;
   const ticket = ++shown;
   refCard.place = place;
@@ -92,27 +89,15 @@ async function show(place: Place, el: Element): Promise<void> {
 
 /** A reference is entered (or focused): its card opens after a moment. A reference inside the card itself (in a
  *  word's explanation opened from its passage), or in the card of a narrator named in it, opens none: the card would
- *  replace the text it is read from. One that came under a pointer at rest, by the scroll or by a list that changed, has
- *  its card once the pointer moves on it. */
+ *  replace the text it is read from. */
 export function enterRef(place: Place, el: Element, now = false): void {
   if (el.closest(".rcard") !== null) return;
   if (el.closest(".ncard") !== null && refCard.place !== null && !same(refCard.place, place)) return;
-  const later = (): boolean => onceItMoves(() => el.matches(":hover") && enterRef(place, el), el);
-  if (!now && later()) return;
-  clearTimeout(closing);
-  clearTimeout(opening);
-  if (now || same(refCard.place, place)) void show(place, el);
-  else opening = setTimeout(() => later() || void show(place, el), OPEN_AFTER);
+  times.enter(el, () => void show(place, el), () => enterRef(place, el), { now, open: same(refCard.place, place) });
 }
 
-/** The reference (or the card) is left: the card closes unless the pointer comes over it (or back) in time; when
- *  a panel's folding took it from under the pointer, once the pointer moves. */
-export function leaveRef(e?: Event): void {
-  if (e?.type !== "blur" && onceMoved(leaveRef)) return;
-  clearTimeout(opening);
-  clearTimeout(closing);
-  closing = setTimeout(closeRefCard, CLOSE_AFTER);
-}
+/** The reference (or the card) is left. */
+export const leaveRef = times.leave;
 
 /** The handlers a link to a text carries to have its card (for `v-bind`). */
 export function refHandlers(place: Place): Record<string, (e: Event) => void> {
@@ -125,14 +110,11 @@ export function refHandlers(place: Place): Record<string, (e: Event) => void> {
 }
 
 /** The pointer is over the card: it stays. */
-export function stayRef(): void {
-  clearTimeout(closing);
-}
+export const stayRef = times.stay;
 
 export function closeRefCard(): void {
   shown++;
-  clearTimeout(opening);
-  clearTimeout(closing);
+  times.stop();
   refCard.place = null;
   refCard.textOf = null;
   refCard.content = null;

@@ -6,6 +6,7 @@
 // narrator's card opened from a name in the passage comes over it in turn, and the pointer going into that card keeps
 // this one (NarratorCard.vue leaves it as the pointer leaves).
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { cardStyle, closesWithPage } from "../cards";
 import { named } from "../keys";
 import { closeRefCard, leaveRef, placePath, placeText, refCard, stayRef } from "../refCard";
 import { raise } from "../popover";
@@ -27,28 +28,19 @@ const FEW_LINES = 640;
 const HALF = 0.5;
 /** The least room under the reference for a large card there, before the side with more room is taken. */
 const LARGE_ROOM = 360;
-const GAP = 6;
 
 const large = computed(() => refCard.place?.large === true);
 
-/** Under the reference, or above it when there is more room there; inside the window, as tall as the room allows.
- *  Never over the reference: the pointer resting on it must still click it (a large card over a hit took the click).
- *  As much wider as the interface is larger (Settings): its words are in rem. */
+/** Beside the reference, never over it: a large card over a hit took the click. As much wider as the interface is larger (Settings): its words are
+ *  in rem. */
 const style = computed(() => {
-  const a = refCard.at;
   const ui = prefs.uiScale / 100;
-  const width = Math.min(Math.round((large.value ? LARGE_WIDTH : WIDTH) * ui), window.innerWidth - 16);
   const tallest = large.value ? Math.round(window.innerHeight * (window.innerHeight / ui < FEW_LINES ? HALF : LARGE_HEIGHT)) : 460;
-  const roomBelow = window.innerHeight - a.bottom - GAP - 8;
-  const roomAbove = a.top - GAP - 8;
-  const below = roomBelow >= (large.value ? Math.min(LARGE_ROOM, tallest) : 320) || roomBelow >= roomAbove;
-  const right = Math.min(window.innerWidth - 8, Math.max(width + 8, a.right));
-  return {
-    width: `${width}px`,
-    left: `${right - width}px`,
-    maxHeight: `${Math.min(tallest, below ? roomBelow : roomAbove)}px`,
-    ...(below ? { top: `${a.bottom + GAP}px` } : { bottom: `${window.innerHeight - a.top + GAP}px` }),
-  };
+  return cardStyle(refCard.at, {
+    width: Math.round((large.value ? LARGE_WIDTH : WIDTH) * ui),
+    tallest,
+    enough: large.value ? Math.min(LARGE_ROOM, tallest) : 320,
+  });
 });
 
 /** Each reference opened is put over what is shown (once the card is drawn). */
@@ -61,10 +53,10 @@ watch(
   },
 );
 
-/** The pointer leaving the card for the narrator's card it opened keeps it (that card leaves it in turn), and for the
- *  menu of a right click in it. */
+/** The pointer leaving the card for the narrator's or the term's card it opened keeps it (that card leaves it in turn), and
+ *  for the menu of a right click in it. */
 function left(e: MouseEvent): void {
-  if (!(e.relatedTarget instanceof Element && e.relatedTarget.closest(".ncard, .ctx"))) leaveRef();
+  if (!(e.relatedTarget instanceof Element && e.relatedTarget.closest(".ncard, .tcard, .ctx"))) leaveRef();
 }
 
 /** The text read, or its matn alone (a hadith's), copied with its reference as the reader's buttons give it (copy.ts);
@@ -92,14 +84,11 @@ const copyKey = (e: KeyboardEvent): boolean =>
   !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) &&
   (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key.toLowerCase() === "c" || e.code === "KeyC") && (window.getSelection()?.isCollapsed ?? true);
 
-/** Escape closes it wherever the keyboard is, as the page's scroll and another screen do. */
+closesWithPage(el, closeRefCard, ".ncard, .tcard");
 function onKey(e: KeyboardEvent): void {
-  if (refCard.place === null) return;
-  if (e.key === "Escape") closeRefCard();
-  else if (copyKey(e)) {
-    e.preventDefault();
-    void copy();
-  }
+  if (refCard.place === null || !copyKey(e)) return;
+  e.preventDefault();
+  void copy();
 }
 document.addEventListener("keydown", onKey);
 onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
@@ -122,16 +111,6 @@ watch(
     } else if (b) b.scrollTop = 0;
   },
 );
-
-/** The page scrolled under the card leaves it behind: it closes (a scroll of its own text is its own). */
-function onScroll(e: Event): void {
-  if (refCard.place !== null && !el.value?.contains(e.target as Node)) closeRefCard();
-}
-document.addEventListener("scroll", onScroll, { capture: true, passive: true });
-onBeforeUnmount(() => document.removeEventListener("scroll", onScroll, { capture: true }));
-/** So does the window changing its size: the card is placed for the one it opened in. */
-window.addEventListener("resize", closeRefCard);
-onBeforeUnmount(() => window.removeEventListener("resize", closeRefCard));
 
 function openBook(): void {
   const p = refCard.place;

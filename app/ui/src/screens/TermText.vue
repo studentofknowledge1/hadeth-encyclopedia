@@ -1,11 +1,12 @@
 <script lang="ts">
 // A scholar's words with the terms of the science in them (../terms.ts) as links to their entries in «المصطلحات», in a
-// tab of their own: «ثقة يدلس». The words are his, drawn as they are, to the space; a term is underlined as a word that
-// has an explanation is in a text.
+// tab of their own: «ثقة يدلس»; resting on one shows its definition (../termCard.ts). The words are his, drawn as
+// they are, to the space; a term is underlined as a word that has an explanation is in a text.
 import { defineComponent, h } from "vue";
 import { closeCard } from "../narratorCard";
 import { closeRefCard } from "../refCard";
 import { open } from "../router";
+import { closeTermCard, enterTerm, leaveTerm } from "../termCard";
 import { termPath, termRuns } from "../terms";
 
 export default defineComponent({
@@ -16,12 +17,22 @@ export default defineComponent({
       e.preventDefault();
       closeCard();
       closeRefCard();
+      closeTermCard();
       open(termPath(node));
     };
     return () =>
       termRuns(props.text).map(({ text, term }) =>
         term === undefined ? text : (
-          h("a", { class: "term-link", href: `#${termPath(term)}`, title: "معناه في المصطلحات", "data-robotframework-id": `term-${term}`, onClick: (e: Event) => go(e, term) }, text)
+          h("a", {
+            class: "term-link",
+            href: `#${termPath(term)}`,
+            "data-robotframework-id": `term-${term}`,
+            onClick: (e: Event) => go(e, term),
+            onMouseenter: (e: Event) => enterTerm(term, e.currentTarget as Element),
+            onMouseleave: leaveTerm,
+            onFocus: (e: Event) => enterTerm(term, e.currentTarget as Element, true),
+            onBlur: leaveTerm,
+          }, text)
         ),
       );
   },
