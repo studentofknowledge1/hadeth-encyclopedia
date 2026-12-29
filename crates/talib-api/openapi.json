@@ -7,7 +7,7 @@
       "name": "GPL-3.0-only",
       "identifier": "GPL-3.0-only"
     },
-    "version": "1.0.2"
+    "version": "1.0.3"
   },
   "paths": {
     "/v1/attribute-nodes": {

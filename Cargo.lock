@@ -3939,7 +3939,7 @@ dependencies = [
 
 [[package]]
 name = "talib-api"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "axum",
  "http",
@@ -3959,7 +3959,7 @@ dependencies = [
 
 [[package]]
 name = "talib-app"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "axum",
  "http",
@@ -3981,7 +3981,7 @@ dependencies = [
 
 [[package]]
 name = "talib-cli"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "http",
  "rusqlite",
@@ -3996,7 +3996,7 @@ dependencies = [
 
 [[package]]
 name = "talib-core"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "bincode",
  "fs4",
@@ -4019,7 +4019,7 @@ dependencies = [
 
 [[package]]
 name = "talib-mapped"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "memmap2",
  "tempfile",
