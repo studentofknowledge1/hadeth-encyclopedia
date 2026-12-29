@@ -3,8 +3,10 @@
 // to the texts, and at the end of each chain the book and its text. From the Companion on the right
 // to the books, as شجرة الأسانيد, but the width is the texts': each narration once, whole, beneath the balls of its
 // chain, the words the hadith has not underlined, so that who added which words is read down the page (../matntree.ts;
-// MatnStem.vue, MatnRow.vue). The list of the same narrations is the reader's («التخريج» under the hadith); here are also,
-// a pill away, the additions (زوائد) and where the takhreej and ilal books speak of the hadith.
+// MatnStem.vue, MatnRow.vue). A phone held upright has no width for a tree: the narrations come one under another in the
+// same order, each with its whole chain over it (MatnChain.vue). The list of the same narrations is the reader's
+// («التخريج» under the hadith); here are also, a pill away, the additions (زوائد) and where the takhreej and ilal books
+// speak of the hadith.
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, shallowRef, watch } from "vue";
 import { get, orNull, type Schemas } from "../api";
 import { type ChainTree, madars } from "../chaintree";
@@ -16,6 +18,7 @@ import { LONG, noteText, partOf, wordsOf } from "../matnDiff";
 import { groupsOf, matnTree } from "../matntree";
 import { plainText } from "../markup";
 import { PAGE_SIZE } from "../pager";
+import { low, narrow } from "../phoneSize";
 import { ar, latin, num } from "../prefs";
 import { closeRefCard, placeText, refHandlers, type Place } from "../refCard";
 import { go, open, route } from "../router";
@@ -27,6 +30,7 @@ import OptionPicker from "./OptionPicker.vue";
 import { takhreejOf, type Narration } from "../takhreej";
 import CopyMenu from "./CopyMenu.vue";
 import ListPager from "./ListPager.vue";
+import MatnChain from "./MatnChain.vue";
 import MatnRow from "./MatnRow.vue";
 import MatnStem from "./MatnStem.vue";
 import { MATNS } from "./matnContext";
@@ -214,7 +218,8 @@ function watchRow(el: HTMLElement): () => void {
  *  over it take their own height, as they are drawn or the width changes. */
 const at = tabState<{ key: string; top: number } | null>("takhreej.at", null);
 const rowsDrawn = (): HTMLElement[] => [...(list.value?.querySelectorAll<HTMLElement>(".mrow") ?? [])];
-const ceiling = (): number => bar.value?.getBoundingClientRect().bottom ?? 0;
+/** The top of what is read: the bar over the texts stays there, but on a phone, where it goes up with them. */
+const ceiling = (): number => Math.max(screen.value?.getBoundingClientRect().top ?? 0, bar.value?.getBoundingClientRect().bottom ?? 0);
 /** How far the screen was scrolled, and how high the tree was, as that was noted: a row drawn since has moved those
  *  under it, and what the person scrolled meanwhile is his. */
 let noted: { scroll: number; height: number } | null = null;
@@ -263,6 +268,8 @@ function scrolled(): void {
     else hold();
   });
 }
+// the phone turned: the same rows drawn the other way, and what the scroll was says nothing of them
+watch(narrow, () => (noted = null), { flush: "sync" });
 const barHeight = ref(0);
 let sizes: ResizeObserver | null = null;
 onMounted(() => {
@@ -290,15 +297,20 @@ const spot = { row: 0, step: -1 };
 function cellOf(row: number, step: number): HTMLElement | null {
   const r = tree.value.rows[row];
   if (r === undefined) return null;
-  if (step >= 0 && step < r.path.length) return list.value?.querySelector<HTMLElement>(`[data-i="${r.path[r.path.length - 1 - step]}"]`) ?? null;
+  const within = narrow.value ? `[data-chain="${r.key}"] ` : "";
+  if (step >= 0 && step < r.path.length) return list.value?.querySelector<HTMLElement>(`${within}[data-i="${r.path[r.path.length - 1 - step]}"]`) ?? null;
   return list.value?.querySelector<HTMLElement>(`.mrow[data-key="${r.key}"] [data-cell]`) ?? null;
 }
+/** The rows drawn as chains of their own (MatnChain.vue) hold a ball of each narrator, the tree one for all. */
+const chainOf = (el: Element): HTMLElement | null => el.closest<HTMLElement>("[data-chain]");
 /** The place of an element in the tree: its row, and how many narrators it is before the text (-1: the text). */
 function spotOf(el: HTMLElement): void {
   const i = el.dataset.i;
   const key = el.closest<HTMLElement>(".mrow")?.dataset.key;
   if (i !== undefined) {
     const n = Number(i);
+    const chain = chainOf(el)?.dataset.chain;
+    if (chain !== undefined) spot.row = tree.value.rows.findIndex((r) => r.key === chain);
     if (!tree.value.rows[spot.row]?.path.includes(n)) spot.row = Math.max(0, tree.value.rows.findIndex((r) => r.path.includes(n)));
     const path = tree.value.rows[spot.row]?.path ?? [];
     spot.step = path.length - 1 - path.indexOf(n);
@@ -314,7 +326,7 @@ function setStop(el: HTMLElement | null): void {
   stop = el;
   stop?.setAttribute("tabindex", "0");
 }
-watch([list, tree], () => setStop(cellOf(0, -1)), { flush: "post" });
+watch([list, tree, narrow], () => setStop(cellOf(0, -1)), { flush: "post" });
 function focused(e: FocusEvent): void {
   const el = e.target as HTMLElement;
   if (!("cell" in el.dataset)) return;
@@ -326,7 +338,7 @@ function toCell(el: HTMLElement | null): void {
   el.focus({ preventScroll: true });
   const under = ceiling();
   const box = screen.value;
-  const r = (el.closest(".mrow") ?? el).getBoundingClientRect();
+  const r = (chainOf(el) ?? el.closest(".mrow") ?? el).getBoundingClientRect();
   if (box === null) return;
   const floor = box.getBoundingClientRect().bottom;
   if (r.top < under) box.scrollTop += r.top - under - 8;
@@ -365,6 +377,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", toScreen));
 // ---- the chain of the text pointed at, lit on its balls
 let lit: Element[] = [];
 function over(e: PointerEvent): void {
+  if (narrow.value) return;
   const el = e.target as Element;
   const row = el.closest<HTMLElement>(".mrow")?.dataset.key;
   const path = row === undefined ? [] : (tree.value.rows.find((r) => r.key === row)?.path ?? []);
@@ -432,7 +445,7 @@ onMounted(() => {
     class="takhreej"
     tabindex="-1"
     data-robotframework-id="takhreej-screen"
-    :style="{ '--bar': `${barHeight}px` }"
+    :style="{ '--bar': `${narrow || low ? 0 : barHeight}px` }"
     @scroll.passive="scrolled"
   >
     <form
@@ -459,11 +472,13 @@ onMounted(() => {
       <button
         type="submit"
         class="btn btn-small"
+        title="اعرض التخريج"
+        aria-label="اعرض التخريج"
         data-robotframework-id="takhreej-show"
         :disabled="book === null || !/^\d+$/.test(latin(entered))"
       >
         <i class="pi pi-sitemap" />
-        اعرض التخريج
+        <span class="word">اعرض التخريج</span>
       </button>
       <span
         v-if="missing"
@@ -506,11 +521,12 @@ onMounted(() => {
           type="button"
           class="btn btn-secondary btn-text"
           title="شجرة الأسانيد: أسماء الرواة في طرق الحديث"
+          aria-label="شجرة الأسانيد"
           data-robotframework-id="takhreej-chain-tree"
           @click="open(`/chains/${hadith.id}`)"
         >
           <i class="pi pi-share-alt" />
-          شجرة الأسانيد
+          <span class="word">شجرة الأسانيد</span>
         </button>
         <CopyMenu
           :cited="citedText"
@@ -627,6 +643,21 @@ onMounted(() => {
               {{ g === null ? "كلها" : `المجموعة ${ar(i)}` }} <span class="num">{{ num(g?.count ?? narrations.length) }}</span>
             </button>
           </div>
+          <p
+            v-if="narrow && tree.stems.length"
+            class="muted meet"
+            data-robotframework-id="takhreej-meet"
+          >
+            ملتقى الأسانيد يظهر في
+            <button
+              type="button"
+              class="link"
+              data-robotframework-id="takhreej-meet-tree"
+              @click="open(`/chains/${hadith.id}`)"
+            >
+              «شجرة الأسانيد»
+            </button>، أو على شاشة أكبر.
+          </p>
           <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
           <div
             ref="list"
@@ -637,7 +668,21 @@ onMounted(() => {
             @pointerover="over"
           >
             <ul
-              v-if="tree.stems.length"
+              v-if="narrow && tree.stems.length"
+              class="roots"
+            >
+              <template
+                v-for="r in tree.rows"
+                :key="r.key"
+              >
+                <MatnChain
+                  v-if="r.path.length"
+                  :row="r"
+                />
+              </template>
+            </ul>
+            <ul
+              v-else-if="tree.stems.length"
               class="roots"
             >
               <MatnStem
@@ -884,12 +929,75 @@ onMounted(() => {
 .t {
   font-size: 1.1rem;
 }
-/* a phone: the tree is drawn closer, and leaves the texts more than it takes */
+/* a phone: the height is the texts' too: what is over them goes up with them, in as few lines as it can */
+.low .takhreej {
+  padding-inline: 0.75rem;
+}
+.low .find {
+  margin-block: 0.4rem 0.2rem;
+}
+.low .tools {
+  position: static;
+  padding-block: 0.2rem;
+}
+.low .views :deep(.pill) {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.88rem;
+}
 @media (max-width: 36rem) {
   .takhreej {
-    --col: 0.9rem;
-    --ball: 0.72rem;
     padding-inline: 0.5rem;
+  }
+  .find {
+    gap: 0.4rem;
+    margin-block: 0.5rem 0.3rem;
+  }
+  .find h2,
+  .word {
+    display: none;
+  }
+  .find .pick {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .no {
+    width: min(6.5rem, 34%);
+  }
+  .head {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .head :deep(.btn) {
+    padding-inline: 0.6rem;
+  }
+  .head .source {
+    flex: 1;
+  }
+  .head .spacer {
+    display: none;
+  }
+  .tools {
+    position: static;
+    gap: 0.2rem 1rem;
+    padding-block: 0.2rem;
+  }
+  .views {
+    gap: 0.25rem;
+  }
+  .views :deep(.pill) {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.88rem;
+  }
+  .about {
+    margin-bottom: 0.2rem;
+  }
+  .meet {
+    margin: 0 0 0.4rem;
+    font-size: 0.88rem;
+  }
+  .mtree {
+    padding-inline: 0.2rem;
   }
 }
 </style>

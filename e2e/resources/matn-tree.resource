@@ -101,10 +101,12 @@ Scroll The Tree To The Text
     Sleep    700ms    the texts near it are drawn, and its place is kept    # robocop: off=KW01
 
 Text At The Top
-    [Documentation]    The first line of the tree under its bar: its key, its hadith and where it is.
+    [Documentation]    The first line of the tree under its bar (or under the top of the screen, where the bar went up
+    ...    with the texts): its key, its hadith and where it is.
     ${top: dict}=    Execute Javascript
     ...    const s = document.querySelector('[data-robotframework-id="takhreej-screen"]');
-    ...    const under = s.querySelector(".tools").getBoundingClientRect().bottom;
+    ...    const at = (e) => e.getBoundingClientRect();
+    ...    const under = Math.max(at(s).top, at(s.querySelector(".tools")).bottom);
     ...    const row = [...s.querySelectorAll(".mrow")].find((r) => r.getBoundingClientRect().bottom > under + 40);
     ...    return { key: row.dataset.key, hadith: row.dataset.hadith,
     ...    top: Math.round(row.getBoundingClientRect().top - under) }

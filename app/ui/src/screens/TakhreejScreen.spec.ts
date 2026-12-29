@@ -1,6 +1,7 @@
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NO_VERDICT } from "../grade";
+import { narrow } from "../phoneSize";
 import { forgetRefCards, refCard } from "../refCard";
 import { forgetTakhreej } from "../takhreej";
 import { byId, mountScreen } from "../test-helpers";
@@ -125,6 +126,36 @@ describe("TakhreejScreen", () => {
     await press("ArrowDown");
     expect(document.activeElement?.closest("article")?.getAttribute("data-hadith")).toBe("11");
     expect(stops()).toHaveLength(1);
+  });
+
+  it("has on a phone held upright the whole chain of each narration over its text, in the tree's order", async () => {
+    narrow.value = true;
+    try {
+      const w = await mountScreen(TakhreejScreen);
+      const chains = w.findAll(byId("takhreej-chain"));
+      expect(chains.map((c) => c.get(".mrow").attributes("data-hadith"))).toEqual(["10", "11", "10"]);
+      expect(chains.map((c) => c.findAll(".ball").map((b) => b.attributes("href")))).toEqual(
+        [[100, 101, 102], [100, 101, 103], [100, 101, 103]].map((ids) => ids.map((id) => `#/narrator/${id}`)));
+      expect(w.findAll(byId("takhreej-text")).map((r) => r.attributes("data-hadith"))).toEqual(["10", "11", "12"]);
+      expect(w.findAll(byId("takhreej-differs")).map((d) => d.text())).toEqual(["الصالحة"]);
+      expect(w.get(byId("takhreej-meet")).text()).toContain("ملتقى الأسانيد");
+      // the arrows stay in the chain of the text they came from, though its narrators are in the others too
+      const text = chains[1]?.get("[data-cell][data-robotframework-id=takhreej-member]").element as HTMLElement;
+      document.body.append(w.element);
+      text.focus();
+      for (const [key, i] of [["ArrowRight", "3"], ["ArrowRight", "1"], ["ArrowDown", "1"]]) {
+        document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+        expect((document.activeElement as HTMLElement).dataset.i).toBe(i);
+      }
+      expect(document.activeElement?.closest("[data-chain]")).toBe(chains[2]?.element);
+      narrow.value = false;
+      await flushPromises();
+      expect(w.findAll(byId("takhreej-chain"))).toHaveLength(0);
+      expect(w.findAll(".ball")).toHaveLength(4);
+      expect(w.find(byId("takhreej-meet")).exists()).toBe(false);
+    } finally {
+      narrow.value = false;
+    }
   });
 
   it("lists the additions, and where the takhreej and ilal books speak of it, a pill away", async () => {
