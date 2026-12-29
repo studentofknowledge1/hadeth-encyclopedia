@@ -50,6 +50,12 @@ build() {
   # as scripts/build.sh does it
   TALIB_BUILD="r$(git rev-list --count HEAD).g$(git rev-parse --short HEAD)"
   export TALIB_BUILD
+  # tauri writes the list of the plugins again without the computer's own; the one in git stays as it is
+  local plugins=app/src-tauri/gen/schemas/acl-manifests.json kept
+  kept="$(mktemp)"
+  cp "$plugins" "$kept"
+  # shellcheck disable=SC2064  # both are known now, and gone at the end
+  trap "mv '$kept' '$plugins'" EXIT
   inside ui/node_modules/.bin/tauri android build --ci --apk --split-per-abi "${targets[@]}"
 }
 
