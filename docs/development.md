@@ -92,7 +92,8 @@ e2e/run-ui.sh search/ui                                                   # thos
     the two texts that name macOS. When it fails the draft is without it and without them. The run's artifact `tried-macos` has the
     app's logs and pictures of the screen.
   - Started with `systems` = `macos` (`gh workflow run release.yml -f systems=macos`), it builds and tries that package alone and
-    makes no draft. `-f mac=macos-15-intel` takes an Intel Mac in place of an Apple Silicon one.
+    makes no draft. It takes an Intel Mac; `-f mac=macos-15` takes an Apple Silicon one, of which
+    GitHub often has none free.
   - When one of the other systems fails there is no draft; the packages of the others stay with the run for three days, and «Re-run failed
     jobs» builds the one that failed and makes the draft.
 
