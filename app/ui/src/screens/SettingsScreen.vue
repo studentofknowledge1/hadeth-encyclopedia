@@ -521,4 +521,14 @@ kbd {
   font-family: ui-monospace, monospace;
   word-break: break-all;
 }
+/* a phone */
+@media (max-width: 36rem) {
+  .row {
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+  .label {
+    width: 100%;
+  }
+}
 </style>

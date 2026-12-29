@@ -438,4 +438,14 @@ onMounted(async () => {
   padding: 0.25rem 0;
   break-inside: avoid;
 }
+/* a phone */
+@media (max-width: 36rem) {
+  .box label {
+    width: 100%;
+    min-width: 0;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+}
 </style>

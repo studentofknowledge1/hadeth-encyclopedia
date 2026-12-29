@@ -1082,4 +1082,11 @@ dd {
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+/* a phone: the line's words were too small to read; it goes on in more lines */
+@media (max-width: 36rem) {
+  .line {
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+}
 </style>

@@ -29,6 +29,7 @@ import ResultBar from "./ResultBar.vue";
 import BookSearch from "./BookSearch.vue";
 import { bookSearchOf, searchBook } from "../bookSearch";
 import { pageOf, usePager } from "../pager";
+import { printPage } from "../phone";
 import TreeLevel from "./TreeLevel.vue";
 import { openPath, type Branch } from "../tree";
 import { get, orNull, type Schemas } from "../api";
@@ -455,7 +456,7 @@ async function jumpTo(): Promise<void> {
   else readOn(ids[0]);
 }
 function printText(): void {
-  window.print();
+  printPage();
 }
 
 /** The part and the page of the text shown, in the bar over it and, printed, beside the book's name. */

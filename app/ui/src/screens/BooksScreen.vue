@@ -319,4 +319,11 @@ const goingOn = (p: Place): string => ["تابع القراءة", placeName(p)].
 .by {
   font-size: 0.92rem;
 }
+/* a phone */
+@media (max-width: 36rem) {
+  .find {
+    width: 100%;
+    min-width: 0;
+  }
+}
 </style>

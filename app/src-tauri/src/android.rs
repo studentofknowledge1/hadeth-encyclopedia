@@ -157,9 +157,10 @@ async fn on_its_thread<T: Send + 'static>(
 
 /// The window's routes of the archive: `GET /window/fetch`, how it stands; `POST /window/fetch/start?metered=`,
 /// `/window/fetch/stop`, and `/window/fetch/choose`, which takes it from a file the person has. And
-/// `POST /window/awake?on=`: the screen stays on while the content is made of it.
+/// `POST /window/awake?on=`: the screen stays on while the content is made of it; `POST /window/print`: the page printed.
 pub fn routes<R: Runtime>(phone: Phone<R>) -> Router {
-    let (start, stop, choose, light) = (phone.clone(), phone.clone(), phone.clone(), phone.clone());
+    let (start, stop, choose) = (phone.clone(), phone.clone(), phone.clone());
+    let (light, paper) = (phone.clone(), phone.clone());
     let told = move || async move { on_its_thread(move || phone.fetch()).await.map(Json) };
     let begin = move |Query(Network { metered }): Query<Network>| async move {
         on_its_thread(move || {
@@ -192,7 +193,13 @@ pub fn routes<R: Runtime>(phone: Phone<R>) -> Router {
         .await
         .map(Json)
     };
+    let print = move || async move {
+        on_its_thread(move || paper.call::<serde_json::Value>("print", ()))
+            .await
+            .map(Json)
+    };
     Router::new()
+        .route("/window/print", post(print))
         .route("/window/awake", post(awake))
         .route("/window/fetch", get(told))
         .route("/window/fetch/start", post(begin))

@@ -7,8 +7,11 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.StatFs
+import android.print.PrintAttributes
+import android.print.PrintManager
 import android.provider.OpenableColumns
 import android.view.WindowManager
+import android.webkit.WebView
 import androidx.activity.result.ActivityResult
 import app.tauri.annotation.ActivityCallback
 import app.tauri.annotation.Command
@@ -229,6 +232,28 @@ class Phone(private val activity: Activity) : Plugin(activity) {
       else activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
     invoke.resolve()
+  }
+
+  private var page: WebView? = null
+
+  override fun load(webView: WebView) {
+    page = webView
+  }
+
+  /** The page, as it is styled for paper, to the system's print service. */
+  @Command
+  fun print(invoke: Invoke) {
+    val name = activity.getString(R.string.app_name)
+    activity.runOnUiThread {
+      val service = activity.getSystemService(Context.PRINT_SERVICE) as? PrintManager
+      val shown = page
+      if (service == null || shown == null) {
+        invoke.reject("no print service")
+      } else {
+        service.print(name, shown.createPrintDocumentAdapter(name), PrintAttributes.Builder().build())
+        invoke.resolve()
+      }
+    }
   }
 
   private companion object {

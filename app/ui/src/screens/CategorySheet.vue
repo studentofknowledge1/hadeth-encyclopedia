@@ -4,6 +4,7 @@
 import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import type { Schemas } from "../api";
 import { toClipboard } from "../copy";
+import { PRINTED, printPage } from "../phone";
 import { ar } from "../prefs";
 import { sheetOf, sheetText, type SheetText } from "../sheet";
 import { guarded } from "../store";
@@ -35,7 +36,7 @@ async function take(what: string | null): Promise<void> {
     await nextTick();
     // the menu is off the screen before the system's window stops it
     await new Promise((drawn) => setTimeout(drawn, 50));
-    window.print();
+    printPage();
     return;
   }
   done.value = await toClipboard(sheetText(title, texts));
@@ -46,9 +47,9 @@ async function take(what: string | null): Promise<void> {
 
 /** The sheet is gone once it is printed, or what is printed next would be it again. */
 const printedNow = (): void => void (printed.value = null);
-onMounted(() => window.addEventListener("afterprint", printedNow));
+onMounted(() => window.addEventListener(PRINTED, printedNow));
 onBeforeUnmount(() => {
-  window.removeEventListener("afterprint", printedNow);
+  window.removeEventListener(PRINTED, printedNow);
   clearTimeout(saidFor);
 });
 </script>

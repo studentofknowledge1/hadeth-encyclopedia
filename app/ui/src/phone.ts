@@ -6,6 +6,7 @@ import { ANDROID, messageOf, ofWindow } from "./api";
 import { card, closeCard } from "./narratorCard";
 import { closeRefCard, refCard } from "./refCard";
 import { back, moveTabs } from "./router";
+import { app } from "./store";
 import { canBack, closeTab, HOME, showTab, tabs } from "./tabs";
 
 export { ANDROID };
@@ -55,6 +56,17 @@ export async function fetchData(what: "start" | "stop" | "choose", metered = fal
 export async function awake(on: boolean): Promise<void> {
   if (ANDROID) await ofWindow("/window/awake", { on }).catch(() => undefined);
 }
+
+/** Prints the page as it is styled for paper: Android's web view knows no `window.print`, the program asks the system's
+ *  print service, whose window shows the pages first. */
+export function printPage(): void {
+  if (ANDROID) void ofWindow("/window/print").catch((e: unknown) => (app.error = messageOf(e)));
+  else window.print();
+}
+
+/** The window's event that the printing is over: Android tells `afterprint` of each preview, and is over when the page is back
+ *  from the print service's window. */
+export const PRINTED = ANDROID ? "focus" : "afterprint";
 
 /** The phone's Back: what is open over the page closes; else a step back in the tab; else the tab closes and the one it was
  *  opened from shows. False when there is nothing of these, and the program is left. */

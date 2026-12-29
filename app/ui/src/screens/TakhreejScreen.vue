@@ -884,4 +884,12 @@ onMounted(() => {
 .t {
   font-size: 1.1rem;
 }
+/* a phone: the tree is drawn closer, and leaves the texts more than it takes */
+@media (max-width: 36rem) {
+  .takhreej {
+    --col: 0.9rem;
+    --ball: 0.72rem;
+    padding-inline: 0.5rem;
+  }
+}
 </style>

@@ -331,7 +331,7 @@ onMounted(() => {
           </form>
           <button
             type="button"
-            class="btn btn-icon btn-secondary btn-text"
+            class="btn btn-icon btn-secondary btn-text theme"
             :aria-label="'المظهر: ' + theme.label"
             :title="'المظهر: ' + theme.label"
             data-robotframework-id="top-theme"
@@ -681,5 +681,14 @@ nav .pi {
 /* it takes the focus after a click on a tab (TabBar.vue), for the keys: nothing to show of it */
 .content:focus {
   outline: none;
+}
+/* a phone: the search has the place of the theme's button, which Settings has too */
+@media (max-width: 36rem) {
+  .theme {
+    display: none;
+  }
+  .quick {
+    margin-inline: 0;
+  }
 }
 </style>

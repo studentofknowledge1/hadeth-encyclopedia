@@ -3,7 +3,10 @@
 // It is there where it is of use: a text selected (نسخ), a box typed in (قص، نسخ، لصق، تحديد الكل), a
 // word of a book's text (معناها في المعجم, also for a word the text does not mark, or that the lexicon does not have it);
 // elsewhere the right click shows nothing. The keys do the same without it, and are said beside each choice.
+// On Android a long press is the right click, and the system's own bar over the words selected copies and pastes: the menu
+// has only the word's meaning, under them.
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import { ANDROID } from "../api";
 import { toClipboard } from "../copy";
 import { latest } from "../latest";
 import { app } from "../store";
@@ -104,15 +107,18 @@ async function ofWord(target: Element, e: MouseEvent): Promise<Choice[]> {
   }
 }
 
+/** The room of the two handles that Android puts under the words selected. */
+const HANDLES = 48;
+
 /** The right clicks: one made while the lexicon is asked for another takes its place. */
 const asks = latest();
 async function show(e: MouseEvent): Promise<void> {
-  e.preventDefault();
+  if (!ANDROID) e.preventDefault();
   const target = e.target instanceof Element ? e.target : null;
   if (target === null || el.value?.contains(target)) return;
   const field = fieldOf(target);
   const ticket = asks();
-  const choices = field ? ofField(field) : ofSelection(target);
+  const choices = ANDROID ? [] : field ? ofField(field) : ofSelection(target);
   close(false);
   if (field === null) choices.push(...(await ofWord(target, e)));
   if (!ticket()) return;
@@ -129,7 +135,7 @@ async function show(e: MouseEvent): Promise<void> {
   const at = e.clientX === 0 && e.clientY === 0 ? target.getBoundingClientRect() : null;
   const box = m.getBoundingClientRect();
   menu.x = Math.max(4, Math.min((at?.right ?? e.clientX) - box.width, window.innerWidth - box.width - 4));
-  menu.y = Math.max(4, Math.min(at?.bottom ?? e.clientY, window.innerHeight - box.height - 4));
+  menu.y = Math.max(4, Math.min(at?.bottom ?? e.clientY + (ANDROID ? HANDLES : 0), window.innerHeight - box.height - 4));
 }
 
 function close(back = true): void {

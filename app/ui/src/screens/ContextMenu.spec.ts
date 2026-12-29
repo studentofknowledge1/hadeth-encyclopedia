@@ -5,7 +5,14 @@ import type { AskedWord } from "../wordAt";
 import ContextMenu from "./ContextMenu.vue";
 
 const get = vi.hoisted(() => vi.fn());
-vi.mock("../api", async (original) => ({ ...(await original<typeof import("../api")>()), get }));
+const on = vi.hoisted(() => ({ android: false }));
+vi.mock("../api", async (original) => ({
+  ...(await original<typeof import("../api")>()),
+  get,
+  get ANDROID() {
+    return on.android;
+  },
+}));
 
 const writeText = vi.fn(() => Promise.resolve());
 const readText = vi.fn(() => Promise.resolve("منقول"));
@@ -54,6 +61,15 @@ describe("the right click", () => {
     await choose("نسخ");
     expect(writeText).toHaveBeenCalledWith("إنما الأعمال");
     expect(choices()).toEqual([]);
+  });
+
+  it("leaves the text selected and the box to the system's own bar on Android", async () => {
+    on.android = true;
+    const p = document.querySelector("p")!;
+    window.getSelection()!.selectAllChildren(p);
+    expect(await rightClick(p)).toEqual({ kept: false, choices: [] });
+    expect(await rightClick(document.querySelector("input")!)).toEqual({ kept: false, choices: [] });
+    on.android = false;
   });
 
   it("cuts, copies, pastes and selects all in a box", async () => {

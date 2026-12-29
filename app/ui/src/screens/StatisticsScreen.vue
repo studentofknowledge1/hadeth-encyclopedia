@@ -131,4 +131,15 @@ onMounted(async () => {
 .bars b {
   text-align: end;
 }
+/* a phone: the bar under the book's name */
+@media (max-width: 36rem) {
+  .bars li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 1rem;
+  }
+  .bars .bar {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
 </style>

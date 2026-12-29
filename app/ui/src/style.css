@@ -602,3 +602,20 @@ textarea.field {
   height: 0.85rem;
   margin-inline-end: 0.3rem;
 }
+/* a phone, narrower or lower than the program's window may be on a computer (tauri.conf.json): the list over what is
+   chosen in it, not beside it; and in a low one the list is not cut to nothing by what is reckoned for the bars over it */
+@media (max-width: 36rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content .split > :first-child {
+    position: static;
+    max-height: 45vh;
+    overflow-y: auto;
+  }
+}
+@media (max-height: 30rem) {
+  .content .split > :first-child {
+    max-height: 75vh;
+  }
+}
