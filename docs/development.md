@@ -34,6 +34,21 @@ scripts/build.sh --only linux <folder>      # .deb, .rpm and AppImage; or: windo
 scripts/build.sh --only arch <folder>       # Arch's, of the .deb in that folder
 ```
 
+## Android
+
+`scripts/build-android.sh <folder>` makes the two packages, `arm64` for phones and tablets and `x86_64` for the emulator, and
+their SHA-256 sums, in a container that holds Google's SDK and NDK; only `docker` is needed. The data is not in them: the app
+fetches the archive of `data-1` at its first start. The lowest version is Android 10 (`minSdk` in
+`app/src-tauri/gen/android/app/build.gradle.kts`).
+
+Android installs only signed packages, and an update only when it has the same signature. `scripts/sign-android.sh` signs with
+the release key, which is in a KeePassXC database and never on GitHub. To try a build in the emulator, no key is needed:
+
+```sh
+scripts/build-android.sh --test      # signed with a throwaway key
+scripts/android-emulator.sh start    # the emulator, in its container; the file says the rest
+```
+
 ## Tests
 
 ```sh
@@ -67,8 +82,20 @@ To make a release:
 2. Write the version's section in `CHANGELOG.md`, `## <version>`, in Arabic and for the program's users: the program shows it to
    them when they look for updates. The workflow stops at once without it.
 3. Push, and start the workflow.
-4. Look at the draft, try its packages, and publish it.
-5. Update the AUR package.
+4. Build the Android package of the same commit, sign it, and add it and its sum to the draft; the key stays on your machine, so
+   the workflow cannot do it:
+
+   ```sh
+   scripts/build-android.sh <folder>
+   scripts/sign-android.sh <database.kdbx> <folder>/talib_<version>_android-arm64-unsigned.apk <folder>/talib_<version>_android_SHA256SUMS
+   cd <folder>
+   gh release download v<version> --pattern 'talib_<version>_SHA256SUMS'
+   sha256sum talib_<version>_android-arm64.apk >> talib_<version>_SHA256SUMS
+   gh release upload v<version> --clobber talib_<version>_android-arm64.apk talib_<version>_SHA256SUMS
+   ```
+
+5. Look at the draft, try its packages, and publish it.
+6. Update the AUR package.
 
 The data is on a release of its own, `data-1`, which the workflow fetches. If the data changes: put the new sums in
 `data/SOURCE.md`, make the archive with `scripts/data-archive.sh <folder>`, and attach it to a new release (`data-2`, the name
@@ -104,7 +131,7 @@ git -C ../talib-hadith-bin push
 | `crates/talib-cli` | the command line and the data's tools |
 | `crates/talib-mapped` | the read-only file mapping |
 | `app/ui` | the window (Vue, TypeScript) |
-| `app/src-tauri` | its shell (Tauri) |
+| `app/src-tauri` | its shell (Tauri); `gen/android` is the Android project |
 | `e2e` | the tests on the real app and the real data |
 | `packaging`, `scripts` | the packages, the builds, the data's archive, the icon and the fonts |
 | `.github` | the checks and the release on GitHub |
