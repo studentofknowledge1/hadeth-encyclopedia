@@ -85,11 +85,10 @@ e2e/run-ui.sh search/ui                                                   # thos
 
 - `.github/workflows/check.yml` runs the three parts of `scripts/check.sh` at every push and pull request, without the data.
 - `.github/workflows/release.yml` makes a release. It is started by hand (Actions, release, Run workflow) or by a tag
-  `v<version>`, builds the five packages by the steps above and puts them, with their sums, on a **draft** release with the text
-  of `.github/release-notes.md` and the version's changes, from `CHANGELOG.md`, in it
-  (`scripts/release-notes.sh`). Nobody sees the draft until it is published on its page.
-  - The package for macOS is built and tried there too, on a Mac, and is added to the draft when that went well, with the lines of
-    the two texts that name macOS. When it fails the draft is without it and without them. The run's artifact `tried-macos` has the
+  `v<version>`, builds the five packages by the steps above and puts them, with their sums, on a **draft** release whose text
+  is what changed in the version, from `CHANGELOG.md`, and nothing else (`scripts/release-notes.sh`). Nobody sees the draft until it is published on its page.
+  - The package for macOS is built and tried there too, on a Mac, and is added to the draft when that went well, with the line of
+    `CHANGELOG.md` that names macOS. When it fails the draft is without it and without them. The run's artifact `tried-macos` has the
     app's logs and pictures of the screen.
   - Started with `systems` = `macos` (`gh workflow run release.yml -f systems=macos`), it builds and tries that package alone and
     makes no draft. It takes an Intel Mac; `-f mac=macos-15` takes an Apple Silicon one, of which

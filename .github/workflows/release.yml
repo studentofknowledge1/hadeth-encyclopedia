@@ -9,7 +9,7 @@
 # The draft is made when these five packages are there. When one system fails, the packages of the others stay with the run (its
 # artifacts, three days): «Re-run failed jobs» builds that system alone, and then the draft is made.
 # macOS holds nothing up: its package is built and tried on a Mac (scripts/test-macos.sh) beside the others, and when that went
-# well it is added to the draft, with its lines in the text. When it fails, or GitHub has no Mac free, the draft is without it.
+# well it is added to the draft, with its line in the text. When it fails, or GitHub has no Mac free, the draft is without it.
 # Started by hand with systems = macos, only that package is built and tried, and no draft is made.
 name: release
 
@@ -264,7 +264,7 @@ jobs:
         with:
           name: macos-package
           path: ${{ runner.temp }}/macos
-      - name: Add the package, its sum and its lines to the draft
+      - name: Add the package, its sum and its line to the draft
         run: |
           tag="v$VERSION" sums="talib_${VERSION}_SHA256SUMS" dmg="talib_${VERSION}_universal.dmg"
           if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" != true ]; then

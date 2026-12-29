@@ -59,8 +59,7 @@ describe("the changes of a version", () => {
     const notes = execFileSync("../../scripts/release-notes.sh", [version], { encoding: "utf8" });
     const text = JSON.stringify(changesOf(notes));
     expect(changesOf(notes).length).toBeGreaterThan(0);
-    expect(notes).toContain("SHA256SUMS");
-    expect(text).not.toMatch(/SHA256SUMS|\*\*|<|\|/);
+    expect(text).not.toMatch(/\*\*|<|\|/);
   });
 });
 
