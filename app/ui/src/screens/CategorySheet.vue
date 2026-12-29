@@ -3,7 +3,7 @@
 // too. The sheet is drawn for the printer alone, outside the app's window, so that it goes on over as many pages as it needs.
 import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import type { Schemas } from "../api";
-import { toClipboard } from "../copy";
+import { toClipboardWhenRead } from "../copy";
 import { PRINTED, printPage } from "../phone";
 import { ar } from "../prefs";
 import { sheetOf, sheetText, type SheetText } from "../sheet";
@@ -29,9 +29,10 @@ let saidFor: ReturnType<typeof setTimeout> | undefined;
 
 async function take(what: string | null): Promise<void> {
   const title = props.title;
-  const texts = await guarded(() => sheetOf(props.comments));
-  if (texts === undefined) return;
+  const reading = guarded(() => sheetOf(props.comments));
   if (what === "print") {
+    const texts = await reading;
+    if (texts === undefined) return;
     printed.value = { title, texts };
     await nextTick();
     // the menu is off the screen before the system's window stops it
@@ -39,7 +40,9 @@ async function take(what: string | null): Promise<void> {
     printPage();
     return;
   }
-  done.value = await toClipboard(sheetText(title, texts));
+  const copied = await toClipboardWhenRead(reading.then((texts) => (texts === undefined ? null : sheetText(title, texts))));
+  if ((await reading) === undefined) return;
+  done.value = copied;
   said.value = done.value ? "نُسخ" : "تعذّر النسخ";
   clearTimeout(saidFor);
   saidFor = setTimeout(() => (said.value = ""), 1800);

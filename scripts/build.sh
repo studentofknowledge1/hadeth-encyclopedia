@@ -7,9 +7,10 @@
 #   talib_<version>_amd64.AppImage                               any other Linux, without installing
 #   talib_<version>_x64-setup.exe                                Windows
 #   talib_<version>_SHA256SUMS
+# The one for macOS, talib_<version>_universal.dmg, needs a Mac: scripts/build-macos.sh, there.
 #   scripts/build.sh [--keep] [out-dir]   # into ~/Projects, or the folder given. When all are made and checked, what the
 #                                # builds left is deleted (scripts/clean.sh); --keep leaves it
-#   scripts/build.sh --only <shared|linux|windows|arch> <out-dir>   # one step of it, for .github/workflows/release.yml, where
+#   scripts/build.sh --only <shared|linux|windows|arch> <out-dir>   # one step, for .github/workflows/release.yml, where
 #                                # each runs on a machine of its own: what the packages share, or one system's packages
 #   scripts/build.sh --app       # the app alone, on this machine and without docker: to work on it, for the tests and
 #                                # for scripts/run.sh (target/release/talib-app)

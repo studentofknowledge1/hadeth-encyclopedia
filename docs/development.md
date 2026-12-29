@@ -23,8 +23,8 @@ The first build also installs the npm packages and packs `data/`, in a few minut
 
 ## The packages
 
-`scripts/build.sh <folder>` makes all five and their SHA-256 sums. It needs `docker`, in which they are built, and
-`bsdtar`, to look through the result. Arch's package is the .deb repacked, by `packaging/aur/PKGBUILD`.
+`scripts/build.sh <folder>` makes the five for Linux and Windows and their SHA-256 sums. It needs `docker`, in which they are
+built, and `bsdtar`, to look through the result. Arch's package is the .deb repacked, by `packaging/aur/PKGBUILD`.
 
 A step at a time, for one system only:
 
@@ -33,6 +33,20 @@ scripts/build.sh --only shared <folder>     # what the packages share: the npm p
 scripts/build.sh --only linux <folder>      # .deb, .rpm and AppImage; or: windows
 scripts/build.sh --only arch <folder>       # Arch's, of the .deb in that folder
 ```
+
+## macOS
+
+One .dmg for Apple Silicon and Intel, for macOS 13 or later. It is built on a Mac, by hand, and added to the draft like the package
+for Android. The Mac needs Xcode's command line tools (`xcode-select --install`), [Rust](https://rustup.rs), Node.js 22 with npm,
+`zstd` (`brew install zstd`), and about 15 GB free:
+
+```sh
+scripts/build-macos.sh <folder>                # fetches the data (600 MB) when it is not there, and makes the .dmg
+scripts/test-macos.sh <file.dmg> <folder>      # tries it: what is in it, and two starts of the app, on a Mac without its data
+```
+
+The .dmg is signed «ad hoc» (`signingIdentity` `-` in `app/src-tauri/tauri.macos.conf.json`), without a developer account:
+Apple Silicon runs no program that has no signature at all. It is not notarized, so macOS asks its user to allow it once.
 
 ## Android
 
@@ -83,7 +97,7 @@ To make a release:
    them when they look for updates. The workflow stops at once without it.
 3. Push, and start the workflow.
 4. Build the Android package of the same commit, sign it, and add it and its sum to the draft; the key stays on your machine, so
-   the workflow cannot do it:
+   the workflow cannot do it. The .dmg, built on a Mac from the same commit, is added in the same way, with its line in the sums:
 
    ```sh
    scripts/build-android.sh <folder>

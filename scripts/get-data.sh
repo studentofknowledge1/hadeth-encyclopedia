@@ -6,6 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 name=talib-data-1.tar.zst
+# a Mac may have only shasum, and its tar unpacks this archive by the program zstd
+check() { if command -v sha256sum > /dev/null; then sha256sum --check "$@"; else shasum -a 256 --check "$@"; fi; }
 archive="${1:-}"
 if [ -z "$archive" ]; then
   work="$(mktemp -d)"
@@ -15,6 +17,6 @@ if [ -z "$archive" ]; then
     "https://github.com/studentofknowledge1/hadeth-encyclopedia/releases/download/data-1/$name"
 fi
 sum="$(sed -n "s/^.*'\([0-9a-f]\{64\}\)  $name'.*\$/\1/p" data/SOURCE.md)"
-echo "$sum  $archive" | sha256sum --check
+echo "$sum  $archive" | check -
 tar --zstd -xf "$archive"
-sha256sum --check data/SOURCE.md
+check data/SOURCE.md
