@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "android",
+  "platforms": ["android"],
+  "windows": [
+    "main"
+  ],
+  "permissions": ["core:app:allow-register-listener"],
+  "description": "The phone's Back is told to the window (app/ui/src/phone.ts). The dialogs and the files are the program's own, never the page's."
+}

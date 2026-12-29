@@ -18,7 +18,6 @@ use talib_api::{ApiError, AppState, Config, dispatch, router};
 #[cfg(desktop)]
 use tauri::webview::NewWindowResponse;
 use tauri::{App, AppHandle, Manager, Runtime, Url, WebviewWindowBuilder};
-#[cfg(desktop)]
 use tauri_plugin_dialog::DialogExt;
 
 #[cfg(target_os = "android")]
@@ -152,47 +151,44 @@ fn window_routes<R: Runtime>(app: &AppHandle<R>) -> Router {
     routes
 }
 
-/// Android's own dialog names a document of some other program's, not a path: the class in Kotlin writes it.
-#[cfg(target_os = "android")]
-fn save<R: Runtime>(
-    app: &AppHandle<R>,
-    name: &str,
-    bytes: &[u8],
-) -> Result<Option<PathBuf>, ApiError> {
-    let text = std::str::from_utf8(bytes).map_err(|e| ApiError::BadRequest(e.to_string()))?;
-    android::Phone::of(app)
-        .save(name, text)
-        .map(|saved| saved.map(PathBuf::from))
-}
-
 /// Asks where, in the system's own dialog, and writes the file there. `TALIB_SAVE_DIR`, for the tests, which cannot
 /// drive that dialog, is the folder it is written in without asking.
-#[cfg(desktop)]
 fn save<R: Runtime>(
     app: &AppHandle<R>,
     name: &str,
     bytes: &[u8],
 ) -> Result<Option<PathBuf>, ApiError> {
-    let path = match std::env::var_os("TALIB_SAVE_DIR") {
-        Some(dir) => Some(PathBuf::from(dir).join(name)),
-        None => {
-            let mut ask = app
-                .dialog()
-                .file()
-                .set_title("حفظ نسخة احتياطية")
-                .set_file_name(name)
-                .add_filter("JSON", &["json"]);
-            if let Some(w) = app.get_webview_window("main") {
-                ask = ask.set_parent(&w);
-            }
-            ask.blocking_save_file().and_then(|p| p.into_path().ok())
-        }
-    };
-    if let Some(path) = &path {
-        talib_api::write_whole(path, bytes)
-            .map_err(|e| ApiError::Internal(format!("{}: {e}", path.display())))?;
+    if let Some(dir) = std::env::var_os("TALIB_SAVE_DIR") {
+        return write(PathBuf::from(dir).join(name), bytes);
     }
-    Ok(path)
+    let ask = app
+        .dialog()
+        .file()
+        .set_title("حفظ نسخة احتياطية")
+        .set_file_name(name)
+        .add_filter("JSON", &["json"]);
+    #[cfg(desktop)]
+    let ask = match app.get_webview_window("main") {
+        Some(w) => ask.set_parent(&w),
+        None => ask,
+    };
+    let Some(to) = ask.blocking_save_file() else {
+        return Ok(None);
+    };
+    // Android's dialog names a document of some other program's, not a path: there is none to say
+    #[cfg(target_os = "android")]
+    return match android::Phone::of(app).write(to, bytes) {
+        Ok(()) => Ok(Some(PathBuf::new())),
+        Err(e) => Err(ApiError::Internal(e.to_string())),
+    };
+    #[cfg(desktop)]
+    to.into_path().map_or(Ok(None), |path| write(path, bytes))
+}
+
+fn write(path: PathBuf, bytes: &[u8]) -> Result<Option<PathBuf>, ApiError> {
+    talib_api::write_whole(&path, bytes)
+        .map_err(|e| ApiError::Internal(format!("{}: {e}", path.display())))?;
+    Ok(Some(path))
 }
 
 /// One request of the scheme. The window's page is another origin than the scheme, so its `fetch` needs the answer

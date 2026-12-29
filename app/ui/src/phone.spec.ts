@@ -96,4 +96,10 @@ describe("the data on Android", () => {
     await w.get('[data-robotframework-id="fetch-metered"]').trigger("click");
     expect(ofWindow).toHaveBeenCalledWith("/window/fetch/start", { metered: true });
   });
+
+  it("says that a file is copied, not fetched", () => {
+    const w = mount(FetchScreen, { props: { fetch: { ...none, state: "running", done: 5, why: "copy" } } });
+    expect(w.text()).toContain("يُنسخ الملف");
+    expect(w.text()).toContain("إلغاء النسخ");
+  });
 });

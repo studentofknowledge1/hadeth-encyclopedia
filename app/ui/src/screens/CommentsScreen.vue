@@ -232,7 +232,7 @@ async function saveScope(): Promise<void> {
 }
 
 /** Where the backup was saved; the file chosen to be restored, until the person confirms it (backup.ts). */
-const savedAt = ref("");
+const savedAt = ref<string | null>(null);
 const offered = ref<Backup | null>(null);
 const asking = computed({ get: () => offered.value !== null, set: () => (offered.value = null) });
 const working = ref(false);
@@ -241,12 +241,12 @@ const fileInput = ref<HTMLInputElement | null>(null);
 async function alone(work: () => Promise<void>): Promise<void> {
   if (working.value) return;
   working.value = true;
-  savedAt.value = "";
+  savedAt.value = null;
   await write(work);
   working.value = false;
 }
 const saveBackup = (): Promise<void> => alone(async () => {
-  savedAt.value = (await saveFile(fileName(), JSON.stringify(await backupNow()))) ?? "";
+  savedAt.value = await saveFile(fileName(), JSON.stringify(await backupNow()));
 });
 async function chosen(e: Event): Promise<void> {
   const input = e.target as HTMLInputElement;
@@ -669,14 +669,19 @@ onMounted(async () => {
           >
         </div>
         <p
-          v-if="savedAt"
+          v-if="savedAt !== null"
           role="status"
           data-robotframework-id="backup-saved"
         >
-          حُفظت النسخة في: <bdi
-            class="path"
-            dir="ltr"
-          >{{ savedAt }}</bdi>
+          <template v-if="savedAt">
+            حُفظت النسخة في: <bdi
+              class="path"
+              dir="ltr"
+            >{{ savedAt }}</bdi>
+          </template>
+          <template v-else>
+            حُفظت النسخة.
+          </template>
         </p>
         <div
           v-if="restored"

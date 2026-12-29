@@ -1,6 +1,8 @@
 // The program on Android, whose window is the system's web view: what is there and nowhere else. The data is not in the
 // package: it is fetched once, by the system's own download service (app/src-tauri/src/android.rs), which goes on when the
 // program is left; and the Back of the phone is the page's first.
+import { isTauri } from "@tauri-apps/api/core";
+import { onBackButtonPress } from "@tauri-apps/api/app";
 import { ref } from "vue";
 import { ANDROID, messageOf, ofWindow } from "./api";
 import { card, closeCard } from "./narratorCard";
@@ -16,7 +18,7 @@ export interface Fetch {
   state: "none" | "running" | "waiting" | "failed" | "here";
   done: number;
   total: number;
-  /** why it waits (`wifi`, `network`) or failed */
+  /** why it waits (`wifi`, `network`) or failed, or that it is copied from a file (`copy`) */
   why: string | null;
   /** the free bytes that the rest of the archive and what is made of it need, and what there is */
   needed: number;
@@ -52,9 +54,25 @@ export async function fetchData(what: "start" | "stop" | "choose", metered = fal
   await look();
 }
 
-/** The screen stays on while the content is made ready: Android puts a program that is not seen to sleep. */
+let light: WakeLockSentinel | undefined;
+const lit = async (): Promise<void> => {
+  light = await navigator.wakeLock.request("screen").catch(() => undefined);
+};
+const again = (): void => {
+  if (document.visibilityState === "visible") void lit();
+};
+
+/** The screen stays on while the content is made ready: Android puts a program that is not seen to sleep. It lets go of the
+ *  screen by itself when the program is left, and takes it again when it is back. */
 export async function awake(on: boolean): Promise<void> {
-  if (ANDROID) await ofWindow("/window/awake", { on }).catch(() => undefined);
+  if (!ANDROID) return;
+  if (on) {
+    document.addEventListener("visibilitychange", again);
+    await lit();
+  } else {
+    document.removeEventListener("visibilitychange", again);
+    await light?.release();
+  }
 }
 
 /** Prints the page as it is styled for paper: Android's web view knows no `window.print`, the program asks the system's
@@ -102,7 +120,10 @@ export function stepOut(): boolean {
   return true;
 }
 
-/** Where MainActivity.kt asks it. */
+/** Hears the phone's Back; when there is nothing to step out of, the program goes behind the others, as it is. */
 export function hearBack(): void {
-  if (ANDROID) (window as unknown as { talibBack: () => boolean }).talibBack = stepOut;
+  if (!ANDROID || !isTauri()) return;
+  void onBackButtonPress(() => {
+    if (!stepOut()) void ofWindow("/window/leave");
+  });
 }

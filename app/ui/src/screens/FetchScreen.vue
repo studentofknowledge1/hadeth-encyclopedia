@@ -46,7 +46,10 @@ async function ask(what: "start" | "stop" | "choose", metered = false): Promise<
     </p>
     <template v-if="going">
       <p data-robotframework-id="fetch-state">
-        <template v-if="fetch.state === 'running'">
+        <template v-if="fetch.why === 'copy'">
+          يُنسخ الملف. أبقِ البرنامج مفتوحًا حتى ينتهي.
+        </template>
+        <template v-else-if="fetch.state === 'running'">
           يُنزَّل محتوى الموسوعة. لك أن تترك البرنامج، فالتنزيل يستمر.
         </template>
         <template v-else-if="fetch.why === 'wifi'">
@@ -90,7 +93,7 @@ async function ask(what: "start" | "stop" | "choose", metered = false): Promise<
           data-robotframework-id="fetch-stop"
           @click="ask('stop')"
         >
-          إلغاء التنزيل
+          {{ fetch.why === 'copy' ? 'إلغاء النسخ' : 'إلغاء التنزيل' }}
         </button>
       </div>
     </template>

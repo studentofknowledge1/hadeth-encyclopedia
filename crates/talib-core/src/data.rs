@@ -650,7 +650,7 @@ fn size_of(path: &Path) -> u64 {
 }
 
 /// The free bytes of the disk a folder is on, or will be on: of the nearest folder above it that is there.
-fn free_space(folder: &Path) -> Option<u64> {
+pub fn free_space(folder: &Path) -> Option<u64> {
     folder
         .ancestors()
         .find(|p| p.is_dir())
